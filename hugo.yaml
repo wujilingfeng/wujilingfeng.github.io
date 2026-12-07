@@ -281,18 +281,11 @@ markup:
                 enable: true
                 delimiters:
                     block:
-                        - ["$$", "$$"] # 块级公式（修正数组格式）:ml-citation{ref="1,7" data="citationList"}
-                        - ['\$', '\$'] # 支持 LaTeX 块级语法:ml-citation{ref="1,9" data="citationList"}
+                        - ['$$', '$$']
+                        - ['\[', '\]']
                     inline:
-                        - ['\$', '\$'] # 行内公式（LaTeX 标准语法）:ml-citation{ref="7,9" data="citationList"}
-                    # block:
-                    #   - - \[
-                    #     - \]
-                    #   - - $$
-                    #     - $$
-                    # inline:
-                    #   - - \(
-                    #     - \)
+                        - ['$', '$']
+                        - ['\(', '\)']
         renderer:
             ## Set to true if you have HTML content inside Markdown
             unsafe: true

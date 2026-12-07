@@ -1,0 +1,6 @@
+{{- /* Keep TeX in an HTML text node, including comparisons such as x<y. */ -}}
+{{- if eq .Type "block" -}}
+<div>{{ printf "$$%s$$" .Inner }}</div>
+{{- else -}}
+{{- printf "$%s$" .Inner -}}
+{{- end -}}

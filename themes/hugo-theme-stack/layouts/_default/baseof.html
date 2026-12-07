@@ -4,8 +4,7 @@
     dir="{{ default `ltr` .Language.LanguageDirection }}"
 >
     <head>
-        {{ if or .Params.math (.Page.HasShortcode "math") }} {{ partial
-        "math.html" . }} {{ end }} {{- partial "head/head.html" . -}} {{- block
+        {{- partial "head/head.html" . -}} {{- block
         "head" . -}}{{ end }}
     </head>
     <body class="{{ block `body-class` . }}{{ end }}">

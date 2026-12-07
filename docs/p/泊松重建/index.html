@@ -3,30 +3,19 @@
     lang="zh-cn"
     dir="ltr"
 >
-    <head>
-         <script>
-  MathJax = {
-    tex: {
-      inlineMath: [ ['\$', '\$'] ],      
-      displayMath: [ ['$$','$$'], ['\$','\$'] ] 
-    },
-    svg: { fontCache: 'global' }
-  };
-</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
- <meta charset='utf-8'>
-<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content=" 注意泊松重建构造的方程$Ax=b$中的A是奇异矩阵，因为含有特征值为0的特征向量(1,1,1&hellip;.1)，要保证这个特性要限制定义域完全落在基函数单位分解的区域。dirichlet边界条件不用加$x_0=0$或$\\sigma x=0$这种约束。\n下面给出一套从连续理论到八叉树有限元离散的统一框架。为了避免概念混淆，先明确两个完全不同的&quot;边界&quot;：\n待重建物体的表面 $\\partial M$：未知，是最终要提取的等值面； 计算域的外边界 $\\Gamma=\\partial\\Omega$：通常是包围点云的立方体或八叉树根节点边界，Dirichlet、Neumann 条件施加在这里。 原始 Poisson 重建利用广义 Stokes/散度定理把 $\\partial M$ 上的法向信息转化成指示函数的梯度；有限元弱形式则再次利用分部积分，在 $\\partial\\Omega$ 上产生边界项。这两次出现的&quot;边界&quot;不是同一个边界。原始论文也是先从指示函数与表面法向的积分关系出发，再构造向量场并求解空间 Poisson 方程。([Hugues Hoppe][1]) 一、Poisson 重建到底在求什么\r设未知实体为 $$\rM\\subset\\mathbb R^3,\r$$ 定义其指示函数 $$\r\\chi_M(x)=\r\\begin{cases}\r1,&x\\in M,\\\\\r0,&x\\notin M.\r\\end{cases}\r$$ 如果能够恢复 $\\chi_M$，那么物体表面就是它的跳变位置。实际计算得到的是平滑近似 $\\chi$，最后提取某个等值面： $$\rS=\\{x\\in\\Omega:\\chi(x)=\\gamma\\}.\r$$ Screened Poisson 常把点云位置约束到 $$\r\\chi(p_i)\\approx \\frac12,\r$$ 因此通常取 $\\gamma=0.5$。原始非 screened 方法则常用所有输入点上的平均函数值作为等值面值： $$\r\\gamma=\\frac{1}{N}\\sum_{i=1}^{N}\\chi(p_i).\r$$ 这样，即使 $\\chi$ 存在整体缩放或平移，等值面仍可以保持一致。原始论文明确采用输入点函数值的平均值确定等值面。([Hugues Hoppe][1])\r二、广义 Stokes 公式如何把法向变成指示函数梯度\r这是 Poisson 重建最核心的理论起点。\n2.1 指示函数的梯度不是普通函数\r$\\chi_M$ 在内部和外部都是常数，所以普通意义下 $$\r\\nabla\\chi_M=0\r$$ 几乎处处成立。 但它在表面 $\\partial M$ 发生跳变，因此从分布意义看，梯度集中在表面上。 设 $\\varphi$ 是光滑测试函数，取外法向为 $n_{\\mathrm{out}}$。分布导数定义为 $$\r\\langle \\partial_j\\chi_M,\\varphi\\rangle\r= -\\langle\\chi_M,\\partial_j\\varphi\\rangle\r= -\\int_M\\partial_j\\varphi\\,dx.\r$$ 利用散度定理： $$\r\\int_M\\partial_j\\varphi\\,dx\r= \\int_{\\partial M}\\varphi n_{\\mathrm{out},j}\\,dS.\r$$ 所以 $$\r\\langle \\partial_j\\chi_M,\\varphi\\rangle\r= -\\int_{\\partial M}\\varphi n_{\\mathrm{out},j}\\,dS.\r$$ 若使用内法向 $$\rn_{\\mathrm{in}}=-n_{\\mathrm{out}},\r$$ 则 $$\r\\langle \\partial_j\\chi_M,\\varphi\\rangle\r= \\int_{\\partial M}\\varphi n_{\\mathrm{in},j}\\,dS.\r$$ 因此可以形式化地写成 $$\r\\boxed{\r\\nabla\\chi_M=n_{\\mathrm{in}}\\delta_{\\partial M}\r}\r$$ 其中 $\\delta_{\\partial M}$ 是集中在物体表面上的面 Dirac 分布。 这就是&quot;指示函数梯度等于表面法向场&quot;的严格含义。\r2.2 为什么需要平滑核\r直接使用 $\\nabla\\chi_M$ 会得到表面上的奇异分布，因此引入平滑核 $F$： $$\r\\widetilde\\chi=\\chi_M*F.\r$$ 利用微分与卷积可交换： $$\r\\nabla\\widetilde\\chi\r= \\nabla(\\chi_M*F)\r= (\\nabla\\chi_M)*F.\r$$ 代入表面分布： $$\r\\boxed{\r\\nabla\\widetilde\\chi(q)\r= \\int_{\\partial M}\rF(q-p)n_{\\mathrm{in}}(p)\\,dS(p)\r}\r$$ 这就是原始 Poisson 重建论文中的核心积分关系。论文利用散度定理证明，平滑指示函数的梯度等于经过相同平滑核处理的表面法向场。([Hugues Hoppe][1])\r2.3 用离散有向点近似积分\r输入点云为 $$\rP=\\{(p_s,n_s)\\}_{s=1}^{N},\r$$ 其中 $n_s$ 是一致定向的法向。 将表面分成每个采样点对应的小面片 $P_s$，可近似为 $$\r\\nabla\\widetilde\\chi(q)\r\\approx\r\\sum_s |P_s|F(q-p_s)n_s.\r$$ 定义向量场 $$\r\\boxed{\rV(q)=\\sum_s w_s F(q-p_s)n_s\r}\r$$ 其中 $w_s\\approx |P_s|$ 是局部面积或密度补偿权重。 于是目标变成： $$\r\\nabla\\chi\\approx V.\r$$ 原始论文也是将表面积分用有向点和面片面积的加权和近似，再把结果记作向量场 $V$。([Hugues Hoppe][1])\r三、为什么得到的是 Poisson 方程\r由于点云噪声、法向误差、离散误差以及采样不均匀，构造出的 $V$ 通常不是严格可积场： $$\r\\nabla\\times V\\neq 0.\r$$ 因此一般不存在一个函数 $\\chi$ 能够处处满足 $$\r\\nabla\\chi=V.\r$$ 于是改为求最小二乘意义下最接近的梯度场： $$\r\\boxed{\rE_0(\\chi)\r= \\frac12\\int_\\Omega\r|\\nabla\\chi-V|^2\\,dx\r}\r$$ 这比直接写 $$\r\\Delta\\chi=\\nabla\\cdot V\r$$ 更基础，因为 Poisson 方程实际上是这个能量的 Euler–Lagrange 方程。 原始 Poisson 重建将问题描述为寻找梯度最接近 $V$ 的指示函数，并由此得到 $$\r\\Delta\\chi=\\nabla\\cdot V.\r$$ ([Hugues Hoppe][1])\r四、从能量到带边界条件的 Poisson 方程\r取任意扰动函数 $\\phi$，令 ">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content=" 注意泊松重建构造的方程$Ax=b$中的A是奇异矩阵，因为含有特征值为0的特征向量(1,1,1&hellip;.1)，要保证这个特性要限制定义域完全落在基函数单位分解的区域。dirichlet边界条件不用加$x_0=0$或$\\sigma x=0$这种约束。\n下面给出一套从连续理论到八叉树有限元离散的统一框架。为了避免概念混淆，先明确两个完全不同的&quot;边界&quot;：\n待重建物体的表面 $\\partial M$：未知，是最终要提取的等值面； 计算域的外边界 $\\Gamma=\\partial\\Omega$：通常是包围点云的立方体或八叉树根节点边界，Dirichlet、Neumann 条件施加在这里。 原始 Poisson 重建利用广义 Stokes/散度定理把 $\\partial M$ 上的法向信息转化成指示函数的梯度；有限元弱形式则再次利用分部积分，在 $\\partial\\Omega$ 上产生边界项。这两次出现的&quot;边界&quot;不是同一个边界。原始论文也是先从指示函数与表面法向的积分关系出发，再构造向量场并求解空间 Poisson 方程。([Hugues Hoppe][1]) 一、Poisson 重建到底在求什么 设未知实体为 $ M\\subset\\mathbb R^3, $ 定义其指示函数 $ \\chi_M(x)= \\begin{cases} 1,&amp;x\\in M,\\\\ 0,&amp;x\\notin M. \\end{cases} $ 如果能够恢复 $\\chi_M$，那么物体表面就是它的跳变位置。实际计算得到的是平滑近似 $\\chi$，最后提取某个等值面： $ S=\\{x\\in\\Omega:\\chi(x)=\\gamma\\}. $ Screened Poisson 常把点云位置约束到 $ \\chi(p_i)\\approx \\frac12, $ 因此通常取 $\\gamma=0.5$。原始非 screened 方法则常用所有输入点上的平均函数值作为等值面值： $ \\gamma=\\frac{1}{N}\\sum_{i=1}^{N}\\chi(p_i). $ 这样，即使 $\\chi$ 存在整体缩放或平移，等值面仍可以保持一致。原始论文明确采用输入点函数值的平均值确定等值面。([Hugues Hoppe][1]) 二、广义 Stokes 公式如何把法向变成指示函数梯度 这是 Poisson 重建最核心的理论起点。\n2.1 指示函数的梯度不是普通函数 $\\chi_M$ 在内部和外部都是常数，所以普通意义下 $ \\nabla\\chi_M=0 $ 几乎处处成立。 但它在表面 $\\partial M$ 发生跳变，因此从分布意义看，梯度集中在表面上。 设 $\\varphi$ 是光滑测试函数，取外法向为 $n_{\\mathrm{out}}$。分布导数定义为 $ \\langle \\partial_j\\chi_M,\\varphi\\rangle = -\\langle\\chi_M,\\partial_j\\varphi\\rangle = -\\int_M\\partial_j\\varphi\\,dx. $ 利用散度定理： $ \\int_M\\partial_j\\varphi\\,dx = \\int_{\\partial M}\\varphi n_{\\mathrm{out},j}\\,dS. $ 所以 $ \\langle \\partial_j\\chi_M,\\varphi\\rangle = -\\int_{\\partial M}\\varphi n_{\\mathrm{out},j}\\,dS. $ 若使用内法向 $ n_{\\mathrm{in}}=-n_{\\mathrm{out}}, $ 则 $ \\langle \\partial_j\\chi_M,\\varphi\\rangle = \\int_{\\partial M}\\varphi n_{\\mathrm{in},j}\\,dS. $ 因此可以形式化地写成 $ \\boxed{ \\nabla\\chi_M=n_{\\mathrm{in}}\\delta_{\\partial M} } $ 其中 $\\delta_{\\partial M}$ 是集中在物体表面上的面 Dirac 分布。 这就是&quot;指示函数梯度等于表面法向场&quot;的严格含义。 2.2 为什么需要平滑核 直接使用 $\\nabla\\chi_M$ 会得到表面上的奇异分布，因此引入平滑核 $F$： $ \\widetilde\\chi=\\chi_M*F. $ 利用微分与卷积可交换： $ \\nabla\\widetilde\\chi = \\nabla(\\chi_M*F) = (\\nabla\\chi_M)*F. $ 代入表面分布： $ \\boxed{ \\nabla\\widetilde\\chi(q) = \\int_{\\partial M} F(q-p)n_{\\mathrm{in}}(p)\\,dS(p) } $ 这就是原始 Poisson 重建论文中的核心积分关系。论文利用散度定理证明，平滑指示函数的梯度等于经过相同平滑核处理的表面法向场。([Hugues Hoppe][1]) 2.3 用离散有向点近似积分 输入点云为 $ P=\\{(p_s,n_s)\\}_{s=1}^{N}, $ 其中 $n_s$ 是一致定向的法向。 将表面分成每个采样点对应的小面片 $P_s$，可近似为 $ \\nabla\\widetilde\\chi(q) \\approx \\sum_s |P_s|F(q-p_s)n_s. $ 定义向量场 $ \\boxed{ V(q)=\\sum_s w_s F(q-p_s)n_s } $ 其中 $w_s\\approx |P_s|$ 是局部面积或密度补偿权重。 于是目标变成： $ \\nabla\\chi\\approx V. $ 原始论文也是将表面积分用有向点和面片面积的加权和近似，再把结果记作向量场 $V$。([Hugues Hoppe][1]) 三、为什么得到的是 Poisson 方程 由于点云噪声、法向误差、离散误差以及采样不均匀，构造出的 $V$ 通常不是严格可积场： $ \\nabla\\times V\\neq 0. $ 因此一般不存在一个函数 $\\chi$ 能够处处满足 $ \\nabla\\chi=V. $ 于是改为求最小二乘意义下最接近的梯度场： $ \\boxed{ E_0(\\chi) = \\frac12\\int_\\Omega |\\nabla\\chi-V|^2\\,dx } $ 这比直接写 $ \\Delta\\chi=\\nabla\\cdot V $ 更基础，因为 Poisson 方程实际上是这个能量的 Euler–Lagrange 方程。 原始 Poisson 重建将问题描述为寻找梯度最接近 $V$ 的指示函数，并由此得到 $ \\Delta\\chi=\\nabla\\cdot V. $ ([Hugues Hoppe][1]) 四、从能量到带边界条件的 Poisson 方程 取任意扰动函数 $\\phi$，令 ">
 <title>泊松重建</title>
 
 <link rel='canonical' href='https://wujilingfeng.github.io/p/%E6%B3%8A%E6%9D%BE%E9%87%8D%E5%BB%BA/'>
 
-<link rel="stylesheet" href="../../scss/style.min.b1a5b48e9268da293f0e82d09fd1299e5ecbd5ea47ba1f408b3687d520ce0c2b.css"><meta property='og:title' content="泊松重建">
-<meta property='og:description' content=" 注意泊松重建构造的方程$Ax=b$中的A是奇异矩阵，因为含有特征值为0的特征向量(1,1,1&hellip;.1)，要保证这个特性要限制定义域完全落在基函数单位分解的区域。dirichlet边界条件不用加$x_0=0$或$\\sigma x=0$这种约束。\n下面给出一套从连续理论到八叉树有限元离散的统一框架。为了避免概念混淆，先明确两个完全不同的&quot;边界&quot;：\n待重建物体的表面 $\\partial M$：未知，是最终要提取的等值面； 计算域的外边界 $\\Gamma=\\partial\\Omega$：通常是包围点云的立方体或八叉树根节点边界，Dirichlet、Neumann 条件施加在这里。 原始 Poisson 重建利用广义 Stokes/散度定理把 $\\partial M$ 上的法向信息转化成指示函数的梯度；有限元弱形式则再次利用分部积分，在 $\\partial\\Omega$ 上产生边界项。这两次出现的&quot;边界&quot;不是同一个边界。原始论文也是先从指示函数与表面法向的积分关系出发，再构造向量场并求解空间 Poisson 方程。([Hugues Hoppe][1]) 一、Poisson 重建到底在求什么\r设未知实体为 $$\rM\\subset\\mathbb R^3,\r$$ 定义其指示函数 $$\r\\chi_M(x)=\r\\begin{cases}\r1,&x\\in M,\\\\\r0,&x\\notin M.\r\\end{cases}\r$$ 如果能够恢复 $\\chi_M$，那么物体表面就是它的跳变位置。实际计算得到的是平滑近似 $\\chi$，最后提取某个等值面： $$\rS=\\{x\\in\\Omega:\\chi(x)=\\gamma\\}.\r$$ Screened Poisson 常把点云位置约束到 $$\r\\chi(p_i)\\approx \\frac12,\r$$ 因此通常取 $\\gamma=0.5$。原始非 screened 方法则常用所有输入点上的平均函数值作为等值面值： $$\r\\gamma=\\frac{1}{N}\\sum_{i=1}^{N}\\chi(p_i).\r$$ 这样，即使 $\\chi$ 存在整体缩放或平移，等值面仍可以保持一致。原始论文明确采用输入点函数值的平均值确定等值面。([Hugues Hoppe][1])\r二、广义 Stokes 公式如何把法向变成指示函数梯度\r这是 Poisson 重建最核心的理论起点。\n2.1 指示函数的梯度不是普通函数\r$\\chi_M$ 在内部和外部都是常数，所以普通意义下 $$\r\\nabla\\chi_M=0\r$$ 几乎处处成立。 但它在表面 $\\partial M$ 发生跳变，因此从分布意义看，梯度集中在表面上。 设 $\\varphi$ 是光滑测试函数，取外法向为 $n_{\\mathrm{out}}$。分布导数定义为 $$\r\\langle \\partial_j\\chi_M,\\varphi\\rangle\r= -\\langle\\chi_M,\\partial_j\\varphi\\rangle\r= -\\int_M\\partial_j\\varphi\\,dx.\r$$ 利用散度定理： $$\r\\int_M\\partial_j\\varphi\\,dx\r= \\int_{\\partial M}\\varphi n_{\\mathrm{out},j}\\,dS.\r$$ 所以 $$\r\\langle \\partial_j\\chi_M,\\varphi\\rangle\r= -\\int_{\\partial M}\\varphi n_{\\mathrm{out},j}\\,dS.\r$$ 若使用内法向 $$\rn_{\\mathrm{in}}=-n_{\\mathrm{out}},\r$$ 则 $$\r\\langle \\partial_j\\chi_M,\\varphi\\rangle\r= \\int_{\\partial M}\\varphi n_{\\mathrm{in},j}\\,dS.\r$$ 因此可以形式化地写成 $$\r\\boxed{\r\\nabla\\chi_M=n_{\\mathrm{in}}\\delta_{\\partial M}\r}\r$$ 其中 $\\delta_{\\partial M}$ 是集中在物体表面上的面 Dirac 分布。 这就是&quot;指示函数梯度等于表面法向场&quot;的严格含义。\r2.2 为什么需要平滑核\r直接使用 $\\nabla\\chi_M$ 会得到表面上的奇异分布，因此引入平滑核 $F$： $$\r\\widetilde\\chi=\\chi_M*F.\r$$ 利用微分与卷积可交换： $$\r\\nabla\\widetilde\\chi\r= \\nabla(\\chi_M*F)\r= (\\nabla\\chi_M)*F.\r$$ 代入表面分布： $$\r\\boxed{\r\\nabla\\widetilde\\chi(q)\r= \\int_{\\partial M}\rF(q-p)n_{\\mathrm{in}}(p)\\,dS(p)\r}\r$$ 这就是原始 Poisson 重建论文中的核心积分关系。论文利用散度定理证明，平滑指示函数的梯度等于经过相同平滑核处理的表面法向场。([Hugues Hoppe][1])\r2.3 用离散有向点近似积分\r输入点云为 $$\rP=\\{(p_s,n_s)\\}_{s=1}^{N},\r$$ 其中 $n_s$ 是一致定向的法向。 将表面分成每个采样点对应的小面片 $P_s$，可近似为 $$\r\\nabla\\widetilde\\chi(q)\r\\approx\r\\sum_s |P_s|F(q-p_s)n_s.\r$$ 定义向量场 $$\r\\boxed{\rV(q)=\\sum_s w_s F(q-p_s)n_s\r}\r$$ 其中 $w_s\\approx |P_s|$ 是局部面积或密度补偿权重。 于是目标变成： $$\r\\nabla\\chi\\approx V.\r$$ 原始论文也是将表面积分用有向点和面片面积的加权和近似，再把结果记作向量场 $V$。([Hugues Hoppe][1])\r三、为什么得到的是 Poisson 方程\r由于点云噪声、法向误差、离散误差以及采样不均匀，构造出的 $V$ 通常不是严格可积场： $$\r\\nabla\\times V\\neq 0.\r$$ 因此一般不存在一个函数 $\\chi$ 能够处处满足 $$\r\\nabla\\chi=V.\r$$ 于是改为求最小二乘意义下最接近的梯度场： $$\r\\boxed{\rE_0(\\chi)\r= \\frac12\\int_\\Omega\r|\\nabla\\chi-V|^2\\,dx\r}\r$$ 这比直接写 $$\r\\Delta\\chi=\\nabla\\cdot V\r$$ 更基础，因为 Poisson 方程实际上是这个能量的 Euler–Lagrange 方程。 原始 Poisson 重建将问题描述为寻找梯度最接近 $V$ 的指示函数，并由此得到 $$\r\\Delta\\chi=\\nabla\\cdot V.\r$$ ([Hugues Hoppe][1])\r四、从能量到带边界条件的 Poisson 方程\r取任意扰动函数 $\\phi$，令 ">
+<link rel="stylesheet" href="../../scss/style.min.9a6f47bb0cccb59cea32f2407a4d279494201cb8a12596986b2cc96158da0dea.css"><meta property='og:title' content="泊松重建">
+<meta property='og:description' content=" 注意泊松重建构造的方程$Ax=b$中的A是奇异矩阵，因为含有特征值为0的特征向量(1,1,1&hellip;.1)，要保证这个特性要限制定义域完全落在基函数单位分解的区域。dirichlet边界条件不用加$x_0=0$或$\\sigma x=0$这种约束。\n下面给出一套从连续理论到八叉树有限元离散的统一框架。为了避免概念混淆，先明确两个完全不同的&quot;边界&quot;：\n待重建物体的表面 $\\partial M$：未知，是最终要提取的等值面； 计算域的外边界 $\\Gamma=\\partial\\Omega$：通常是包围点云的立方体或八叉树根节点边界，Dirichlet、Neumann 条件施加在这里。 原始 Poisson 重建利用广义 Stokes/散度定理把 $\\partial M$ 上的法向信息转化成指示函数的梯度；有限元弱形式则再次利用分部积分，在 $\\partial\\Omega$ 上产生边界项。这两次出现的&quot;边界&quot;不是同一个边界。原始论文也是先从指示函数与表面法向的积分关系出发，再构造向量场并求解空间 Poisson 方程。([Hugues Hoppe][1]) 一、Poisson 重建到底在求什么 设未知实体为 $ M\\subset\\mathbb R^3, $ 定义其指示函数 $ \\chi_M(x)= \\begin{cases} 1,&amp;x\\in M,\\\\ 0,&amp;x\\notin M. \\end{cases} $ 如果能够恢复 $\\chi_M$，那么物体表面就是它的跳变位置。实际计算得到的是平滑近似 $\\chi$，最后提取某个等值面： $ S=\\{x\\in\\Omega:\\chi(x)=\\gamma\\}. $ Screened Poisson 常把点云位置约束到 $ \\chi(p_i)\\approx \\frac12, $ 因此通常取 $\\gamma=0.5$。原始非 screened 方法则常用所有输入点上的平均函数值作为等值面值： $ \\gamma=\\frac{1}{N}\\sum_{i=1}^{N}\\chi(p_i). $ 这样，即使 $\\chi$ 存在整体缩放或平移，等值面仍可以保持一致。原始论文明确采用输入点函数值的平均值确定等值面。([Hugues Hoppe][1]) 二、广义 Stokes 公式如何把法向变成指示函数梯度 这是 Poisson 重建最核心的理论起点。\n2.1 指示函数的梯度不是普通函数 $\\chi_M$ 在内部和外部都是常数，所以普通意义下 $ \\nabla\\chi_M=0 $ 几乎处处成立。 但它在表面 $\\partial M$ 发生跳变，因此从分布意义看，梯度集中在表面上。 设 $\\varphi$ 是光滑测试函数，取外法向为 $n_{\\mathrm{out}}$。分布导数定义为 $ \\langle \\partial_j\\chi_M,\\varphi\\rangle = -\\langle\\chi_M,\\partial_j\\varphi\\rangle = -\\int_M\\partial_j\\varphi\\,dx. $ 利用散度定理： $ \\int_M\\partial_j\\varphi\\,dx = \\int_{\\partial M}\\varphi n_{\\mathrm{out},j}\\,dS. $ 所以 $ \\langle \\partial_j\\chi_M,\\varphi\\rangle = -\\int_{\\partial M}\\varphi n_{\\mathrm{out},j}\\,dS. $ 若使用内法向 $ n_{\\mathrm{in}}=-n_{\\mathrm{out}}, $ 则 $ \\langle \\partial_j\\chi_M,\\varphi\\rangle = \\int_{\\partial M}\\varphi n_{\\mathrm{in},j}\\,dS. $ 因此可以形式化地写成 $ \\boxed{ \\nabla\\chi_M=n_{\\mathrm{in}}\\delta_{\\partial M} } $ 其中 $\\delta_{\\partial M}$ 是集中在物体表面上的面 Dirac 分布。 这就是&quot;指示函数梯度等于表面法向场&quot;的严格含义。 2.2 为什么需要平滑核 直接使用 $\\nabla\\chi_M$ 会得到表面上的奇异分布，因此引入平滑核 $F$： $ \\widetilde\\chi=\\chi_M*F. $ 利用微分与卷积可交换： $ \\nabla\\widetilde\\chi = \\nabla(\\chi_M*F) = (\\nabla\\chi_M)*F. $ 代入表面分布： $ \\boxed{ \\nabla\\widetilde\\chi(q) = \\int_{\\partial M} F(q-p)n_{\\mathrm{in}}(p)\\,dS(p) } $ 这就是原始 Poisson 重建论文中的核心积分关系。论文利用散度定理证明，平滑指示函数的梯度等于经过相同平滑核处理的表面法向场。([Hugues Hoppe][1]) 2.3 用离散有向点近似积分 输入点云为 $ P=\\{(p_s,n_s)\\}_{s=1}^{N}, $ 其中 $n_s$ 是一致定向的法向。 将表面分成每个采样点对应的小面片 $P_s$，可近似为 $ \\nabla\\widetilde\\chi(q) \\approx \\sum_s |P_s|F(q-p_s)n_s. $ 定义向量场 $ \\boxed{ V(q)=\\sum_s w_s F(q-p_s)n_s } $ 其中 $w_s\\approx |P_s|$ 是局部面积或密度补偿权重。 于是目标变成： $ \\nabla\\chi\\approx V. $ 原始论文也是将表面积分用有向点和面片面积的加权和近似，再把结果记作向量场 $V$。([Hugues Hoppe][1]) 三、为什么得到的是 Poisson 方程 由于点云噪声、法向误差、离散误差以及采样不均匀，构造出的 $V$ 通常不是严格可积场： $ \\nabla\\times V\\neq 0. $ 因此一般不存在一个函数 $\\chi$ 能够处处满足 $ \\nabla\\chi=V. $ 于是改为求最小二乘意义下最接近的梯度场： $ \\boxed{ E_0(\\chi) = \\frac12\\int_\\Omega |\\nabla\\chi-V|^2\\,dx } $ 这比直接写 $ \\Delta\\chi=\\nabla\\cdot V $ 更基础，因为 Poisson 方程实际上是这个能量的 Euler–Lagrange 方程。 原始 Poisson 重建将问题描述为寻找梯度最接近 $V$ 的指示函数，并由此得到 $ \\Delta\\chi=\\nabla\\cdot V. $ ([Hugues Hoppe][1]) 四、从能量到带边界条件的 Poisson 方程 取任意扰动函数 $\\phi$，令 ">
 <meta property='og:url' content='https://wujilingfeng.github.io/p/%E6%B3%8A%E6%9D%BE%E9%87%8D%E5%BB%BA/'>
 <meta property='og:site_name' content='五级灵风'>
 <meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-04-12T10:50:58&#43;08:00'/><meta property='article:modified_time' content='2026-04-12T10:50:58&#43;08:00'/>
 <meta name="twitter:title" content="泊松重建">
-<meta name="twitter:description" content=" 注意泊松重建构造的方程$Ax=b$中的A是奇异矩阵，因为含有特征值为0的特征向量(1,1,1&hellip;.1)，要保证这个特性要限制定义域完全落在基函数单位分解的区域。dirichlet边界条件不用加$x_0=0$或$\\sigma x=0$这种约束。\n下面给出一套从连续理论到八叉树有限元离散的统一框架。为了避免概念混淆，先明确两个完全不同的&quot;边界&quot;：\n待重建物体的表面 $\\partial M$：未知，是最终要提取的等值面； 计算域的外边界 $\\Gamma=\\partial\\Omega$：通常是包围点云的立方体或八叉树根节点边界，Dirichlet、Neumann 条件施加在这里。 原始 Poisson 重建利用广义 Stokes/散度定理把 $\\partial M$ 上的法向信息转化成指示函数的梯度；有限元弱形式则再次利用分部积分，在 $\\partial\\Omega$ 上产生边界项。这两次出现的&quot;边界&quot;不是同一个边界。原始论文也是先从指示函数与表面法向的积分关系出发，再构造向量场并求解空间 Poisson 方程。([Hugues Hoppe][1]) 一、Poisson 重建到底在求什么\r设未知实体为 $$\rM\\subset\\mathbb R^3,\r$$ 定义其指示函数 $$\r\\chi_M(x)=\r\\begin{cases}\r1,&x\\in M,\\\\\r0,&x\\notin M.\r\\end{cases}\r$$ 如果能够恢复 $\\chi_M$，那么物体表面就是它的跳变位置。实际计算得到的是平滑近似 $\\chi$，最后提取某个等值面： $$\rS=\\{x\\in\\Omega:\\chi(x)=\\gamma\\}.\r$$ Screened Poisson 常把点云位置约束到 $$\r\\chi(p_i)\\approx \\frac12,\r$$ 因此通常取 $\\gamma=0.5$。原始非 screened 方法则常用所有输入点上的平均函数值作为等值面值： $$\r\\gamma=\\frac{1}{N}\\sum_{i=1}^{N}\\chi(p_i).\r$$ 这样，即使 $\\chi$ 存在整体缩放或平移，等值面仍可以保持一致。原始论文明确采用输入点函数值的平均值确定等值面。([Hugues Hoppe][1])\r二、广义 Stokes 公式如何把法向变成指示函数梯度\r这是 Poisson 重建最核心的理论起点。\n2.1 指示函数的梯度不是普通函数\r$\\chi_M$ 在内部和外部都是常数，所以普通意义下 $$\r\\nabla\\chi_M=0\r$$ 几乎处处成立。 但它在表面 $\\partial M$ 发生跳变，因此从分布意义看，梯度集中在表面上。 设 $\\varphi$ 是光滑测试函数，取外法向为 $n_{\\mathrm{out}}$。分布导数定义为 $$\r\\langle \\partial_j\\chi_M,\\varphi\\rangle\r= -\\langle\\chi_M,\\partial_j\\varphi\\rangle\r= -\\int_M\\partial_j\\varphi\\,dx.\r$$ 利用散度定理： $$\r\\int_M\\partial_j\\varphi\\,dx\r= \\int_{\\partial M}\\varphi n_{\\mathrm{out},j}\\,dS.\r$$ 所以 $$\r\\langle \\partial_j\\chi_M,\\varphi\\rangle\r= -\\int_{\\partial M}\\varphi n_{\\mathrm{out},j}\\,dS.\r$$ 若使用内法向 $$\rn_{\\mathrm{in}}=-n_{\\mathrm{out}},\r$$ 则 $$\r\\langle \\partial_j\\chi_M,\\varphi\\rangle\r= \\int_{\\partial M}\\varphi n_{\\mathrm{in},j}\\,dS.\r$$ 因此可以形式化地写成 $$\r\\boxed{\r\\nabla\\chi_M=n_{\\mathrm{in}}\\delta_{\\partial M}\r}\r$$ 其中 $\\delta_{\\partial M}$ 是集中在物体表面上的面 Dirac 分布。 这就是&quot;指示函数梯度等于表面法向场&quot;的严格含义。\r2.2 为什么需要平滑核\r直接使用 $\\nabla\\chi_M$ 会得到表面上的奇异分布，因此引入平滑核 $F$： $$\r\\widetilde\\chi=\\chi_M*F.\r$$ 利用微分与卷积可交换： $$\r\\nabla\\widetilde\\chi\r= \\nabla(\\chi_M*F)\r= (\\nabla\\chi_M)*F.\r$$ 代入表面分布： $$\r\\boxed{\r\\nabla\\widetilde\\chi(q)\r= \\int_{\\partial M}\rF(q-p)n_{\\mathrm{in}}(p)\\,dS(p)\r}\r$$ 这就是原始 Poisson 重建论文中的核心积分关系。论文利用散度定理证明，平滑指示函数的梯度等于经过相同平滑核处理的表面法向场。([Hugues Hoppe][1])\r2.3 用离散有向点近似积分\r输入点云为 $$\rP=\\{(p_s,n_s)\\}_{s=1}^{N},\r$$ 其中 $n_s$ 是一致定向的法向。 将表面分成每个采样点对应的小面片 $P_s$，可近似为 $$\r\\nabla\\widetilde\\chi(q)\r\\approx\r\\sum_s |P_s|F(q-p_s)n_s.\r$$ 定义向量场 $$\r\\boxed{\rV(q)=\\sum_s w_s F(q-p_s)n_s\r}\r$$ 其中 $w_s\\approx |P_s|$ 是局部面积或密度补偿权重。 于是目标变成： $$\r\\nabla\\chi\\approx V.\r$$ 原始论文也是将表面积分用有向点和面片面积的加权和近似，再把结果记作向量场 $V$。([Hugues Hoppe][1])\r三、为什么得到的是 Poisson 方程\r由于点云噪声、法向误差、离散误差以及采样不均匀，构造出的 $V$ 通常不是严格可积场： $$\r\\nabla\\times V\\neq 0.\r$$ 因此一般不存在一个函数 $\\chi$ 能够处处满足 $$\r\\nabla\\chi=V.\r$$ 于是改为求最小二乘意义下最接近的梯度场： $$\r\\boxed{\rE_0(\\chi)\r= \\frac12\\int_\\Omega\r|\\nabla\\chi-V|^2\\,dx\r}\r$$ 这比直接写 $$\r\\Delta\\chi=\\nabla\\cdot V\r$$ 更基础，因为 Poisson 方程实际上是这个能量的 Euler–Lagrange 方程。 原始 Poisson 重建将问题描述为寻找梯度最接近 $V$ 的指示函数，并由此得到 $$\r\\Delta\\chi=\\nabla\\cdot V.\r$$ ([Hugues Hoppe][1])\r四、从能量到带边界条件的 Poisson 方程\r取任意扰动函数 $\\phi$，令 ">
+<meta name="twitter:description" content=" 注意泊松重建构造的方程$Ax=b$中的A是奇异矩阵，因为含有特征值为0的特征向量(1,1,1&hellip;.1)，要保证这个特性要限制定义域完全落在基函数单位分解的区域。dirichlet边界条件不用加$x_0=0$或$\\sigma x=0$这种约束。\n下面给出一套从连续理论到八叉树有限元离散的统一框架。为了避免概念混淆，先明确两个完全不同的&quot;边界&quot;：\n待重建物体的表面 $\\partial M$：未知，是最终要提取的等值面； 计算域的外边界 $\\Gamma=\\partial\\Omega$：通常是包围点云的立方体或八叉树根节点边界，Dirichlet、Neumann 条件施加在这里。 原始 Poisson 重建利用广义 Stokes/散度定理把 $\\partial M$ 上的法向信息转化成指示函数的梯度；有限元弱形式则再次利用分部积分，在 $\\partial\\Omega$ 上产生边界项。这两次出现的&quot;边界&quot;不是同一个边界。原始论文也是先从指示函数与表面法向的积分关系出发，再构造向量场并求解空间 Poisson 方程。([Hugues Hoppe][1]) 一、Poisson 重建到底在求什么 设未知实体为 $ M\\subset\\mathbb R^3, $ 定义其指示函数 $ \\chi_M(x)= \\begin{cases} 1,&amp;x\\in M,\\\\ 0,&amp;x\\notin M. \\end{cases} $ 如果能够恢复 $\\chi_M$，那么物体表面就是它的跳变位置。实际计算得到的是平滑近似 $\\chi$，最后提取某个等值面： $ S=\\{x\\in\\Omega:\\chi(x)=\\gamma\\}. $ Screened Poisson 常把点云位置约束到 $ \\chi(p_i)\\approx \\frac12, $ 因此通常取 $\\gamma=0.5$。原始非 screened 方法则常用所有输入点上的平均函数值作为等值面值： $ \\gamma=\\frac{1}{N}\\sum_{i=1}^{N}\\chi(p_i). $ 这样，即使 $\\chi$ 存在整体缩放或平移，等值面仍可以保持一致。原始论文明确采用输入点函数值的平均值确定等值面。([Hugues Hoppe][1]) 二、广义 Stokes 公式如何把法向变成指示函数梯度 这是 Poisson 重建最核心的理论起点。\n2.1 指示函数的梯度不是普通函数 $\\chi_M$ 在内部和外部都是常数，所以普通意义下 $ \\nabla\\chi_M=0 $ 几乎处处成立。 但它在表面 $\\partial M$ 发生跳变，因此从分布意义看，梯度集中在表面上。 设 $\\varphi$ 是光滑测试函数，取外法向为 $n_{\\mathrm{out}}$。分布导数定义为 $ \\langle \\partial_j\\chi_M,\\varphi\\rangle = -\\langle\\chi_M,\\partial_j\\varphi\\rangle = -\\int_M\\partial_j\\varphi\\,dx. $ 利用散度定理： $ \\int_M\\partial_j\\varphi\\,dx = \\int_{\\partial M}\\varphi n_{\\mathrm{out},j}\\,dS. $ 所以 $ \\langle \\partial_j\\chi_M,\\varphi\\rangle = -\\int_{\\partial M}\\varphi n_{\\mathrm{out},j}\\,dS. $ 若使用内法向 $ n_{\\mathrm{in}}=-n_{\\mathrm{out}}, $ 则 $ \\langle \\partial_j\\chi_M,\\varphi\\rangle = \\int_{\\partial M}\\varphi n_{\\mathrm{in},j}\\,dS. $ 因此可以形式化地写成 $ \\boxed{ \\nabla\\chi_M=n_{\\mathrm{in}}\\delta_{\\partial M} } $ 其中 $\\delta_{\\partial M}$ 是集中在物体表面上的面 Dirac 分布。 这就是&quot;指示函数梯度等于表面法向场&quot;的严格含义。 2.2 为什么需要平滑核 直接使用 $\\nabla\\chi_M$ 会得到表面上的奇异分布，因此引入平滑核 $F$： $ \\widetilde\\chi=\\chi_M*F. $ 利用微分与卷积可交换： $ \\nabla\\widetilde\\chi = \\nabla(\\chi_M*F) = (\\nabla\\chi_M)*F. $ 代入表面分布： $ \\boxed{ \\nabla\\widetilde\\chi(q) = \\int_{\\partial M} F(q-p)n_{\\mathrm{in}}(p)\\,dS(p) } $ 这就是原始 Poisson 重建论文中的核心积分关系。论文利用散度定理证明，平滑指示函数的梯度等于经过相同平滑核处理的表面法向场。([Hugues Hoppe][1]) 2.3 用离散有向点近似积分 输入点云为 $ P=\\{(p_s,n_s)\\}_{s=1}^{N}, $ 其中 $n_s$ 是一致定向的法向。 将表面分成每个采样点对应的小面片 $P_s$，可近似为 $ \\nabla\\widetilde\\chi(q) \\approx \\sum_s |P_s|F(q-p_s)n_s. $ 定义向量场 $ \\boxed{ V(q)=\\sum_s w_s F(q-p_s)n_s } $ 其中 $w_s\\approx |P_s|$ 是局部面积或密度补偿权重。 于是目标变成： $ \\nabla\\chi\\approx V. $ 原始论文也是将表面积分用有向点和面片面积的加权和近似，再把结果记作向量场 $V$。([Hugues Hoppe][1]) 三、为什么得到的是 Poisson 方程 由于点云噪声、法向误差、离散误差以及采样不均匀，构造出的 $V$ 通常不是严格可积场： $ \\nabla\\times V\\neq 0. $ 因此一般不存在一个函数 $\\chi$ 能够处处满足 $ \\nabla\\chi=V. $ 于是改为求最小二乘意义下最接近的梯度场： $ \\boxed{ E_0(\\chi) = \\frac12\\int_\\Omega |\\nabla\\chi-V|^2\\,dx } $ 这比直接写 $ \\Delta\\chi=\\nabla\\cdot V $ 更基础，因为 Poisson 方程实际上是这个能量的 Euler–Lagrange 方程。 原始 Poisson 重建将问题描述为寻找梯度最接近 $V$ 的指示函数，并由此得到 $ \\Delta\\chi=\\nabla\\cdot V. $ ([Hugues Hoppe][1]) 四、从能量到带边界条件的 Poisson 方程 取任意扰动函数 $\\phi$，令 ">
     <link rel="shortcut icon" href="../../favicon.ico" />
 
     </head>
@@ -360,7 +349,7 @@
         <div class="widget--toc">
             <nav id="TableOfContents">
   <ol>
-    <li><a href="#这样即使-chi-存在整体缩放或平移等值面仍可以保持一致原始论文明确采用输入点函数值的平均值确定等值面hugues-hoppe1">设未知实体为
+    <li><a href="#这样即使--存在整体缩放或平移等值面仍可以保持一致原始论文明确采用输入点函数值的平均值确定等值面hugues-hoppe1">设未知实体为
 $$
 M\subset\mathbb R^3,
 $$
@@ -411,7 +400,7 @@ F(q-p)n_{\mathrm{in}}(p)\,dS(p)
 $$
 这就是原始 Poisson 重建论文中的核心积分关系。论文利用散度定理证明，平滑指示函数的梯度等于经过相同平滑核处理的表面法向场。([Hugues Hoppe][1])</a></li>
     <li><a href="#23-用离散有向点近似积分">2.3 用离散有向点近似积分</a></li>
-    <li><a href="#原始论文也是将表面积分用有向点和面片面积的加权和近似再把结果记作向量场-vhugues-hoppe1">输入点云为
+    <li><a href="#原始论文也是将表面积分用有向点和面片面积的加权和近似再把结果记作向量场-hugues-hoppe1">输入点云为
 $$
 P=\{(p_s,n_s)\}_{s=1}^{N},
 $$
@@ -525,7 +514,7 @@ $$
     <li><a href="#52-neumann-边界条件">5.2 Neumann 边界条件</a></li>
     <li><a href="#官方-poissonrecon-实现支持-freedirichletneumann-三种有限元边界类型当前重建程序默认使用-neumann其-pointweight0-对应原始非-screened-poissongithub4">如果 $V$ 在计算域边界附近已经衰减到零，那么 $$ V\cdot n\approx0, $$ 自然条件近似为齐次 Neumann： $$ \partial_n\chi=0. $$ 官方 PoissonRecon 实现支持 Free、Dirichlet、Neumann 三种有限元边界类型，当前重建程序默认使用 Neumann；其 <code>pointWeight=0</code> 对应原始非 screened Poisson。([GitHub][4])</a></li>
     <li><a href="#53-neumann-问题的兼容条件">5.3 Neumann 问题的兼容条件</a></li>
-    <li><a href="#如果-v-的支撑完全位于计算域内部这一条件通常自动成立">对
+    <li><a href="#如果--的支撑完全位于计算域内部这一条件通常自动成立">对
 $$
 \Delta\chi=\nabla\cdot V
 $$
@@ -579,7 +568,7 @@ $$
 
   <ol>
     <li><a href="#71-一个最简单的一维例子">7.1 一个最简单的一维例子</a></li>
-    <li><a href="#中的常数-b-仍然任意">考虑
+    <li><a href="#中的常数--仍然任意">考虑
 $$
 u''(x)=0,\qquad x\in(0,1).
 $$
@@ -690,12 +679,12 @@ a_s\phi(p_s).
 $$
 这是代码组装最应使用的形式。</a></li>
     <li><a href="#82-screened-poisson-的形式强方程">8.2 Screened Poisson 的形式强方程</a></li>
-    <li><a href="#严格地说在三维无限维-h1-空间中任意点值不是连续泛函因此上述-dirac-强形式主要是一种形式表达实际代码中-chi_h-位于连续的有限维-b-spline-空间chi_hp_s-可以直接计算因此离散能量是完全明确的">引入采样算子 $$ S\chi= \begin{bmatrix} \chi(p_1)\\ \vdots\\ \chi(p_N) \end{bmatrix}, $$ 权重矩阵 $$ W=\operatorname{diag}(\eta_1,\dots,\eta_N), $$ 则能量可写为 $$ E(\chi) = \frac12|\nabla\chi-V|_{L^2}^2 + \frac{\lambda}{2}|S\chi-a|_W^2. $$ Euler–Lagrange 方程是 $$ \boxed{ -\Delta\chi + \lambda S^*WS\chi = -\nabla\cdot V + \lambda S^*Wa. } $$ 如果形式化地把点采样写成 Dirac 分布： $$ \boxed{ -\Delta\chi + \lambda\sum_s \eta_s\chi(p_s)\delta_{p_s} = -\nabla\cdot V + \lambda\sum_s \eta_s a_s\delta_{p_s}. } $$ 这与经典的全域 screened Poisson $$ -\Delta\chi+\lambda\chi=f $$ 不同。Poisson 表面重建使用的是<strong>稀疏点 screening</strong>。 严格地说，在三维无限维 $H^1$ 空间中，任意点值不是连续泛函，因此上述 Dirac 强形式主要是一种形式表达。实际代码中 $\chi_h$ 位于连续的有限维 B-spline 空间，$\chi_h(p_s)$ 可以直接计算，因此离散能量是完全明确的。</a></li>
+    <li><a href="#严格地说在三维无限维--空间中任意点值不是连续泛函因此上述-dirac-强形式主要是一种形式表达实际代码中--位于连续的有限维-b-spline-空间-可以直接计算因此离散能量是完全明确的">引入采样算子 $$ S\chi= \begin{bmatrix} \chi(p_1)\\ \vdots\\ \chi(p_N) \end{bmatrix}, $$ 权重矩阵 $$ W=\operatorname{diag}(\eta_1,\dots,\eta_N), $$ 则能量可写为 $$ E(\chi) = \frac12|\nabla\chi-V|_{L^2}^2 + \frac{\lambda}{2}|S\chi-a|_W^2. $$ Euler–Lagrange 方程是 $$ \boxed{ -\Delta\chi + \lambda S^*WS\chi = -\nabla\cdot V + \lambda S^*Wa. } $$ 如果形式化地把点采样写成 Dirac 分布： $$ \boxed{ -\Delta\chi + \lambda\sum_s \eta_s\chi(p_s)\delta_{p_s} = -\nabla\cdot V + \lambda\sum_s \eta_s a_s\delta_{p_s}. } $$ 这与经典的全域 screened Poisson $$ -\Delta\chi+\lambda\chi=f $$ 不同。Poisson 表面重建使用的是<strong>稀疏点 screening</strong>。 严格地说，在三维无限维 $H^1$ 空间中，任意点值不是连续泛函，因此上述 Dirac 强形式主要是一种形式表达。实际代码中 $\chi_h$ 位于连续的有限维 B-spline 空间，$\chi_h(p_s)$ 可以直接计算，因此离散能量是完全明确的。</a></li>
   </ol>
 
   <ol>
     <li><a href="#91-poisson-刚度矩阵">9.1 Poisson 刚度矩阵</a></li>
-    <li><a href="#其中-mathbf-c-是表示常数函数的系数向量">$$
+    <li><a href="#其中--是表示常数函数的系数向量">$$
 \boxed{
 A_{ij}
 = \int_\Omega
@@ -797,7 +786,7 @@ screening 解决的是常数零空间和数据贴合问题；边界条件仍决�
   </ol>
 
   <ol>
-    <li><a href="#131-构造向量场-v">13.1 构造向量场 $V$</a></li>
+    <li><a href="#131-构造向量场">13.1 构造向量场 $V$</a></li>
     <li><a href="#132-组装-poisson-项">13.2 组装 Poisson 项</a></li>
     <li><a href="#">对所有支撑相交的基函数对：
 $$
@@ -924,7 +913,7 @@ $$
 
 
                 <time class="article-time--reading">
-                    阅读时长: 14 分钟
+                    阅读时长: 15 分钟
                 </time>
             </div>
         
@@ -949,282 +938,282 @@ $$
 </ul>
 <hr>
 <h1 id="一poisson-重建到底在求什么">一、Poisson 重建到底在求什么
-</h1><h2 id="这样即使-chi-存在整体缩放或平移等值面仍可以保持一致原始论文明确采用输入点函数值的平均值确定等值面hugues-hoppe1">设未知实体为
-$$
+</h1><h2 id="这样即使--存在整体缩放或平移等值面仍可以保持一致原始论文明确采用输入点函数值的平均值确定等值面hugues-hoppe1">设未知实体为
+$
 M\subset\mathbb R^3,
-$$
+$
 定义其指示函数
-$$
+$
 \chi_M(x)=
 \begin{cases}
-1,&x\in M,\\
-0,&x\notin M.
+1,&amp;x\in M,\\
+0,&amp;x\notin M.
 \end{cases}
-$$
+$
 如果能够恢复 $\chi_M$，那么物体表面就是它的跳变位置。实际计算得到的是平滑近似 $\chi$，最后提取某个等值面：
-$$
+$
 S=\{x\in\Omega:\chi(x)=\gamma\}.
-$$
+$
 Screened Poisson 常把点云位置约束到
-$$
+$
 \chi(p_i)\approx \frac12,
-$$
+$
 因此通常取 $\gamma=0.5$。原始非 screened 方法则常用所有输入点上的平均函数值作为等值面值：
-$$
+$
 \gamma=\frac{1}{N}\sum_{i=1}^{N}\chi(p_i).
-$$
+$
 这样，即使 $\chi$ 存在整体缩放或平移，等值面仍可以保持一致。原始论文明确采用输入点函数值的平均值确定等值面。([Hugues Hoppe][1])
 </h2><h1 id="二广义-stokes-公式如何把法向变成指示函数梯度">二、广义 Stokes 公式如何把法向变成指示函数梯度
 </h1><p>这是 Poisson 重建最核心的理论起点。</p>
 <h2 id="21-指示函数的梯度不是普通函数">2.1 指示函数的梯度不是普通函数
 </h2><h2 id="这就是指示函数梯度等于表面法向场的严格含义">$\chi_M$ 在内部和外部都是常数，所以普通意义下
-$$
+$
 \nabla\chi_M=0
-$$
+$
 几乎处处成立。
 但它在表面 $\partial M$ 发生跳变，因此从<strong>分布意义</strong>看，梯度集中在表面上。
 设 $\varphi$ 是光滑测试函数，取外法向为 $n_{\mathrm{out}}$。分布导数定义为
-$$
+$
 \langle \partial_j\chi_M,\varphi\rangle
 = -\langle\chi_M,\partial_j\varphi\rangle
 = -\int_M\partial_j\varphi\,dx.
-$$
+$
 利用散度定理：
-$$
+$
 \int_M\partial_j\varphi\,dx
 = \int_{\partial M}\varphi n_{\mathrm{out},j}\,dS.
-$$
+$
 所以
-$$
+$
 \langle \partial_j\chi_M,\varphi\rangle
 = -\int_{\partial M}\varphi n_{\mathrm{out},j}\,dS.
-$$
+$
 若使用内法向
-$$
+$
 n_{\mathrm{in}}=-n_{\mathrm{out}},
-$$
+$
 则
-$$
+$
 \langle \partial_j\chi_M,\varphi\rangle
 = \int_{\partial M}\varphi n_{\mathrm{in},j}\,dS.
-$$
+$
 因此可以形式化地写成
-$$
+$
 \boxed{
 \nabla\chi_M=n_{\mathrm{in}}\delta_{\partial M}
 }
-$$
+$
 其中 $\delta_{\partial M}$ 是集中在物体表面上的面 Dirac 分布。
 这就是&quot;指示函数梯度等于表面法向场&quot;的严格含义。
 </h2><h2 id="22-为什么需要平滑核">2.2 为什么需要平滑核
 </h2><h2 id="这就是原始-poisson-重建论文中的核心积分关系论文利用散度定理证明平滑指示函数的梯度等于经过相同平滑核处理的表面法向场hugues-hoppe1">直接使用 $\nabla\chi_M$ 会得到表面上的奇异分布，因此引入平滑核 $F$：
-$$
+$
 \widetilde\chi=\chi_M*F.
-$$
+$
 利用微分与卷积可交换：
-$$
+$
 \nabla\widetilde\chi
 = \nabla(\chi_M*F)
 = (\nabla\chi_M)*F.
-$$
+$
 代入表面分布：
-$$
+$
 \boxed{
 \nabla\widetilde\chi(q)
 = \int_{\partial M}
 F(q-p)n_{\mathrm{in}}(p)\,dS(p)
 }
-$$
+$
 这就是原始 Poisson 重建论文中的核心积分关系。论文利用散度定理证明，平滑指示函数的梯度等于经过相同平滑核处理的表面法向场。([Hugues Hoppe][1])
 </h2><h2 id="23-用离散有向点近似积分">2.3 用离散有向点近似积分
-</h2><h2 id="原始论文也是将表面积分用有向点和面片面积的加权和近似再把结果记作向量场-vhugues-hoppe1">输入点云为
-$$
+</h2><h2 id="原始论文也是将表面积分用有向点和面片面积的加权和近似再把结果记作向量场-hugues-hoppe1">输入点云为
+$
 P=\{(p_s,n_s)\}_{s=1}^{N},
-$$
+$
 其中 $n_s$ 是一致定向的法向。
 将表面分成每个采样点对应的小面片 $P_s$，可近似为
-$$
+$
 \nabla\widetilde\chi(q)
 \approx
 \sum_s |P_s|F(q-p_s)n_s.
-$$
+$
 定义向量场
-$$
+$
 \boxed{
 V(q)=\sum_s w_s F(q-p_s)n_s
 }
-$$
+$
 其中 $w_s\approx |P_s|$ 是局部面积或密度补偿权重。
 于是目标变成：
-$$
+$
 \nabla\chi\approx V.
-$$
+$
 原始论文也是将表面积分用有向点和面片面积的加权和近似，再把结果记作向量场 $V$。([Hugues Hoppe][1])
 </h2><h1 id="三为什么得到的是-poisson-方程">三、为什么得到的是 Poisson 方程
 </h1><h2 id="hugues-hoppe1">由于点云噪声、法向误差、离散误差以及采样不均匀，构造出的 $V$ 通常不是严格可积场：
-$$
+$
 \nabla\times V\neq 0.
-$$
+$
 因此一般不存在一个函数 $\chi$ 能够处处满足
-$$
+$
 \nabla\chi=V.
-$$
+$
 于是改为求最小二乘意义下最接近的梯度场：
-$$
+$
 \boxed{
 E_0(\chi)
 = \frac12\int_\Omega
 |\nabla\chi-V|^2\,dx
 }
-$$
+$
 这比直接写
-$$
+$
 \Delta\chi=\nabla\cdot V
-$$
+$
 更基础，因为 Poisson 方程实际上是这个能量的 Euler–Lagrange 方程。
 原始 Poisson 重建将问题描述为寻找梯度最接近 $V$ 的指示函数，并由此得到
-$$
+$
 \Delta\chi=\nabla\cdot V.
-$$
+$
 ([Hugues Hoppe][1])
 </h2><h1 id="四从能量到带边界条件的-poisson-方程">四、从能量到带边界条件的 Poisson 方程
 </h1><p>取任意扰动函数 $\phi$，令
 </p>
-$$
-\chi_\varepsilon=\chi+\varepsilon\phi.
-$$<p>
+<div>$$
+\chi_\varepsilon=\chi&#43;\varepsilon\phi.
+$$</div><p>
 能量的一阶变分为
 </p>
-$$
+<div>$$
 \left.\frac{d}{d\varepsilon}
-E_0(\chi+\varepsilon\phi)
+E_0(\chi&#43;\varepsilon\phi)
 \right|_{\varepsilon=0}
 = \int_\Omega
 (\nabla\chi-V)\cdot\nabla\phi\,dx.
-$$<p>
+$$</div><p>
 极小值要求
 </p>
-$$
+<div>$$
 \boxed{
 \int_\Omega
 \nabla\chi\cdot\nabla\phi\,dx
 = \int_\Omega
 V\cdot\nabla\phi\,dx
 }
-$$<p>
+$$</div><p>
 对所有允许的测试函数 $\phi$ 成立。
 这就是最基本的<strong>弱形式</strong>。</p>
 <h2 id="41-使用广义-stokesgreen-公式">4.1 使用广义 Stokes/Green 公式
 </h2><p>取
 </p>
-$$
+<div>$$
 W=\phi(\nabla\chi-V).
-$$<p>
+$$</div><p>
 有
 </p>
-$$
+<div>$$
 \nabla\cdot W
 = (\nabla\chi-V)\cdot\nabla\phi
-+
+&#43;
 \phi(\Delta\chi-\nabla\cdot V).
-$$<p>
+$$</div><p>
 在 $\Omega$ 上积分并应用散度定理：</p>
 <h2 id="弱形式通过-green-公式把二阶导数转移成一阶导数并自然产生边界项这也是有限元处理-poisson-方程的标准方式挪威科技大学数学系2">$\int  \nabla \cdot W dx=\int_{\Gamma} (\nabla \cdot W) \cdot n dS$(散度公式)
-$$
+$
 \int_\Omega
 (\nabla\chi-V)\cdot\nabla\phi\,dx
 = -\int_\Omega
 \phi(\Delta\chi-\nabla\cdot V)\,dx
-+
+&#43;
 \int_{\Gamma}
 \phi(\partial_n\chi-V\cdot n)\,dS.
-$$
+$
 因此平稳条件是
-$$
+$
 -\int_\Omega
 \phi(\Delta\chi-\nabla\cdot V)\,dx
-+
+&#43;
 \int_{\Gamma}
 \phi(\partial_n\chi-V\cdot n)\,dS
 =0.
-$$
+$
 如果 $\phi$ 在内部和边界上都可以任意变化，就得到(强形式就是令两项都为0即可)：
-$$
+$
 \boxed{
 \Delta\chi=\nabla\cdot V
 \qquad\text{in }\Omega
 }
-$$
+$
 以及自然边界条件
-$$
+$
 \boxed{
 \partial_n\chi=V\cdot n
 \qquad\text{on }\Gamma.
 }
-$$
+$
 所以，完整的强形式并不只是
-$$
+$
 \Delta\chi=\nabla\cdot V,
-$$
+$
 而是
-$$
+$
 \boxed{
 \begin{cases}
-\Delta\chi=\nabla\cdot V,&x\in\Omega,\\
-\partial_n\chi=V\cdot n,&x\in\partial\Omega.
+\Delta\chi=\nabla\cdot V,&amp;x\in\Omega,\\
+\partial_n\chi=V\cdot n,&amp;x\in\partial\Omega.
 \end{cases}
 }
-$$
+$
 弱形式通过 Green 公式把二阶导数转移成一阶导数，并自然产生边界项；这也是有限元处理 Poisson 方程的标准方式。([挪威科技大学数学系][2])
 </h2><h1 id="五neumanndirichlet-和混合边界条件">五、Neumann、Dirichlet 和混合边界条件
 </h1><p>设
 </p>
-$$
+<div>$$
 \Gamma=\Gamma_D\cup\Gamma_N,
 \qquad
 \Gamma_D\cap\Gamma_N=\varnothing.
-$$<h2 id="51-dirichlet-边界条件">5.1 Dirichlet 边界条件
+$$</div><h2 id="51-dirichlet-边界条件">5.1 Dirichlet 边界条件
 </h2><p>规定函数值：
 </p>
-$$
+<div>$$
 \boxed{
 \chi=g_D
 \quad\text{on }\Gamma_D.
 }
-$$<p>
+$$</div><p>
 此时试探空间为
 </p>
-$$
+<div>$$
 H^1_{g_D}(\Omega)
 = \{u\in H^1(\Omega):u|_{\Gamma_D}=g_D\},
-$$<p>
+$$</div><p>
 测试函数必须满足
 </p>
-$$
+<div>$$
 \phi=0
 \quad\text{on }\Gamma_D.
-$$<p>
+$$</div><p>
 弱形式为：
 </p>
-$$
+<div>$$
 \int_\Omega\nabla\chi\cdot\nabla\phi\,dx
 = \int_\Omega V\cdot\nabla\phi\,dx
-+
+&#43;
 \int_{\Gamma_N}
 (g_N-V\cdot n)\phi\,dS.
-$$<p>
+$$</div><p>
 对所有
 </p>
-$$
+<div>$$
 \phi\in H^1_{0,\Gamma_D}(\Omega)
-$$<p>
+$$</div><p>
 成立。
 在 Poisson 重建中，常见的齐次 Dirichlet 条件是
 </p>
-$$
+<div>$$
 \chi=0
 \quad\text{on }\Gamma.
-$$<p>
+$$</div><p>
 因为约定物体外部指示函数为零，它会强迫重建表面在计算域内部闭合。
 2020 年的 envelope-constrained Poisson 重建把这种思想扩展到一般包络面：通过限制 B-spline 支撑域，使隐式函数在包络外部为零，从而把重建表面限制在包络内部。([普林斯顿图形组][3])</p>
 <h3 id="离散实现">离散实现
@@ -1234,90 +1223,90 @@ $$<p>
 <li>保留基函数，但固定相应自由度；</li>
 <li>对非齐次条件先构造 lifting：
 
-$$
-   \chi=\chi_0+\chi_g,
-   $$
-其中 $\chi_g|<em>{\Gamma_D}=g_D$，再求 $\chi_0|</em>{\Gamma_D}=0$。</li>
+<div>$$
+   \chi=\chi_0&#43;\chi_g,
+   $$</div>
+其中 $\chi_g|_{\Gamma_D}=g_D$，再求 $\chi_0|_{\Gamma_D}=0$。</li>
 </ol>
 <hr>
 <h2 id="52-neumann-边界条件">5.2 Neumann 边界条件
 </h2><p>规定法向导数：
 </p>
-$$
+<div>$$
 \boxed{
 \partial_n\chi=g_N
 \quad\text{on }\Gamma_N.
 }
-$$<p>
+$$</div><p>
 其弱形式为
 </p>
-$$
+<div>$$
 \boxed{
 \int_\Omega
 \nabla\chi\cdot\nabla\phi\,dx
 = \int_\Omega
 V\cdot\nabla\phi\,dx
-+
+&#43;
 \int_{\Gamma_N}
 (g_N-V\cdot n)\phi\,dS.
 }
-$$<p>
+$$</div><p>
 特别地，从最小化
 </p>
-$$
+<div>$$
 \int_\Omega|\nabla\chi-V|^2
-$$<p>
+$$</div><p>
 自然得到的条件是
 </p>
-$$
+<div>$$
 g_N=V\cdot n.
-$$<p>因此边界积分消失：
+$$</div><p>因此边界积分消失：
 </p>
-$$
+<div>$$
 \int_\Omega\nabla\chi\cdot\nabla\phi
 = \int_\Omega V\cdot\nabla\phi.
-$$<p>
+$$</div><p>
 也就是neuman边界条件是蕴含在V中的，直接用梯度场V限制，在离散求解中正常求解即可。</p>
 <h2 id="官方-poissonrecon-实现支持-freedirichletneumann-三种有限元边界类型当前重建程序默认使用-neumann其-pointweight0-对应原始非-screened-poissongithub4">如果 $V$ 在计算域边界附近已经衰减到零，那么
-$$
+$
 V\cdot n\approx0,
-$$
+$
 自然条件近似为齐次 Neumann：
-$$
+$
 \partial_n\chi=0.
-$$
+$
 官方 PoissonRecon 实现支持 Free、Dirichlet、Neumann 三种有限元边界类型，当前重建程序默认使用 Neumann；其 <code>pointWeight=0</code> 对应原始非 screened Poisson。([GitHub][4])
 </h2><h2 id="53-neumann-问题的兼容条件">5.3 Neumann 问题的兼容条件
-</h2><h2 id="如果-v-的支撑完全位于计算域内部这一条件通常自动成立">对
-$$
+</h2><h2 id="如果--的支撑完全位于计算域内部这一条件通常自动成立">对
+$
 \Delta\chi=\nabla\cdot V
-$$
+$
 在整个 $\Omega$ 上积分：
-$$
+$
 \int_\Omega\Delta\chi\,dx
 = \int_\Omega\nabla\cdot V\,dx.
-$$
+$
 利用散度定理：
-$$
+$
 \int_\Gamma\partial_n\chi\,dS
 = \int_\Gamma V\cdot n\,dS.
-$$
+$
 所以一般 Neumann 数据必须满足
-$$
+$
 \boxed{
 \int_\Gamma g_N\,dS
 = \int_\Gamma V\cdot n\,dS.
 }
-$$
+$
 自然条件 $g_N=V\cdot n$ 自动满足这一要求。
 若强行设置齐次 Neumann：
-$$
+$
 g_N=0,
-$$
+$
 就需要
-$$
+$
 \int_\Gamma V\cdot n\,dS=0.
-$$
+$
 如果 $V$ 的支撑完全位于计算域内部，这一条件通常自动成立。
 </h2><h1 id="六强形式和弱形式究竟有什么区别">六、强形式和弱形式究竟有什么区别
 </h1><div class="table-wrapper"><table>
@@ -1367,17 +1356,17 @@ $$
 </h2><p>弱解可能只有分片一阶可微，二阶导数可能不存在于普通函数意义下。但在额外正则性条件成立时，弱解可以提升为强解。</p>
 <h2 id="63-有限元实际求的是弱解">6.3 有限元实际求的是弱解
 </h2><h2 id="是良好定义的所以代码应主要基于弱形式组装">你的八叉树基函数可能是截断 B-spline、分片多项式或有限元基函数。它们通常只有有限阶连续性，不适合逐点计算
-$$
+$
 \Delta\chi.
-$$
+$
 但
-$$
+$
 \nabla B_i
-$$
+$
 以及积分
-$$
+$
 \int\nabla B_i\cdot\nabla B_j
-$$
+$
 是良好定义的，所以代码应主要基于弱形式组装。
 </h2><h1 id="七为什么只写-poisson-方程不能得到唯一解">七、为什么只写 Poisson 方程不能得到唯一解
 </h1><p>你提出的疑问是：</p>
@@ -1385,95 +1374,95 @@ $$
 <p>明明根据强形式或弱形式能够得到唯一的解 $x$，为什么还要限制边界条件？
 关键是：
 </p>
-$$
+<div>$$
 \boxed{\text{只给内部 PDE，通常根本没有唯一解。}}
-$$</blockquote>
+$$</div></blockquote>
 <h2 id="71-一个最简单的一维例子">7.1 一个最简单的一维例子
-</h2><h2 id="中的常数-b-仍然任意">考虑
-$$
-u''(x)=0,\qquad x\in(0,1).
-$$
+</h2><h2 id="中的常数--仍然任意">考虑
+$
+u&#39;&#39;(x)=0,\qquad x\in(0,1).
+$
 所有
-$$
-u(x)=ax+b
-$$
+$
+u(x)=ax&#43;b
+$
 都是解。
 仅凭内部方程无法确定 $a,b$。
 加入 Dirichlet 条件：
-$$
+$
 u(0)=0,\qquad u(1)=0,
-$$
+$
 才得到唯一解
-$$
+$
 u=0.
-$$
+$
 加入 Neumann 条件：
-$$
-u'(0)=u'(1)=0,
-$$
+$
+u&#39;(0)=u&#39;(1)=0,
+$
 只能推出
-$$
+$
 a=0,
-$$
+$
 但
-$$
+$
 u=b
-$$
+$
 中的常数 $b$ 仍然任意。
 </h2><h2 id="72-三维中的情况更严重">7.2 三维中的情况更严重
 </h2><h2 id="所以仅有内部-poisson-方程时解并不是只差一个常数而是可以相差整个调和函数空间只有加入边界条件后才会把这些自由度限制掉">假设 $\chi_1,\chi_2$ 都满足
-$$
+$
 \Delta\chi=\nabla\cdot V.
-$$
+$
 令
-$$
+$
 h=\chi_1-\chi_2,
-$$
+$
 则
-$$
+$
 \Delta h=0.
-$$
+$
 也就是说，两个解可以相差任意调和函数。
 所以仅有内部 Poisson 方程时，解并不是只差一个常数，而是可以相差整个调和函数空间。只有加入边界条件后，才会把这些自由度限制掉。
 </h2><h2 id="73-纯-neumann-为什么只差一个常数">7.3 纯 Neumann 为什么只差一个常数
 </h2><h2 id="或者指定输入点上的平均函数值">如果两个解还满足相同 Neumann 条件，则
-$$
+$
 \Delta h=0,
 \qquad
 \partial_n h=0.
-$$
+$
 有
-$$
+$
 \int_\Omega|\nabla h|^2\,dx
 = -\int_\Omega h\Delta h\,dx
-+
+&#43;
 \int_\Gamma h\partial_nh\,dS
 =0.
-$$
+$
 因此
-$$
+$
 \nabla h=0,
-$$
+$
 所以 $h$ 只能是常数。
 因此纯 Neumann Poisson 问题通常是：
-$$
+$
 \boxed{\text{解存在时，只在加法常数意义下唯一。}}
-$$
+$
 可以通过下列方式固定：
-$$
+$
 \int_\Omega\chi\,dx=0,
-$$
+$
 或者固定一个自由度：
-$$
+$
 x_k=0,
-$$
+$
 或者指定输入点上的平均函数值。
 </h2><h2 id="74-线性系统解唯一不代表-pde-本身不需要边界条件">7.4 &ldquo;线性系统解唯一&quot;不代表 PDE 本身不需要边界条件
 </h2><p>当你得到
 </p>
-$$
+<div>$$
 Ax=b
-$$<p>
+$$</div><p>
 时，矩阵 $A$ 已经包含了以下选择：</p>
 <ul>
 <li>计算域；</li>
@@ -1486,47 +1475,47 @@ $$<p>
 也就是说，边界条件往往已经被你<strong>隐式写进矩阵</strong>了。
 因此：
 
-$$
+<div>$$
 \boxed{
 Ax=b\text{ 唯一}
 \not\Rightarrow
 \text{未指定边界条件的连续 PDE 唯一}.
 }
-$$
+$$</div>
 更准确地说，是&quot;基函数空间、边界处理和 screening 共同定义的离散问题&quot;具有唯一解。</li>
 </ul>
 <hr>
 <h1 id="八screened-poisson-重建">八、Screened Poisson 重建
 </h1><p>传统 Poisson 只约束梯度：
 </p>
-$$
+<div>$$
 \nabla\chi\approx V.
-$$<p>
+$$</div><p>
 它对低频误差比较宽容，可能出现表面收缩、平滑过度或偏离输入点。
 Screened Poisson 额外要求输入点接近指定等值面：
 </p>
-$$
+<div>$$
 \chi(p_s)\approx a_s.
-$$<p>
+$$</div><p>
 通常
 </p>
-$$
+<div>$$
 a_s=\frac12.
-$$<p>
+$$</div><p>
 定义能量：
 </p>
-$$
+<div>$$
 \boxed{
 E_{\mathrm{SP}}(\chi)
 = \frac12
 \int_\Omega
 |\nabla\chi-V|^2\,dx
-+
+&#43;
 \frac{\lambda}{2}
 \sum_s\eta_s
 \big(\chi(p_s)-a_s\big)^2
 }
-$$<p>
+$$</div><p>
 其中：</p>
 <ul>
 <li>$\lambda$：screening 权重；</li>
@@ -1537,194 +1526,194 @@ Screened Poisson 的特征是 screening 项只定义在稀疏输入点上，而�
 <hr>
 <h2 id="81-screened-poisson-的弱形式">8.1 Screened Poisson 的弱形式
 </h2><h2 id="这是代码组装最应使用的形式">对 $\chi$ 做变分：
-$$
+$
 \int_\Omega
 (\nabla\chi-V)\cdot\nabla\phi\,dx
-+
+&#43;
 \lambda
 \sum_s\eta_s
 (\chi(p_s)-a_s)\phi(p_s)
 =0.
-$$
+$
 所以
-$$
+$
 \boxed{
 \int_\Omega
 \nabla\chi\cdot\nabla\phi\,dx
-+
+&#43;
 \lambda\sum_s\eta_s
 \chi(p_s)\phi(p_s)
 = \int_\Omega
 V\cdot\nabla\phi\,dx
-+
+&#43;
 \lambda\sum_s\eta_s
 a_s\phi(p_s).
 }
-$$
+$
 这是代码组装最应使用的形式。
 </h2><h2 id="82-screened-poisson-的形式强方程">8.2 Screened Poisson 的形式强方程
-</h2><h2 id="严格地说在三维无限维-h1-空间中任意点值不是连续泛函因此上述-dirac-强形式主要是一种形式表达实际代码中-chi_h-位于连续的有限维-b-spline-空间chi_hp_s-可以直接计算因此离散能量是完全明确的">引入采样算子
-$$
+</h2><h2 id="严格地说在三维无限维--空间中任意点值不是连续泛函因此上述-dirac-强形式主要是一种形式表达实际代码中--位于连续的有限维-b-spline-空间-可以直接计算因此离散能量是完全明确的">引入采样算子
+$
 S\chi=
 \begin{bmatrix}
 \chi(p_1)\\
 \vdots\\
 \chi(p_N)
 \end{bmatrix},
-$$
+$
 权重矩阵
-$$
+$
 W=\operatorname{diag}(\eta_1,\dots,\eta_N),
-$$
+$
 则能量可写为
-$$
+$
 E(\chi)
 = \frac12|\nabla\chi-V|_{L^2}^2
-+
+&#43;
 \frac{\lambda}{2}|S\chi-a|_W^2.
-$$
+$
 Euler–Lagrange 方程是
-$$
+$
 \boxed{
 -\Delta\chi
-+
+&#43;
 \lambda S^*WS\chi
 = -\nabla\cdot V
-+
+&#43;
 \lambda S^*Wa.
 }
-$$
+$
 如果形式化地把点采样写成 Dirac 分布：
-$$
+$
 \boxed{
 -\Delta\chi
-+
+&#43;
 \lambda\sum_s
 \eta_s\chi(p_s)\delta_{p_s}
 = -\nabla\cdot V
-+
+&#43;
 \lambda\sum_s
 \eta_s a_s\delta_{p_s}.
 }
-$$
+$
 这与经典的全域 screened Poisson
-$$
--\Delta\chi+\lambda\chi=f
-$$
+$
+-\Delta\chi&#43;\lambda\chi=f
+$
 不同。Poisson 表面重建使用的是<strong>稀疏点 screening</strong>。
 严格地说，在三维无限维 $H^1$ 空间中，任意点值不是连续泛函，因此上述 Dirac 强形式主要是一种形式表达。实际代码中 $\chi_h$ 位于连续的有限维 B-spline 空间，$\chi_h(p_s)$ 可以直接计算，因此离散能量是完全明确的。
 </h2><h1 id="九离散后得到什么矩阵">九、离散后得到什么矩阵
 </h1><p>设你已经构造出八叉树基函数
 </p>
-$$
+<div>$$
 \{B_j\}_{j=1}^{m},
-$$<p>
+$$</div><p>
 表示
 </p>
-$$
+<div>$$
 \chi_h(x)=\sum_{j=1}^{m}x_jB_j(x).
-$$<p>
+$$</div><p>
 令测试函数取 $B_i$。</p>
 <h2 id="91-poisson-刚度矩阵">9.1 Poisson 刚度矩阵
-</h2><h2 id="其中-mathbf-c-是表示常数函数的系数向量">$$
+</h2><h2 id="其中--是表示常数函数的系数向量">$
 \boxed{
 A_{ij}
 = \int_\Omega
 \nabla B_i\cdot\nabla B_j\,dx
 }
-$$
+$
 右端项：
-$$
+$
 \boxed{
 b_i
 = \int_\Omega
 V\cdot\nabla B_i\,dx.
 }
-$$
+$
 于是非 screened 系统为
-$$
+$
 \boxed{
 Ax=b.
 }
-$$
+$
 其中 $A$ 是对称半正定矩阵。
 对于纯 Neumann 边界，如果基函数能够表示常数，则
-$$
+$
 A\mathbf c=0
-$$
+$
 其中 $\mathbf c$ 是表示常数函数的系数向量。
 </h2><h2 id="92-screened-矩阵">9.2 Screened 矩阵
 </h2><h2 id="screened-poisson-的有限元离散会产生稀疏对称通常正定的线性系统并可利用八叉树层次结构进行多重网格求解普林斯顿图形组3">定义
-$$
+$
 C_{ij}
 = \sum_s
 \eta_s B_i(p_s)B_j(p_s),
-$$
+$
 以及
-$$
+$
 d_i
 = \sum_s
 \eta_s a_sB_i(p_s).
-$$
+$
 最终线性系统为
-$$
+$
 \boxed{
-(A+\lambda C)x
-= b+\lambda d.
+(A&#43;\lambda C)x
+= b&#43;\lambda d.
 }
-$$
+$
 其中：
-$$
+$
 A_{ij}
 = \int\nabla B_i\cdot\nabla B_j,
-$$
-$$
+$
+$
 C_{ij}
 = \sum_s\eta_sB_i(p_s)B_j(p_s),
-$$
-$$
+$
+$
 b_i
 = \int V\cdot\nabla B_i,
-$$
-$$
+$
+$
 d_i
 = \sum_s\eta_s a_sB_i(p_s).
-$$
+$
 Screened Poisson 的有限元离散会产生稀疏、对称、通常正定的线性系统，并可利用八叉树层次结构进行多重网格求解。([普林斯顿图形组][3])
 </h2><h1 id="十screening-为什么能消除常数零空间">十、Screening 为什么能消除常数零空间
 </h1><h2 id="screening-解决的是常数零空间和数据贴合问题边界条件仍决定函数在计算域边缘的行为">对任意常数 $c$：
-$$
-\nabla(\chi+c)=\nabla\chi.
-$$
+$
+\nabla(\chi&#43;c)=\nabla\chi.
+$
 所以非 screened 能量满足
-$$
-E_0(\chi+c)=E_0(\chi).
-$$
+$
+E_0(\chi&#43;c)=E_0(\chi).
+$
 它无法确定函数的整体偏移。
 但 screened 项变为
-$$
+$
 \sum_s
-(\chi(p_s)+c-a_s)^2,
-$$
+(\chi(p_s)&#43;c-a_s)^2,
+$
 一般会随 $c$ 改变。
 因此，只要至少有有效采样约束，screening 就会惩罚常数模式，使
-$$
-A+\lambda C
-$$
+$
+A&#43;\lambda C
+$
 从半正定变为正定。
 不过这不等于&quot;screened Poisson 不需要边界条件&rdquo;。
 原因是：当你把能量定义在整个 $H^1(\Omega)$ 中时，已经隐式采用了自然边界条件
-$$
+$
 \partial_n\chi=V\cdot n.
-$$
+$
 screening 解决的是常数零空间和数据贴合问题；边界条件仍决定函数在计算域边缘的行为。
 </h2><h1 id="十一dirichletneumann-对重建结果有什么实际影响">十一、Dirichlet、Neumann 对重建结果有什么实际影响
 </h1><h2 id="111-dirichlet">11.1 Dirichlet
 </h2><p>例如
 </p>
-$$
+<div>$$
 \chi=0\quad\text{on }\partial\Omega.
-$$<p>
+$$</div><p>
 作用是：</p>
 <ul>
 <li>明确把计算域边缘定义为物体外部；</li>
@@ -1736,9 +1725,9 @@ $$<p>
 <h2 id="112-neumann">11.2 Neumann
 </h2><p>例如
 </p>
-$$
+<div>$$
 \partial_n\chi=0.
-$$<p>
+$$</div><p>
 作用是：</p>
 <ul>
 <li>函数在边界法向方向上不变化；</li>
@@ -1773,22 +1762,22 @@ Envelope-constrained 重建实验表明，立方体上的 Dirichlet 条件能保
 <li>face balance 2:1。
 下一步可以按照以下模块实现。</li>
 </ul>
-<h2 id="131-构造向量场-v">13.1 构造向量场 $V$
+<h2 id="131-构造向量场">13.1 构造向量场 $V$
 </h2><p>将每个法向样本 splat 到其附近基函数：
 </p>
-$$
+<div>$$
 V(x)
 = \sum_j v_jB_j(x),
 \qquad
 v_j\in\mathbb R^3.
-$$<p>
+$$</div><p>
 样本 $p_s,n_s$ 对附近基函数的贡献可写为
 </p>
-$$
+<div>$$
 v_j
-\mathrel{+}=
+\mathrel{&#43;}=
 w_sB_j(p_s)n_s,
-$$<p>
+$$</div><p>
 或者使用与你平滑核相匹配的卷积/积分形式。
 这里的 $w_s$ 应考虑：</p>
 <ul>
@@ -1800,53 +1789,53 @@ $$<p>
 <hr>
 <h2 id="132-组装-poisson-项">13.2 组装 Poisson 项
 </h2><h2 id="">对所有支撑相交的基函数对：
-$$
+$
 A_{ij}
 = \int_\Omega
 \nabla B_i\cdot\nabla B_j\,dx.
-$$
+$
 因为基函数紧支撑，只有支撑重叠时矩阵项非零。
 右端项：
-$$
+$
 b_i
 = \int_\Omega
 V\cdot\nabla B_i\,dx.
-$$
+$
 如果 $V$ 也展开在基函数中：
-$$
+$
 V=\sum_k v_kB_k,
-$$
+$
 则
-$$
+$
 b_i
 = \sum_k
 v_k\cdot
 \int_\Omega
 B_k\nabla B_i\,dx.
-$$
+$
 </h2><h2 id="133-加入-screening">13.3 加入 screening
 </h2><h2 id="">遍历每个输入点，只对包含该点的局部基函数组装：
-$$
+$
 C_{ij}
-\mathrel{+}=
+\mathrel{&#43;}=
 \eta_sB_i(p_s)B_j(p_s),
-$$
-$$
+$
+$
 d_i
-\mathrel{+}=
+\mathrel{&#43;}=
 \eta_sa_sB_i(p_s).
-$$
+$
 然后求解：
-$$
-(A+\lambda C)x=b+\lambda d.
-$$
+$
+(A&#43;\lambda C)x=b&#43;\lambda d.
+$
 </h2><h2 id="134-处理边界">13.4 处理边界
 </h2><h3 id="齐次-dirichlet">齐次 Dirichlet
 </h3><p>保证最终空间满足
 </p>
-$$
+<div>$$
 B_i|_\Gamma=0.
-$$<p>
+$$</div><p>
 可以通过：</p>
 <ul>
 <li>删除越界支撑基；</li>
@@ -1857,98 +1846,98 @@ $$<p>
 </h3><p>标准弱形式中 Neumann 是自然条件，不一定需要直接固定边界自由度；但需要确保基函数构造、积分域和边界项与你采用的 Neumann 定义一致。</p>
 <h3 id="纯-neumann无-screening">纯 Neumann、无 screening
 </h3><h2 id="或固定一个自由度">需要显式处理常数零空间：
-$$
+$
 \int_\Omega\chi=0,
-$$
+$
 或固定一个自由度。
 </h2><h2 id="135-求解和提取">13.5 求解和提取
 </h2><h2 id="最后在叶节点网格上计算角点函数值并执行-marching-cubes同时处理不同八叉树深度之间的非一致面避免裂缝">求得 $x$ 后：
-$$
+$
 \chi_h(x)=\sum_jx_jB_j(x).
-$$
+$
 非 screened 可取
-$$
+$
 \gamma
 = \frac{\sum_s\eta_s\chi_h(p_s)}
 {\sum_s\eta_s}.
-$$
+$
 Screened 且目标值为 $0.5$ 时通常取
-$$
+$
 \gamma=0.5.
-$$
+$
 最后在叶节点网格上计算角点函数值并执行 Marching Cubes，同时处理不同八叉树深度之间的非一致面，避免裂缝。
 </h2><h1 id="十四最重要的逻辑链">十四、最重要的逻辑链
 </h1><p>可以把整个理论压缩为：
 </p>
-$$
+<div>$$
 \text{有向点云}
-$$<p>
+$$</div><p>
 </p>
-$$
+<div>$$
 \Downarrow
-$$<p>
+$$</div><p>
 </p>
-$$
+<div>$$
 \nabla\chi_M
 = n_{\mathrm{in}}\delta_{\partial M}
-$$<p>
+$$</div><p>
 </p>
-$$
+<div>$$
 \Downarrow\quad\text{平滑与离散}
-$$<p>
+$$</div><p>
 </p>
-$$
+<div>$$
 V(x)
 = \sum_s w_sF(x-p_s)n_s
-$$<p>
+$$</div><p>
 </p>
-$$
+<div>$$
 \Downarrow
-$$<p>
+$$</div><p>
 </p>
-$$
+<div>$$
 \min_\chi
 \int_\Omega
 |\nabla\chi-V|^2\,dx
-$$<p>
+$$</div><p>
 </p>
-$$
+<div>$$
 \Downarrow\quad\text{一阶变分}
-$$<p>
+$$</div><p>
 </p>
-$$
+<div>$$
 \int_\Omega
 \nabla\chi\cdot\nabla\phi
 = \int_\Omega
 V\cdot\nabla\phi
-$$<p>
+$$</div><p>
 </p>
-$$
+<div>$$
 \Downarrow\quad\text{Green/Stokes}
-$$<p>
+$$</div><p>
 </p>
-$$
+<div>$$
 \begin{cases}
-\Delta\chi=\nabla\cdot V,&\Omega,\\
-\partial_n\chi=V\cdot n,&\partial\Omega,
+\Delta\chi=\nabla\cdot V,&amp;\Omega,\\
+\partial_n\chi=V\cdot n,&amp;\partial\Omega,
 \end{cases}
-$$<p>
+$$</div><p>
 再加入点约束：
 </p>
-$$
+<div>$$
 \min_\chi
 \int_\Omega|\nabla\chi-V|^2
-+
+&#43;
 \lambda\sum_s
 (\chi(p_s)-a_s)^2,
-$$<p>
+$$</div><p>
 离散后得到：
 </p>
-$$
+<div>$$
 \boxed{
-(A+\lambda C)x=b+\lambda d.
+(A&#43;\lambda C)x=b&#43;\lambda d.
 }
-$$<p>
+$$</div><p>
 这里：</p>
 <ul>
 <li>Poisson 项恢复与法向一致的全局函数；</li>
@@ -1957,11 +1946,11 @@ $$<p>
 <li>八叉树基函数和 2:1 balance 决定有限元空间及稀疏矩阵结构。
 最容易混淆的一句话是：
 
-$$
+<div>$$
 \boxed{
-\text{弱形式不是"没有边界条件"，而是边界条件被编码在函数空间和边界项中。}
+\text{弱形式不是&#34;没有边界条件&#34;，而是边界条件被编码在函数空间和边界项中。}
 }
-$$
+$$</div>
 而你看到的唯一离散解 $x$，也不是&quot;Poisson 方程天然唯一&quot;，而是因为边界空间、screening、基函数截断或零空间约束已经替你完成了唯一性限定。
 [1]: <a class="link" href="https://hhoppe.com/poissonrecon.pdf"  target="_blank" rel="noopener"
     >https://hhoppe.com/poissonrecon.pdf</a> &ldquo;Poisson surface reconstruction&rdquo;
@@ -1975,91 +1964,91 @@ $$
     >https://www.cs.jhu.edu/~misha/MyPapers/ToG13.pdf</a> &ldquo;Screened Poisson surface reconstruction&rdquo;</li>
 </ul>
 <hr>
-<p>下面给出修复后的完整 Markdown 文本。已将所有行内公式统一为 $&hellip;$，所有独立公式块统一为独占一行的 </p>
-$$...$$<p>；修复了因 ===== 被渲染器误判为标题、因 \ 单反斜杠导致的环境换行失效、以及一些下标和括号损坏等问题，理论与表述保持原样。
+<p>下面给出修复后的完整 Markdown 文本。已将所有行内公式统一为 $...$，所有独立公式块统一为独占一行的 </p>
+<div>$$...$$</div><p>；修复了因 ===== 被渲染器误判为标题、因 \ 单反斜杠导致的环境换行失效、以及一些下标和括号损坏等问题，理论与表述保持原样。
 对，第一个问题可以直接回答：
 </p>
-$$
+<div>$$
 \boxed{
 \text{如果 Dirichlet 条件已经正确施加，并且 } \Gamma_D \text{ 非空，则通常不需要再加 } x_0=0 \text{ 或 } \sum_i x_i=0。
 }
-$$<p>
+$$</div><p>
 因为 Dirichlet 条件已经把常数零空间去掉了。
 一、Dirichlet 情况下为什么不需要再固定 $x_0=0$
 Poisson stiffness matrix 是：
 </p>
-$$
+<div>$$
 A_{ij} = \int_\Omega \nabla B_i\cdot \nabla B_j,dx.
-$$<p>
+$$</div><p>
 它对应能量：
 </p>
-$$
+<div>$$
 x^T A x = \int_\Omega
 \left|
 \nabla \left(
 \sum_i x_iB_i
 \right)
 \right|^2dx.
-$$<p>
+$$</div><p>
 如果是纯 Neumann / free boundary，常数函数满足：
 </p>
-$$
+<div>$$
 \nabla c = 0.
-$$<p>
+$$</div><p>
 所以：
 </p>
-$$
+<div>$$
 A\mathbf{1}=0.
-$$<p>
+$$</div><p>
 这就是奇异性的来源。
 但是 Dirichlet 条件要求：
 </p>
-$$
+<div>$$
 \chi|_{\partial\Omega}=0.
-$$<p>
+$$</div><p>
 如果一个函数同时满足：
 </p>
-$$
+<div>$$
 \nabla \chi=0
-$$<p>
+$$</div><p>
 和
 </p>
-$$
+<div>$$
 \chi|_{\partial\Omega}=0,
-$$<p>
+$$</div><p>
 那么它只能是：
 </p>
-$$
+<div>$$
 \chi\equiv 0.
-$$<p>
+$$</div><p>
 因此零空间消失。
 从连续理论讲，这是 Poincaré inequality 的结果：
 </p>
-$$
+<div>$$
 |\chi|_{L^2(\Omega)}
 \le C|\nabla\chi|_{L^2(\Omega)}
 \quad
 \text{for }
 \chi\in H^1_0(\Omega).
-$$<p>
+$$</div><p>
 也就是说，在 $H^1_0(\Omega)$ 这个 Dirichlet 空间里，梯度范数已经足够控制整个函数。
 所以矩阵变成正定：
 </p>
-$$
+<div>$$
 \boxed{
-x^TAx>0
+x^TAx&gt;0
 \quad
 \forall x\ne 0.
 }
-$$<p>
+$$</div><p>
 1.1 什么时候还可能需要额外约束？
 一般不需要，但有几个例外。
 情况 A：你实际上没有真正施加 Dirichlet
 比如你只是用了“不完整边界基函数”，但没有保证：
 </p>
-$$
+<div>$$
 \chi|_{\partial\Omega}=0.
-$$<p>
+$$</div><p>
 那它可能不是严格 Dirichlet，而是某种 hidden boundary treatment。
 此时矩阵可能：
 仍然奇异；
@@ -2072,17 +2061,17 @@ $$<p>
 情况 C：screening 与 Dirichlet 同时存在
 系统是：
 </p>
-$$
-(A+\lambda C)x=b+\lambda d.
-$$<p>
+<div>$$
+(A&#43;\lambda C)x=b&#43;\lambda d.
+$$</div><p>
 Dirichlet 已经使 $A$ 正定，screening 只是增强数据贴合，不是为了去零空间。
 1.2 工程建议
 如果你实现的是齐次 Dirichlet：
 </p>
-$$
+<div>$$
 \chi=0
 \quad\text{on }\partial\Omega,
-$$<p>
+$$</div><p>
 那么推荐做法是：
 构造所有自由度；
 标记 Dirichlet boundary DOF；
@@ -2090,75 +2079,75 @@ $$<p>
 只在 interior DOF 上求解。
 此时不要再额外加：
 </p>
-$$
+<div>$$
 x_0=0
-$$<p>
+$$</div><p>
 除非 $x_0$ 本来就是一个边界 DOF，且它的值已经由 Dirichlet 固定。
 否则你会多加一个非物理约束，导致解被错误压低或偏移。
 二、颜色重建的本质
 Poisson 重建的几何部分求的是一个隐式函数：
 </p>
-$$
+<div>$$
 \chi:\Omega\to\mathbb R.
-$$<p>
+$$</div><p>
 颜色重建则是求一个属性场：
 </p>
-$$
+<div>$$
 C:\Omega\to\mathbb R^3,
-$$<p>
+$$</div><p>
 其中：
 </p>
-$$
+<div>$$
 C(x)=
 \begin{bmatrix}
 R(x)\
 G(x)\
 B(x)
 \end{bmatrix}.
-$$<p>
+$$</div><p>
 最终在提取出来的网格顶点 $v$ 上赋值：
 </p>
-$$
+<div>$$
 \text{color}(v)=C(v).
-$$<p>
+$$</div><p>
 所以颜色重建可以理解成：
 </p>
-$$
+<div>$$
 \boxed{
 \text{在同一个八叉树函数空间里，再求一个或多个标量场。}
 }
-$$<p>
+$$</div><p>
 RGB 三个通道只是三个独立的标量场。
 三、最常见的颜色场模型：Screened harmonic interpolation
 输入有：
 </p>
-$$
+<div>$$
 (p_s,n_s,c_s),
-$$<p>
+$$</div><p>
 其中：
 </p>
-$$
+<div>$$
 c_s\in\mathbb R^3.
-$$<p>
+$$</div><p>
 希望：
 $C(p_s)$ 接近输入颜色 $c_s$；
 $C(x)$ 在空间中足够平滑；
 最终输出网格上的颜色连续、抗噪。
 可以定义能量：
 </p>
-$$
+<div>$$
 \boxed{
 E(C)
 = \frac{\alpha}{2}
 \int_\Omega
 |\nabla C(x)|^2dx
-+
+&#43;
 \frac{\lambda}{2}
 \sum_s
 \omega_s
 |C(p_s)-c_s|^2.
 }
-$$<p>
+$$</div><p>
 这里：
 $\alpha$：平滑强度；
 $\lambda$：数据贴合强度；
@@ -2167,36 +2156,36 @@ $c_s$：输入颜色；
 $C$：要恢复的连续颜色场。
 因为 RGB 是三维向量，所以：
 </p>
-$$
+<div>$$
 |\nabla C|^2
 |\nabla R|^2
-+
+&#43;
 |\nabla G|^2
-+
+&#43;
 |\nabla B|^2.
-$$<p>
+$$</div><p>
 也就是说，三个通道可以分别求：
 </p>
-$$
+<div>$$
 E(u)
 = \frac{\alpha}{2}
 \int_\Omega
 |\nabla u|^2dx
-+
+&#43;
 \frac{\lambda}{2}
 \sum_s
 \omega_s
 (u(p_s)-a_s)^2.
-$$<p>
+$$</div><p>
 其中 $u$ 是 R/G/B 任意一个通道，$a_s$ 是对应通道值。
 3.1 弱形式
 取测试函数 $\phi$，一阶变分得到：
 </p>
-$$
+<div>$$
 \alpha
 \int_\Omega
 \nabla u\cdot\nabla\phi,dx
-+
+&#43;
 \lambda
 \sum_s
 \omega_s
@@ -2205,82 +2194,82 @@ u(p_s)\phi(p_s)
 \sum_s
 \omega_s
 a_s\phi(p_s).
-$$<p>
+$$</div><p>
 这就是颜色场的 screened Poisson / screened harmonic interpolation。
 注意它和几何 screened Poisson 很像，但少了法向产生的右端项：
 几何：
 </p>
-$$
+<div>$$
 \int\nabla\chi\cdot\nabla\phi
-+
+&#43;
 \lambda\sum_s\chi(p_s)\phi(p_s)
 = \int V\cdot\nabla\phi
-+
+&#43;
 \lambda\sum_sa_s\phi(p_s).
-$$<p>
+$$</div><p>
 颜色：
 </p>
-$$
+<div>$$
 \alpha\int\nabla u\cdot\nabla\phi
-+
+&#43;
 \lambda\sum_su(p_s)\phi(p_s)
 = \lambda\sum_sa_s\phi(p_s).
-$$<p>
+$$</div><p>
 区别是：
 </p>
-$$
+<div>$$
 \boxed{
 \text{几何有 } V,\quad \text{颜色通常没有 } V。
 }
-$$<p>
+$$</div><p>
 颜色只是一个平滑插值问题。
 3.2 离散矩阵
 设颜色场展开为：
 </p>
-$$
+<div>$$
 u_h(x)
 = \sum_j y_jB_j(x).
-$$<p>
+$$</div><p>
 代入弱形式，得到：
 </p>
-$$
+<div>$$
 \boxed{
-(\alpha A+\lambda C)y
+(\alpha A&#43;\lambda C)y
 = \lambda d.
 }
-$$<p>
+$$</div><p>
 其中：
 </p>
-$$
+<div>$$
 A_{ij}
 = \int_\Omega
 \nabla B_i\cdot\nabla B_j,dx,
-$$<p>
+$$</div><p>
 </p>
-$$
+<div>$$
 C_{ij}
 = \sum_s
 \omega_sB_i(p_s)B_j(p_s),
-$$<p>
+$$</div><p>
 </p>
-$$
+<div>$$
 d_i
 = \sum_s
 \omega_sa_sB_i(p_s).
-$$<p>
+$$</div><p>
 对于 RGB，矩阵相同，只是右端不同：
 </p>
-$$
-(\alpha A+\lambda C)y^R=\lambda d^R,
-$$<p>
+<div>$$
+(\alpha A&#43;\lambda C)y^R=\lambda d^R,
+$$</div><p>
 </p>
-$$
-(\alpha A+\lambda C)y^G=\lambda d^G,
-$$<p>
+<div>$$
+(\alpha A&#43;\lambda C)y^G=\lambda d^G,
+$$</div><p>
 </p>
-$$
-(\alpha A+\lambda C)y^B=\lambda d^B.
-$$<p>
+<div>$$
+(\alpha A&#43;\lambda C)y^B=\lambda d^B.
+$$</div><p>
 所以工程上可以：
 组装一次矩阵；
 分解或预条件一次；
@@ -2289,53 +2278,53 @@ $$<p>
 如果你不想解一个 PDE，也可以直接用八叉树基函数做核回归。
 定义密度场：
 </p>
-$$
+<div>$$
 \rho(x)
 = \sum_s
 \omega_sK_s(x-p_s),
-$$<p>
+$$</div><p>
 定义颜色累积场：
 </p>
-$$
+<div>$$
 Q(x)
 = \sum_s
 \omega_sc_sK_s(x-p_s).
-$$<p>
+$$</div><p>
 那么颜色为：
 </p>
-$$
+<div>$$
 \boxed{
 C(x)
-= \frac{Q(x)}{\rho(x)+\varepsilon}.
+= \frac{Q(x)}{\rho(x)&#43;\varepsilon}.
 }
-$$<p>
+$$</div><p>
 这叫 normalized convolution / normalized splatting。
 如果使用同一套基函数 $B_j$，可以写成：
 </p>
-$$
+<div>$$
 \rho_j
-\mathrel{+}=
+\mathrel{&#43;}=
 \omega_sB_j(p_s),
-$$<p>
+$$</div><p>
 </p>
-$$
+<div>$$
 q_j
-\mathrel{+}=
+\mathrel{&#43;}=
 \omega_sc_sB_j(p_s).
-$$<p>
+$$</div><p>
 然后：
 </p>
-$$
+<div>$$
 \rho(x)=\sum_j\rho_jB_j(x),
-$$<p>
+$$</div><p>
 </p>
-$$
+<div>$$
 Q(x)=\sum_jq_jB_j(x),
-$$<p>
+$$</div><p>
 </p>
-$$
-C(x)=\frac{Q(x)}{\rho(x)+\varepsilon}.
-$$<p>
+<div>$$
+C(x)=\frac{Q(x)}{\rho(x)&#43;\varepsilon}.
+$$</div><p>
 这种方法非常便宜：
 不需要解线性系统；
 局部性强；
@@ -2347,14 +2336,14 @@ $$<p>
 五、颜色重建中最容易忽略的问题：颜色在表面上，不在体积里
 颜色本质上是定义在表面上的属性：
 </p>
-$$
+<div>$$
 c:S\to\mathbb R^3.
-$$<p>
+$$</div><p>
 但上面的方法把它扩展成了体函数：
 </p>
-$$
+<div>$$
 C:\Omega\to\mathbb R^3.
-$$<p>
+$$</div><p>
 这会带来一个问题：
 如果模型有两片非常接近但颜色不同的表面，三维体积平滑会把两边颜色混在一起。
 例如：
@@ -2366,31 +2355,31 @@ $$<p>
 5.1 更稳妥的做法：表面颜色重建
 先重建几何，得到网格 $S_h$，再在网格上求颜色：
 </p>
-$$
+<div>$$
 u:S_h\to\mathbb R.
-$$<p>
+$$</div><p>
 定义能量：
 </p>
-$$
+<div>$$
 E_S(u)
 = \frac{\alpha}{2}
 \int_{S_h}
 |\nabla_Su|^2dA
-+
+&#43;
 \frac{\lambda}{2}
 \sum_s
 \omega_s
 (u(\pi(p_s))-a_s)^2.
-$$<p>
+$$</div><p>
 其中：
 $\nabla_S$：表面梯度；
 $\pi(p_s)$：点 $p_s$ 投影到重建表面；
 $u$：网格顶点上的颜色通道。
 离散后是网格 Laplacian 系统：
 </p>
-$$
-(\alpha L+\lambda C_S)y=\lambda d_S.
-$$<p>
+<div>$$
+(\alpha L&#43;\lambda C_S)y=\lambda d_S.
+$$</div><p>
 这种方法：
 更适合最终 vertex color；
 不容易跨薄结构串色；
@@ -2405,9 +2394,9 @@ $$<p>
 不追求非常锐利的纹理边界。
 系统：
 </p>
-$$
-(\alpha A+\lambda C)y=\lambda d.
-$$<p>
+<div>$$
+(\alpha A&#43;\lambda C)y=\lambda d.
+$$</div><p>
 路线 B：density-normalized splatting
 适合：
 想快速实现；
@@ -2415,10 +2404,10 @@ $$<p>
 不想额外解线性系统。
 公式：
 </p>
-$$
+<div>$$
 C(x)=\frac{\sum_s\omega_sc_sK_s(x-p_s)}
-{\sum_s\omega_sK_s(x-p_s)+\varepsilon}.
-$$<p>
+{\sum_s\omega_sK_s(x-p_s)&#43;\varepsilon}.
+$$</div><p>
 路线 C：重建后在 mesh 上做颜色优化
 适合：
 薄结构；
@@ -2427,43 +2416,43 @@ $$<p>
 后续要做 texture atlas。
 系统：
 </p>
-$$
-(\alpha L+\lambda C_S)y=\lambda d_S.
-$$<p>
+<div>$$
+(\alpha L&#43;\lambda C_S)y=\lambda d_S.
+$$</div><p>
 七、density field 到底是什么
 Poisson reconstruction 里经常说的 density 其实不是单一概念，至少有三种：
 7.1 采样密度 sampling density
 这是点云在表面上的点密度：
 </p>
-$$
+<div>$$
 \rho_{\text{sample}}(p)
 \approx
 \frac{#{p_s\text{ near }p}}{\text{local surface area}}.
-$$<p>
+$$</div><p>
 它用于估计每个点代表的面积：
 </p>
-$$
+<div>$$
 a_s
 \approx
 \frac{1}{\rho_{\text{sample}}(p_s)}.
-$$<p>
+$$</div><p>
 在构造法向向量场时，合理的离散近似应该是：
 </p>
-$$
+<div>$$
 \int_S F(x-p)n(p)dA
 \approx
 \sum_s
 a_sF(x-p_s)n_s.
-$$<p>
+$$</div><p>
 所以几何向量场应更像：
 </p>
-$$
+<div>$$
 \boxed{
 V(x)
 = \sum_s
 a_s n_s K_s(x-p_s).
 }
-$$<p>
+$$</div><p>
 其中 $a_s$ 是面积权重。
 这个权重非常重要，因为如果某个区域采样特别密，直接相加会让该区域在 Poisson 方程里被过度强调。
 7.2 支持密度 / confidence density
@@ -2472,11 +2461,11 @@ $$<p>
 输出表面某个位置附近有多少输入点支持。
 定义可以是：
 </p>
-$$
+<div>$$
 \rho_{\text{conf}}(x)
 = \sum_s
 q_sK_s(x-p_s),
-$$<p>
+$$</div><p>
 其中：
 $q_s$：点置信度；
 $K_s$：局部核函数；
@@ -2490,9 +2479,9 @@ trimming 时常用 $\rho_{\text{conf}}$ 本身。
 7.3 screening 权重
 Screened Poisson 中的数据项：
 </p>
-$$
+<div>$$
 \lambda\sum_s\eta_s(\chi(p_s)-a_s)^2.
-$$<p>
+$$</div><p>
 这里的 $\eta_s$ 也是一种权重。
 它可以来自：
 采样面积；
@@ -2511,73 +2500,73 @@ trimming；
 八、八叉树上的 density field 怎么构造
 设你有八叉树基函数：
 </p>
-$$
+<div>$$
 {B_j}.
-$$<p>
+$$</div><p>
 对于每个输入点 $p_s$，找到所有支撑包含 $p_s$ 的基函数：
 </p>
-$$
+<div>$$
 \mathcal N(p_s)
 = {j:B_j(p_s)\ne0}.
-$$<p>
+$$</div><p>
 然后累积：
 </p>
-$$
+<div>$$
 D_j
-\mathrel{+}=
+\mathrel{&#43;}=
 q_sB_j(p_s).
-$$<p>
+$$</div><p>
 最终定义：
 </p>
-$$
+<div>$$
 \boxed{
 D(x)=\sum_jD_jB_j(x).
 }
-$$<p>
+$$</div><p>
 这就是一个八叉树上的平滑 density field。
 8.1 如果要 normalized density
 有时候还会同时累积权重：
 </p>
-$$
+<div>$$
 W_j
-\mathrel{+}=
+\mathrel{&#43;}=
 B_j(p_s).
-$$<p>
+$$</div><p>
 然后定义：
 </p>
-$$
+<div>$$
 D_j
 = \frac{\sum_s q_sB_j(p_s)}
-{\sum_s B_j(p_s)+\varepsilon}.
-$$<p>
+{\sum_s B_j(p_s)&#43;\varepsilon}.
+$$</div><p>
 但用于 SurfaceTrimmer 时，通常更希望 density 反映“有多少点支持”，因此不一定要归一化到平均值。
 8.2 多分辨率 density
 八叉树上常见做法不是只在一个分辨率上 splat，而是在与点所在深度相关的尺度上 splat。
 如果点 $p_s$ 位于深度 $d_s$，对应 cell size 为：
 </p>
-$$
+<div>$$
 h_s=2^{-d_s}.
-$$<p>
+$$</div><p>
 可以使用尺度相关核：
 </p>
-$$
+<div>$$
 K_s(x)=h_s^{-2}K\left(\frac{x-p_s}{h_s}\right)
-$$<p>
+$$</div><p>
 如果你估计的是表面采样密度，尺度归一化更接近 $h_s^{-2}$，因为点分布在二维表面上，而不是三维体积里。
 如果你只是需要一个相对 confidence，那么常数因子可以省略，只要阈值和它一致即可。
 九、density 如何参与 adaptive octree refinement
 常见策略是：
 </p>
-$$
+<div>$$
 \text{refine cell } c
 \quad\text{if}\quad
-N(c)>\tau_N
-$$<p>
+N(c)&gt;\tau_N
+$$</div><p>
 或者：
 </p>
-$$
-D(c)>\tau_D.
-$$<p>
+<div>$$
+D(c)&gt;\tau_D.
+$$</div><p>
 也就是说：
 点多的地方细分；
 点少的地方保持粗；
@@ -2585,70 +2574,70 @@ $$<p>
 曲率大的地方额外细分。
 更合理的 refinement criterion 可以写成：
 </p>
-$$
+<div>$$
 \text{refine}(c)
 \big[
-N(c)>\tau_N
+N(c)&gt;\tau_N
 \big]
 \lor
 \big[
-\text{normal variation}(c)>\tau_n
+\text{normal variation}(c)&gt;\tau_n
 \big]
 \lor
 \big[
-\text{screening residual}(c)>\tau_r
+\text{screening residual}(c)&gt;\tau_r
 \big].
-$$<p>
+$$</div><p>
 其中 normal variation 可以用：
 </p>
-$$
+<div>$$
 1-\left|
 \frac{\sum_{p_s\in c}n_s}
 {\sum_{p_s\in c}1}
 \right|.
-$$<p>
+$$</div><p>
 如果一个 cell 里的法向高度一致，这个值接近 0；如果法向变化很大，它会变大。
 十、SurfaceTrimmer 的本质
 Poisson reconstruction 通常会得到一个封闭等值面：
 </p>
-$$
+<div>$$
 S_h={x:\chi_h(x)=\gamma}.
-$$<p>
+$$</div><p>
 但它有一个天然问题：
 Poisson 方程会在缺失数据区域自动补洞和外推。
 这些补出来的部分有时是你想要的，比如扫描小洞；有时是不想要的，比如点云只覆盖半个物体，但 Poisson 强行给你封闭一大片虚假表面。
 SurfaceTrimmer 的作用就是：
 </p>
-$$
+<div>$$
 \boxed{
 \text{根据 density field 删除低置信度区域。}
 }
-$$<p>
+$$</div><p>
 最终保留的不是：
 </p>
-$$
+<div>$$
 \chi_h(x)=\gamma
-$$<p>
+$$</div><p>
 的全部等值面，而是：
 </p>
-$$
+<div>$$
 \boxed{
 \chi_h(x)=\gamma
 \quad\text{and}\quad
 D(x)\ge \tau.
 }
-$$<p>
+$$</div><p>
 十一、SurfaceTrimmer 的输入通常是什么
 SurfaceTrimmer 不一定直接读八叉树。通常它拿到的是已经提取出的 mesh：
 </p>
-$$
+<div>$$
 M=(V,F).
-$$<p>
+$$</div><p>
 每个顶点有一个 scalar density：
 </p>
-$$
+<div>$$
 d_i=D(v_i).
-$$<p>
+$$</div><p>
 也就是说，PoissonRecon 输出 mesh 时，不只输出：
 position；
 normal；
@@ -2659,117 +2648,117 @@ SurfaceTrimmer 就用这个 per-vertex scalar 做裁剪。
 十二、SurfaceTrimmer 的三角形裁剪算法
 给定阈值：
 </p>
-$$
+<div>$$
 \tau.
-$$<p>
+$$</div><p>
 对每个 mesh 顶点：
 </p>
-$$
+<div>$$
 s_i=d_i-\tau.
-$$<p>
+$$</div><p>
 如果：
 </p>
-$$
+<div>$$
 s_i\ge0
-$$<p>
+$$</div><p>
 说明顶点可信。
 如果：
 </p>
-$$
-s_i<0
-$$<p>
+<div>$$
+s_i&lt;0
+$$</div><p>
 说明顶点低密度。
 12.1 一个三角形的分类
 三角形有三个顶点：
 </p>
-$$
+<div>$$
 v_0,v_1,v_2.
-$$<p>
+$$</div><p>
 对应密度：
 </p>
-$$
+<div>$$
 d_0,d_1,d_2.
-$$<p>
+$$</div><p>
 情况 1：三个都高密度
 </p>
-$$
+<div>$$
 d_0,d_1,d_2\ge\tau.
-$$<p>
+$$</div><p>
 保留整个三角形。
 情况 2：三个都低密度
 </p>
-$$
-d_0,d_1,d_2<\tau.
-$$<p>
+<div>$$
+d_0,d_1,d_2&lt;\tau.
+$$</div><p>
 删除整个三角形。
 情况 3：一个高密度，两个低密度
 保留一个小三角形。
 假设：
 </p>
-$$
-d_0\ge\tau,\quad d_1<\tau,\quad d_2<\tau.
-$$<p>
+<div>$$
+d_0\ge\tau,\quad d_1&lt;\tau,\quad d_2&lt;\tau.
+$$</div><p>
 在边 $(v_0,v_1)$ 上求交点：
 </p>
-$$
+<div>$$
 t_{01}
 = \frac{\tau-d_0}{d_1-d_0}.
-$$<p>
+$$</div><p>
 </p>
-$$
+<div>$$
 q_{01}
-= (1-t_{01})v_0+t_{01}v_1.
-$$<p>
+= (1-t_{01})v_0&#43;t_{01}v_1.
+$$</div><p>
 在边 $(v_0,v_2)$ 上：
 </p>
-$$
+<div>$$
 t_{02}
 = \frac{\tau-d_0}{d_2-d_0}.
-$$<p>
+$$</div><p>
 </p>
-$$
+<div>$$
 q_{02}
-= (1-t_{02})v_0+t_{02}v_2.
-$$<p>
+= (1-t_{02})v_0&#43;t_{02}v_2.
+$$</div><p>
 保留三角形：
 </p>
-$$
+<div>$$
 (v_0,q_{01},q_{02}).
-$$<p>
+$$</div><p>
 情况 4：两个高密度，一个低密度
 保留一个四边形，通常拆成两个三角形。
 假设：
 </p>
-$$
-d_0,d_1\ge\tau,\quad d_2<\tau.
-$$<p>
+<div>$$
+d_0,d_1\ge\tau,\quad d_2&lt;\tau.
+$$</div><p>
 边 $(v_0,v_2)$ 交点：
 </p>
-$$
+<div>$$
 q_{02}
-= (1-t_{02})v_0+t_{02}v_2.
-$$<p>
+= (1-t_{02})v_0&#43;t_{02}v_2.
+$$</div><p>
 边 $(v_1,v_2)$ 交点：
 </p>
-$$
+<div>$$
 q_{12}
-= (1-t_{12})v_1+t_{12}v_2.
-$$<p>
+= (1-t_{12})v_1&#43;t_{12}v_2.
+$$</div><p>
 保留四边形：
 </p>
-$$
+<div>$$
 (v_0,v_1,q_{12},q_{02}).
-$$<p>
+$$</div><p>
 再拆成：
 </p>
-$$
+<div>$$
 (v_0,v_1,q_{12})
-$$<p>
+$$</div><p>
 和
 </p>
-$$
+<div>$$
 (v_0,q_{12},q_{02}).
-$$<p>
+$$</div><p>
 12.2 其他属性也一起插值
 如果顶点有：
 normal；
@@ -2780,30 +2769,30 @@ confidence；
 $\chi$ value；
 那么新交点属性也用同样的 $t$ 插值：
 </p>
-$$
+<div>$$
 a_q
-= (1-t)a_i+ta_j.
-$$<p>
+= (1-t)a_i&#43;ta_j.
+$$</div><p>
 normal 插值后需要 normalize：
 </p>
-$$
+<div>$$
 n_q
-= \frac{(1-t)n_i+tn_j}
-{|(1-t)n_i+tn_j|}.
-$$<p>
+= \frac{(1-t)n_i&#43;tn_j}
+{|(1-t)n_i&#43;tn_j|}.
+$$</div><p>
 十三、SurfaceTrimmer 本质上不是重新 Poisson 求解
 这一点很重要。
 SurfaceTrimmer 通常不是重新求：
 </p>
-$$
+<div>$$
 \chi
-$$<p>
+$$</div><p>
 也不是重新解 PDE。
 它是在已经提取的网格上做：
 </p>
-$$
+<div>$$
 D(v)\ge\tau
-$$<p>
+$$</div><p>
 的 clipping。
 所以它会把原本 watertight 的 Poisson 网格裁成 open surface。
 这就是为什么 SurfaceTrimmer 常用于：
@@ -2817,16 +2806,16 @@ $$<p>
 方法 1：手动阈值
 选择：
 </p>
-$$
+<div>$$
 \tau = 5,\ 6,\ 7,\ldots
-$$<p>
+$$</div><p>
 这种常见于 depth-like density。
 方法 2：按分位数
 例如保留 density 最高的 90% 区域：
 </p>
-$$
+<div>$$
 \tau=\operatorname{percentile}(D,10%).
-$$<p>
+$$</div><p>
 方法 3：根据直方图 valley
 如果 density 分布有两个峰：
 高峰：真实扫描区域；
@@ -2841,63 +2830,63 @@ $$<p>
 你可以把所有东西都写成同一个八叉树 FEM 框架：
 15.1 几何隐式函数
 </p>
-$$
+<div>$$
 \chi_h(x)=\sum_jx_jB_j(x).
-$$<p>
+$$</div><p>
 解：
 </p>
-$$
-(A+\lambda C)x=b+\lambda d.
-$$<p>
+<div>$$
+(A&#43;\lambda C)x=b&#43;\lambda d.
+$$</div><p>
 15.2 density field
 </p>
-$$
+<div>$$
 D_h(x)=\sum_j\rho_jB_j(x).
-$$<p>
+$$</div><p>
 累积：
 </p>
-$$
+<div>$$
 \rho_j
-\mathrel{+}=
+\mathrel{&#43;}=
 q_sB_j(p_s).
-$$<p>
+$$</div><p>
 通常不需要解 PDE。
 15.3 color numerator field
 </p>
-$$
+<div>$$
 Q_h(x)=\sum_jq_jB_j(x),
-$$<p>
+$$</div><p>
 </p>
-$$
+<div>$$
 q_j
-\mathrel{+}=
+\mathrel{&#43;}=
 q_sc_sB_j(p_s).
-$$<p>
+$$</div><p>
 然后：
 </p>
-$$
-C_h(x)=\frac{Q_h(x)}{D_h(x)+\varepsilon}.
-$$<p>
+<div>$$
+C_h(x)=\frac{Q_h(x)}{D_h(x)&#43;\varepsilon}.
+$$</div><p>
 这是 splatting 版本。
 15.4 color PDE version
 也可以解：
 </p>
-$$
-(\alpha A+\lambda C)y=\lambda d.
-$$<p>
+<div>$$
+(\alpha A&#43;\lambda C)y=\lambda d.
+$$</div><p>
 其中：
 </p>
-$$
+<div>$$
 C_{ij}
 = \sum_s
 \omega_sB_i(p_s)B_j(p_s),
-$$<p>
+$$</div><p>
 </p>
-$$
+<div>$$
 d_i
 = \sum_s
 \omega_sa_sB_i(p_s).
-$$<p>
+$$</div><p>
 十六、你写代码时可以这样组织
 Step 1：建树
 根据点云位置、法向变化、密度建 adaptive octree。
@@ -2911,124 +2900,124 @@ support overlap。
 Step 3：估计 sampling density
 对每个点：
 </p>
-$$
+<div>$$
 \rho_s
 = \sum_{t\in N(s)}
 K\left(
 \frac{|p_s-p_t|}{h_s}
 \right).
-$$<p>
+$$</div><p>
 面积权重：
 </p>
-$$
-a_s=\frac{1}{\rho_s+\varepsilon}.
-$$<p>
+<div>$$
+a_s=\frac{1}{\rho_s&#43;\varepsilon}.
+$$</div><p>
 Step 4：构造几何向量场
 </p>
-$$
+<div>$$
 V(x)
 = \sum_s
 a_sn_sK_s(x-p_s).
-$$<p>
+$$</div><p>
 离散右端：
 </p>
-$$
+<div>$$
 b_i
 = \int_\Omega V\cdot\nabla B_i,dx.
-$$<p>
+$$</div><p>
 实际可以直接 splat：
 </p>
-$$
+<div>$$
 b_i
-\mathrel{+}=
+\mathrel{&#43;}=
 a_s n_s\cdot \nabla B_i(p_s)
-$$<p>
+$$</div><p>
 或者用更精确的 cell quadrature：
 </p>
-$$
+<div>$$
 b_i
 = \sum_{\text{cells }c}
 \int_c
 V\cdot\nabla B_i,dx.
-$$<p>
+$$</div><p>
 Step 5：screening
 </p>
-$$
+<div>$$
 C_{ij}
-\mathrel{+}=
+\mathrel{&#43;}=
 \eta_sB_i(p_s)B_j(p_s),
-$$<p>
+$$</div><p>
 </p>
-$$
+<div>$$
 d_i
-\mathrel{+}=
+\mathrel{&#43;}=
 \eta_sa_s^{\chi}B_i(p_s).
-$$<p>
+$$</div><p>
 如果目标等值为 0.5：
 </p>
-$$
+<div>$$
 a_s^\chi=0.5.
-$$<p>
+$$</div><p>
 Step 6：求解几何
 </p>
-$$
-(A+\lambda C)x=b+\lambda d.
-$$<p>
+<div>$$
+(A&#43;\lambda C)x=b&#43;\lambda d.
+$$</div><p>
 Step 7：构造 density field
 </p>
-$$
+<div>$$
 D_j
-\mathrel{+}=
+\mathrel{&#43;}=
 q_sB_j(p_s).
-$$<p>
+$$</div><p>
 输出网格顶点 $v$ 的密度：
 </p>
-$$
+<div>$$
 D(v)=\sum_jD_jB_j(v).
-$$<p>
+$$</div><p>
 Step 8：颜色
 简单版：
 </p>
-$$
+<div>$$
 Q_j
-\mathrel{+}=
+\mathrel{&#43;}=
 q_sc_sB_j(p_s),
-$$<p>
+$$</div><p>
 </p>
-$$
+<div>$$
 C(v)=
 \frac{\sum_jQ_jB_j(v)}
-{\sum_jD_jB_j(v)+\varepsilon}.
-$$<p>
+{\sum_jD_jB_j(v)&#43;\varepsilon}.
+$$</div><p>
 高质量版：
 </p>
-$$
-(\alpha A+\lambda C)y^R=\lambda d^R,
-$$<p>
+<div>$$
+(\alpha A&#43;\lambda C)y^R=\lambda d^R,
+$$</div><p>
 </p>
-$$
-(\alpha A+\lambda C)y^G=\lambda d^G,
-$$<p>
+<div>$$
+(\alpha A&#43;\lambda C)y^G=\lambda d^G,
+$$</div><p>
 </p>
-$$
-(\alpha A+\lambda C)y^B=\lambda d^B.
-$$<p>
+<div>$$
+(\alpha A&#43;\lambda C)y^B=\lambda d^B.
+$$</div><p>
 Step 9：提取等值面
 </p>
-$$
+<div>$$
 \chi_h(x)=\gamma.
-$$<p>
+$$</div><p>
 对每个 MC vertex $v$，同时评估：
 </p>
-$$
+<div>$$
 D(v),\quad C(v),\quad \nabla\chi(v).
-$$<p>
+$$</div><p>
 Step 10：Surface trimming
 保留：
 </p>
-$$
+<div>$$
 D(v)\ge\tau
-$$<p>
+$$</div><p>
 的区域。
 对跨阈值三角形做线性裁剪。
 十七、一个关键实现建议
@@ -3042,45 +3031,45 @@ $$<p>
 十八、最重要的总结
 Dirichlet：
 </p>
-$$
+<div>$$
 \boxed{
 \chi|_{\partial\Omega}=0
 \Rightarrow
 A\text{ 通常正定，不需要 }x_0=0.
 }
-$$<p>
+$$</div><p>
 颜色：
 </p>
-$$
+<div>$$
 \boxed{
 \text{颜色重建可以看作属性场的 screened interpolation。}
 }
-$$<p>
+$$</div><p>
 density：
 </p>
-$$
+<div>$$
 \boxed{
 \text{density 是点云对重建表面的支持度，不是 Poisson 隐式函数本身。}
 }
-$$<p>
+$$</div><p>
 SurfaceTrimmer：
 </p>
-$$
+<div>$$
 \boxed{
 \text{不是重新解 PDE，而是在已提取网格上根据 density 裁剪低置信区域。}
 }
-$$<p>
+$$</div><p>
 你现在可以把整个 PoissonRecon 扩展理解成：
 </p>
-$$
+<div>$$
 \text{geometry field}
-+
+&#43;
 \text{density field}
-+
+&#43;
 \text{attribute field}
-+
+&#43;
 \text{confidence-based extraction}.
-$$
+$$</div>
 </section>
 
 
@@ -3130,6 +3119,7 @@ $$
 
     
 </article>
+
 
     
 
