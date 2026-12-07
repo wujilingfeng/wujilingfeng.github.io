@@ -9,7 +9,7 @@
 
 <link rel='canonical' href='https://wujilingfeng.github.io/p/haskell%E5%AD%A6%E4%B9%A0/'>
 
-<link rel="stylesheet" href="../../scss/style.min.9a6f47bb0cccb59cea32f2407a4d279494201cb8a12596986b2cc96158da0dea.css"><meta property='og:title' content="Haskell学习">
+<link rel="stylesheet" href="../../scss/style.min.de3a75caf6fa19996334eb8c32b21c06aec4a37f1cc8a941a81a416f113779ce.css"><meta property='og:title' content="Haskell学习">
 <meta property='og:description' content="\nhaskell一种基于算子思想（functional）编程语言,以前我也设想过一种基于算子思想的编程语言，因为数学中所有空间集合的作用都可以理解为算子\n学习haskell要避免工程繁杂概念的弊端，有时努力回想以前的数学概念代替工程概念是有好处的，首先工程概念名词繁杂不长久，而数学是所有学科(除了哲学)最长久的学科。(这种长久性是“知识成立”的时间)\n比如手机cpu的架构和勾股定理，勾股定理在欧式几何中成立，之后发现在其他几何中不成立，而手机cpu的架构只是工程架构，几个月后就发生改变或者优化。所以勾股定理比c语言，计算机，鸿霥，甚至牛顿力学还要长久，那么为什么不学习寿命更长久的知识而要学习繁杂短暂的知识?\n可以说未来属于算子类型语言cop,haskell，而不是工程类语言c,c++,java,python&hellip;\n">
 <meta property='og:url' content='https://wujilingfeng.github.io/p/haskell%E5%AD%A6%E4%B9%A0/'>
 <meta property='og:site_name' content='五级灵风'>
@@ -349,11 +349,11 @@
         
         <div class="widget--toc">
             <nav id="TableOfContents">
-  <ol>
+  <ul>
     <li>
-      <ol>
+      <ul>
         <li>
-          <ol>
+          <ul>
             <li></li>
             <li><a href="#逻辑">逻辑</a></li>
             <li><a href="#模式匹配">模式匹配</a></li>
@@ -365,11 +365,11 @@
             <li><a href="#范畴和函子">范畴和函子</a></li>
             <li><a href="#单子">单子</a></li>
             <li><a href="#总结">总结</a></li>
-          </ol>
+          </ul>
         </li>
-      </ol>
+      </ul>
     </li>
-  </ol>
+  </ul>
 </nav>
         </div>
     </section>
@@ -437,7 +437,7 @@
 
 
                 <time class="article-time--reading">
-                    阅读时长: 3 分钟
+                    阅读时长: 4 分钟
                 </time>
             </div>
         
@@ -523,12 +523,12 @@
 					<td>a是否是奇数</td>
 			</tr>
 			<tr>
-					<td>.和$</td>
-					<td>($) :: (a -&gt; b) -&gt; a -&gt; b 和(.) :: (b -&gt; c) -&gt; (a -&gt; b) -&gt; a -&gt; c，详细解释见下</td>
+					<td><code>(.)</code> 和 <code>($)</code></td>
+					<td><code>(.) :: (b -&gt; c) -&gt; (a -&gt; b) -&gt; a -&gt; c</code> 是函数复合；<code>($) :: (a -&gt; b) -&gt; a -&gt; b</code> 是函数应用。</td>
 			</tr>
 			<tr>
-					<td></td>
-					<td>取出列表的前n个元素</td>
+					<td><code>take n</code></td>
+					<td>取出列表的前 <code>n</code> 个元素</td>
 			</tr>
 			<tr>
 					<td>map a [1,2..]</td>
@@ -568,30 +568,6 @@
 			</tr>
 			<tr>
 					<td>asin</td>
-					<td></td>
-			</tr>
-			<tr>
-					<td></td>
-					<td></td>
-			</tr>
-			<tr>
-					<td></td>
-					<td></td>
-			</tr>
-			<tr>
-					<td></td>
-					<td></td>
-			</tr>
-			<tr>
-					<td></td>
-					<td></td>
-			</tr>
-			<tr>
-					<td></td>
-					<td></td>
-			</tr>
-			<tr>
-					<td></td>
 					<td></td>
 			</tr>
 	</tbody>
@@ -879,85 +855,95 @@
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>上面的Circle和Rectangel是两个算子，Circle作用两个参数,且这两个参数分属Float 类型。Shape则是两个算子所属的类型。</p>
-<p>上面虽然讲Haskell秉承万物皆算子，但是上面的Shape和Mybool却不是算子，实际上类型都不是算子，比如Integer（haskell没有把它看作算子，但是却看成函子，详细见下）。</p>
-<p>带参数的类型,这个参数表示的是类型。</p>
+<p>这里要区分值和类型。比如，<code>Circle</code> 接受两个 <code>Float</code> 值，构造一个 <code>Shape</code> 值。类型构造器则可以接受类型参数：</p>
 <div class="highlight"><div style="color:#abb2bf;background-color:#282c34;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
 <table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
 <pre tabindex="0" style="color:#abb2bf;background-color:#282c34;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f">1
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#abb2bf;background-color:#282c34;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-haskell" data-lang="haskell"><span style="display:flex;"><span><span style="color:#c678dd">data</span> <span style="color:#e5c07b">Node</span> <span style="color:#e06c75">a</span> <span style="color:#56b6c2">=</span><span style="color:#e5c07b">Cons</span> <span style="color:#e06c75">a</span> (<span style="color:#e5c07b">Node</span> <span style="color:#e06c75">a</span>)
+<pre tabindex="0" style="color:#abb2bf;background-color:#282c34;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-haskell" data-lang="haskell"><span style="display:flex;"><span><span style="color:#c678dd">data</span> <span style="color:#e5c07b">Node</span> <span style="color:#e06c75">a</span> <span style="color:#56b6c2">=</span> <span style="color:#e5c07b">Cons</span> <span style="color:#e06c75">a</span> (<span style="color:#e5c07b">Node</span> <span style="color:#e06c75">a</span>)
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>这只有一个算子，那就是Cons 。它作用于两个参数,这两个参数属于类型 a和 (Node a)。系统找不到类型a的定义，自然表明它是任何类型，Node a则是引用了自身的定义。</p>
-<p>Node a是Cons算子属于的类型.</p>
-<p>上面讲Haskell没有把Shape等视为算子，但是Haskell却把Shape 和Node a等视为函子。因为它是类型到类型的映射，比如Shape 是常量 ,而Node  则是把类型a映射为 Node,即a-&gt;Node a。Node a也是函子，只不过它是常量。</p>
-<p>所有类型都视为函子。</p>
+</div><p><code>Node</code> 接受类型参数 <code>a</code>，得到类型 <code>Node a</code>。数据构造器 <code>Cons</code> 接受一个 <code>a</code> 类型的值和一个 <code>Node a</code> 类型的值，返回一个新的 <code>Node a</code>。要让 <code>Node</code> 成为 <code>Functor</code> 的实例，还需要定义如何把函数作用到其中的元素上。</p>
 <p><a class="link" href="https://www.cnblogs.com/livewithnorest/archive/2012/08/02/2620718.html"  target="_blank" rel="noopener"
-    >https://www.cnblogs.com/livewithnorest/archive/2012/08/02/2620718.html</a>)</p>
+    >相关学习笔记</a></p>
 <h4 id="范畴和函子">范畴和函子
 </h4><p>这里是<a class="link" href="https://en.wikipedia.org/wiki/Functor"  target="_blank" rel="noopener"
     >范畴和函子定义</a></p>
 <h5 id="范畴">范畴
 </h5><ul>
-<li>范畴C包含&quot;物件&quot;，记为obj(C)(比如拓扑空间的开集就是Hausdoff空间的物件)</li>
-<li>范畴C包含态射或者箭头，改态射将物件a映射为物件b,记为$Hom_C \left(a,b\right)$</li>
-<li>范畴C,态射之间存在&quot;作用&quot;或者二元运算，称作态射的复合，这样的态射构成&quot;幺半群（满足结合律和单位元）&quot;。[^1]</li>
+<li>范畴 $C$ 包含对象和对象之间的态射。对象 $A$ 到 $B$ 的态射全体记为 $\operatorname{Hom}_C(A,B)$。</li>
+<li>若 $f:A\to B$、$g:B\to D$，可将它们复合为 $g\circ f:A\to D$。复合满足结合律，每个对象都有恒等态射。固定一个对象时，它到自身的态射在复合下构成幺半群。</li>
 </ul>
+<div class="line-diagram">
+<p><img src="../../p/haskell%E5%AD%A6%E4%B9%A0/cate.png"
+	width="700"
+	height="666"
+	srcset="../../p/haskell%E5%AD%A6%E4%B9%A0/cate_hu_38def3108e0f2994.png 480w, ../../p/haskell%E5%AD%A6%E4%B9%A0/cate_hu_d4dee6f1520c3745.png 1024w"
+	loading="lazy"
+	
+		alt="范畴中的对象与态射"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="105"
+		data-flex-basis="252px"
+	
+></p>
+</div>
 <h5 id="函子">函子
-</h5><p>设C和D为范畴，函子F是C到D的映射，满足</p>
-<ul>
-<li>将C的每个物件$X\in C$映射至$F\left(X\right)\in D$上</li>
-<li>将C的每个态射$f\in Hom_C\left(a,b\right)$映射至$F\left(f\right)\in Hom_D\left(F\left(a\right),F\left(b\right)\right)$</li>
-<li>将C的态射的单位元映射到D的态射单位元</li>
-<li>对”态射构成的幺半群“是“同态”。<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
-</ul>
-<p>按照定义范畴有一堆集合，和箭头。</p>
-<p>{% asset_img cate.png 范畴 %}</p>
-<p>函子是范畴和范畴之间集合的箭头</p>
-<p>{% asset_img functor.png 函子 %}</p>
-<p>如上图，假设A,B是范畴1的集合，C,D是范畴2的集合，A到C的箭头是函子，B到D的箭头是函子，那么从A到B的箭头可以诱导C到D的箭头。</p>
-<p>注意上面讲：类型类主要用来让函数（算子）接受不同类型的参数。</p>
-<p>数学上函子不但联系了两个范畴的对象，还将两个范畴的箭头进行联系。而Haskell的类型系统只是完成了两个范畴对象的对应(没有给出映射)。</p>
-<p>比如<code>[Int]</code>联系了集合Int 和 [Int],并没有映射，它们之间也没有映射。</p>
-<p>haskell有个类型类Functor,这里的Functor主要解决两个对应类型之间的诱导映射。每一个类型都联系了两个类型（比如Int类型联系了Int到自身），这里的Functor（它的核心是算子fmap）主要解决类型诱导的映射问题。</p>
-<p>你已经注意到这里我说的函子都是数学上严格定义的函子，haskell的Functor虽然名字叫函子，它并非严格意义的函子，上面也说了：它是主要是解决类型诱导的映射。</p>
+</h5><p>从范畴 $C$ 到范畴 $D$ 的协变函子 $F$ 把对象 $A$ 映到对象 $F(A)$，把态射 $f:A\to B$ 映到态射 $F(f):F(A)\to F(B)$，并保持恒等态射与复合：</p>
+<div>$$
+F(\operatorname{id}_A)=\operatorname{id}_{F(A)},\qquad
+F(g\circ f)=F(g)\circ F(f).
+$$</div><div class="line-diagram">
+<p><img src="../../p/haskell%E5%AD%A6%E4%B9%A0/functor.png"
+	width="1316"
+	height="793"
+	srcset="../../p/haskell%E5%AD%A6%E4%B9%A0/functor_hu_ac875ab32a0efa4d.png 480w, ../../p/haskell%E5%AD%A6%E4%B9%A0/functor_hu_f7e81de352f187b1.png 1024w"
+	loading="lazy"
+	
+		alt="函子同时映射对象与态射"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="165"
+		data-flex-basis="398px"
+	
+></p>
+</div>
+<p>在 Haskell 中，类型构造器 <code>f</code> 描述对象的对应关系，<code>fmap</code> 描述函数的对应关系。例如，列表构造器把类型 <code>a</code> 映到 <code>[a]</code>，而 <code>map</code> 把函数 <code>a -&gt; b</code> 提升为逐个变换元素的函数 <code>[a] -&gt; [b]</code>。列表的 <code>Functor</code> 实例可写为：</p>
 <div class="highlight"><div style="color:#abb2bf;background-color:#282c34;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
 <table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
 <pre tabindex="0" style="color:#abb2bf;background-color:#282c34;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f">1
 </span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f">2
 </span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f">3
 </span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f">5
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
 <pre tabindex="0" style="color:#abb2bf;background-color:#282c34;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-haskell" data-lang="haskell"><span style="display:flex;"><span><span style="color:#c678dd">class</span> <span style="color:#e5c07b">Functor</span> <span style="color:#e06c75">f</span> <span style="color:#c678dd">where</span>
-</span></span><span style="display:flex;"><span>	<span style="color:#e06c75">fmap</span><span style="color:#56b6c2">::</span> (<span style="color:#e06c75">a</span><span style="color:#56b6c2">-&gt;</span><span style="color:#e06c75">a</span>)<span style="color:#56b6c2">-&gt;</span><span style="color:#e06c75">f</span> <span style="color:#e06c75">a</span><span style="color:#56b6c2">-&gt;</span><span style="color:#e06c75">f</span> <span style="color:#e06c75">a</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#e06c75">fmap</span> <span style="color:#56b6c2">::</span> (<span style="color:#e06c75">a</span> <span style="color:#56b6c2">-&gt;</span> <span style="color:#e06c75">b</span>) <span style="color:#56b6c2">-&gt;</span> <span style="color:#e06c75">f</span> <span style="color:#e06c75">a</span> <span style="color:#56b6c2">-&gt;</span> <span style="color:#e06c75">f</span> <span style="color:#e06c75">b</span>
+</span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#c678dd">instance</span> <span style="color:#e5c07b">Functor</span> <span style="color:#e5c07b">[]</span> <span style="color:#c678dd">where</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#e06c75">fmap</span> <span style="color:#56b6c2">=</span> <span style="color:#e06c75">map</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><h4 id="单子">单子
-</h4><p>设有范畴C,T是$C\to C$的函子，u是$c\to TC$的函子，v是$TTC\to TC$的函子，如果u，v满足$vTu=vuT=id$和$uTu=uuT:T^3C\to TC$,那么称$\left(T,u,v\right)$是C的单子。</p>
-<p>haskell语言单子与数学上单子不同，主要体现在不严谨性，比如现在的haskell 的Monad的return函数在$TC$上没有定义,整个函数也没有定义在$TTC$&hellip;,而且函数式编程语言的定义:自函子上的幺半群并非数学上的定义，应该是编程语言自己加的结构。</p>
+</div><p>实例应满足 <code>fmap id = id</code> 和 <code>fmap (g . h) = fmap g . fmap h</code>，分别对应保持恒等态射和保持复合。<a class="link" href="https://www.haskell.org/onlinereport/haskell2010/haskellch6.html"  target="_blank" rel="noopener"
+    >Haskell 2010 语言报告，第 6.3.5 节</a></p>
+<h4 id="单子">单子
+</h4><p>范畴 $C$ 上的单子由自函子 $T:C\to C$ 和两个自然变换组成。单位 $\eta:\operatorname{Id}_C\Rightarrow T$ 在每个对象 $A$ 上给出态射 $A\to T(A)$，乘法 $\mu:T^2\Rightarrow T$ 把两层作用合并为一层。它们满足单位律和结合律：</p>
+<div>$$
+\mu\circ T\eta=\mu\circ\eta T=\operatorname{id}_T,
+\qquad
+\mu\circ T\mu=\mu\circ\mu T.
+$$</div><p>在 Haskell 中，<code>pure :: a -&gt; m a</code> 对应单位，<code>join :: m (m a) -&gt; m a</code> 对应乘法。<code>Monad</code> 的类型签名规定了这些操作的形状，具体实例还应满足单子律。</p>
 <h4 id="总结">总结
-</h4><p>总结来说，haskell的重要概念都是围绕两个元素服务的1:算子，2:函子。</p>
-<p>其中函子(数学上的严格定义)在haskell表现为:</p>
-<ul>
-<li>定义新的类型 &mdash; 将范畴映射为另一范畴。（函子）</li>
-<li>&ldquo;算子类&rdquo;&mdash;函子诱导的映射（不论是haskell的Functor,Manod都属于这一概念）。</li>
-</ul>
+</h4><p>我最初从“算子”的角度理解 Haskell。学到 <code>Functor</code> 后，列表给了我一个具体的例子：写出 <code>[a]</code> 可以描述元素的类型，使用 <code>fmap</code> 则能把对元素的操作提升为对整个列表的操作。</p>
 <p>本文也有弊端，一方面本文试图从数学角度统一解释，但是文章叙述确实参杂各种工程术语，并且文章也叙述了很细小的工程细节，希望以后能够修改本文。</p>
 <p>像haskell这一类语言简直是数学专业的神器，懊悔发现这门语言太晚！</p>
 <p><a class="link" href="https://www.oreilly.com/library/view/parallel-and-concurrent/9781449335939/"  target="_blank" rel="noopener"
     >Parallel and Concurrent Programming in Haskell[Book]</a></p>
-<div class="footnotes" role="doc-endnotes">
-<hr>
-<ol>
-<li id="fn:1">
-<p>加引号是因为复合这个作用并不能作用在所有态射上，而群是要求所有元素都可作用。&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
-</li>
-</ol>
-</div>
 </section>
 
 
@@ -978,6 +964,35 @@
     </section>
     </footer>
 
+
+    
+        <link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI&#43;WdtXRGWt2kTvGFasHpSy3SV"crossorigin="anonymous"
+            ><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG&#43;vnGctmUb0ZY0l8"crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"integrity="sha384-&#43;VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4&#43;/RRE05"crossorigin="anonymous"
+                defer
+                >
+            </script><script>
+    window.addEventListener("DOMContentLoaded", () => {
+        const options = {
+            delimiters: [
+                { left: "$$", right: "$$", display: true },
+                { left: "$", right: "$", display: false },
+                { left: "\\(", right: "\\)", display: false },
+                { left: "\\[", right: "\\]", display: true }
+            ],
+            ignoredClasses: ["gist"]
+        };
+        document.querySelectorAll(".main-article, #TableOfContents").forEach(element => {
+            renderMathInElement(element, options);
+        });
+    });
+</script>
 
     
 </article>
@@ -1134,7 +1149,7 @@
                 src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
                 
                 >
-            </script><script type="text/javascript" src="../../ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script>
+            </script><script type="text/javascript" src="../../ts/main.b7c140af4ec7272bce21b92d81a1326b258b5bd684f509adb479392bd097fc08.js" defer></script>
 <script>
     (function () {
         const customFont = document.createElement('link');

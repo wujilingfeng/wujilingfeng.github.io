@@ -9,7 +9,7 @@
 
 <link rel='canonical' href='https://wujilingfeng.github.io/p/sdf%E7%AE%97%E6%B3%95/'>
 
-<link rel="stylesheet" href="../../scss/style.min.9a6f47bb0cccb59cea32f2407a4d279494201cb8a12596986b2cc96158da0dea.css"><meta property='og:title' content="Sdf算法">
+<link rel="stylesheet" href="../../scss/style.min.de3a75caf6fa19996334eb8c32b21c06aec4a37f1cc8a941a81a416f113779ce.css"><meta property='og:title' content="Sdf算法">
 <meta property='og:description' content="可以“顺带实现”的原因是：Dual Contouring 本身就需要一个隐式标量场，而 SDF 正好就是最常用、最稳定的一种隐式场。\n你现在已经有八叉树了，所以 SDF 的实现重点不是再写一个全新的重建算法，而是给八叉树的采样点补一个函数：\n1 2 float sdf(Vec3 x); Vec3 sdfGradient(Vec3 x); 然后 Dual Contouring 和后面的 Poisson / Marching Cubes 都可以围绕这个隐式场工作。\n1. SDF 是什么 SDF 全称是 Signed Distance Field，有符号距离场。\n对空间中任意一点 x，SDF 给出它到表面 S 的最近距离，并且带有正负号：\n1 φ(x) = signed distance from x to surface 常见约定：\n1 2 3 φ(x) &lt; 0 ：点在物体内部 φ(x) = 0 ：点在物体表面 φ(x) &gt; 0 ：点在物体外部 例如一个半径为 r、中心在原点的球体：\n">
 <meta property='og:url' content='https://wujilingfeng.github.io/p/sdf%E7%AE%97%E6%B3%95/'>
 <meta property='og:site_name' content='五级灵风'>
@@ -349,44 +349,44 @@
         
         <div class="widget--toc">
             <nav id="TableOfContents">
-  <ol>
+  <ul>
     <li><a href="#41-零等值面就是表面">4.1 零等值面就是表面</a></li>
     <li><a href="#42-sdf-的梯度就是法线方向">4.2 SDF 的梯度就是法线方向</a></li>
     <li><a href="#43-sdf-比普通-occupancy-更强">4.3 SDF 比普通 occupancy 更强</a></li>
-  </ol>
+  </ul>
 
-  <ol>
+  <ul>
     <li><a href="#61-最近距离">6.1 最近距离</a></li>
     <li><a href="#62-inside--outside-判断">6.2 inside / outside 判断</a></li>
-  </ol>
+  </ul>
 
-  <ol>
+  <ul>
     <li><a href="#方法一先提取-poisson-mesh再从-mesh-生成-sdf">方法一：先提取 Poisson mesh，再从 mesh 生成 SDF</a></li>
     <li><a href="#方法二直接用-poisson-的隐式函数近似-sdf">方法二：直接用 Poisson 的隐式函数近似 SDF</a></li>
-  </ol>
+  </ul>
 
-  <ol>
+  <ul>
     <li><a href="#151-只采样-corner-会漏表面">15.1 只采样 corner 会漏表面</a></li>
     <li><a href="#152-点云-sdf-的符号不一定稳定">15.2 点云 SDF 的符号不一定稳定</a></li>
     <li><a href="#153-poisson-场不是-sdf">15.3 Poisson 场不是 SDF</a></li>
     <li><a href="#154-sdf-的梯度在尖角处不连续">15.4 SDF 的梯度在尖角处不连续</a></li>
-  </ol>
+  </ul>
 
-  <ol>
+  <ul>
     <li><a href="#第一层隐式场层">第一层：隐式场层</a></li>
     <li><a href="#第二层八叉树采样层">第二层：八叉树采样层</a></li>
     <li><a href="#第三层网格提取层">第三层：网格提取层</a></li>
-  </ol>
+  </ul>
 
-  <ol>
+  <ul>
     <li><a href="#21-为什么里面也要乘-sign">2.1 为什么里面也要乘 sign？</a></li>
-  </ol>
+  </ul>
 
-  <ol>
+  <ul>
     <li><a href="#方法一用最近三角形法线">方法一：用最近三角形法线</a></li>
     <li><a href="#方法二用插值法线">方法二：用插值法线</a></li>
     <li><a href="#方法三有限差分">方法三：有限差分</a></li>
-  </ol>
+  </ul>
 </nav>
         </div>
     </section>
@@ -3380,8 +3380,7 @@
                 >
             </script><script>
     window.addEventListener("DOMContentLoaded", () => {
-	const mainArticleElement = document.querySelector(".main-article");
-        renderMathInElement(mainArticleElement, {
+        const options = {
             delimiters: [
                 { left: "$$", right: "$$", display: true },
                 { left: "$", right: "$", display: false },
@@ -3389,7 +3388,11 @@
                 { left: "\\[", right: "\\]", display: true }
             ],
             ignoredClasses: ["gist"]
-        });})
+        };
+        document.querySelectorAll(".main-article, #TableOfContents").forEach(element => {
+            renderMathInElement(element, options);
+        });
+    });
 </script>
 
     
@@ -3547,7 +3550,7 @@
                 src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
                 
                 >
-            </script><script type="text/javascript" src="../../ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script>
+            </script><script type="text/javascript" src="../../ts/main.b7c140af4ec7272bce21b92d81a1326b258b5bd684f509adb479392bd097fc08.js" defer></script>
 <script>
     (function () {
         const customFont = document.createElement('link');

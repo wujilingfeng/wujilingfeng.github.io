@@ -9,7 +9,7 @@
 
 <link rel='canonical' href='https://wujilingfeng.github.io/p/%E5%BE%AE%E5%88%86%E5%87%A0%E4%BD%95/'>
 
-<link rel="stylesheet" href="../../scss/style.min.9a6f47bb0cccb59cea32f2407a4d279494201cb8a12596986b2cc96158da0dea.css"><meta property='og:title' content="微分几何">
+<link rel="stylesheet" href="../../scss/style.min.de3a75caf6fa19996334eb8c32b21c06aec4a37f1cc8a941a81a416f113779ce.css"><meta property='og:title' content="微分几何">
 <meta property='og:description' content="微分几何笔记\n">
 <meta property='og:url' content='https://wujilingfeng.github.io/p/%E5%BE%AE%E5%88%86%E5%87%A0%E4%BD%95/'>
 <meta property='og:site_name' content='五级灵风'>
@@ -349,16 +349,16 @@
         
         <div class="widget--toc">
             <nav id="TableOfContents">
-  <ol>
+  <ul>
     <li>
-      <ol>
+      <ul>
         <li><a href="#经典微分几何">经典微分几何</a>
-          <ol>
+          <ul>
             <li><a href="#定理1">定理1</a></li>
             <li><a href="#有向正则曲线">有向正则曲线</a></li>
             <li><a href="#曲线的主法向量">曲线的主法向量</a></li>
-            <li><a href="#frenet标架场和挠率">frenet标架场和挠率</a></li>
-            <li><a href="#frenet矩阵">frenet矩阵</a></li>
+            <li><a href="#frenet-标架与挠率">Frenet 标架与挠率</a></li>
+            <li><a href="#frenet-矩阵">Frenet 矩阵</a></li>
             <li><a href="#曲线基本定理">曲线基本定理</a></li>
             <li><a href="#隐函数定理">隐函数定理</a></li>
             <li><a href="#正则曲面">正则曲面</a></li>
@@ -378,21 +378,21 @@
             <li><a href="#gauss-bonnet公式">Gauss-Bonnet公式</a></li>
             <li><a href="#stokes-公式">Stokes 公式</a></li>
             <li><a href="#poincare-lemma">Poincare Lemma</a></li>
-          </ol>
+          </ul>
         </li>
         <li><a href="#现代微分几何">现代微分几何</a>
-          <ol>
+          <ul>
             <li><a href="#definition流形的凸性">Definition（流形的凸性）</a></li>
             <li><a href="#梯度算子">梯度算子</a></li>
             <li><a href="#ricci-flow">Ricci flow</a></li>
             <li><a href="#黎曼流形上的散度算子">黎曼流形上的散度算子</a></li>
             <li><a href="#stokes公式">Stokes公式</a></li>
             <li><a href="#poincare引理">Poincare引理</a></li>
-          </ol>
+          </ul>
         </li>
-      </ol>
+      </ul>
     </li>
-  </ol>
+  </ul>
 </nav>
         </div>
     </section>
@@ -478,131 +478,143 @@
     <p>微分几何笔记</p>
 <h3 id="经典微分几何">经典微分几何
 </h3><h4 id="定理1">定理1
-</h4><p>参数t是弧长参数s，的充分必要条件是$\|r^{&#39;} \left(t\right)\|=1$</p>
-<p>proof: $\|r^{&#39;} \left(t\right)\|dt=ds$
-本文以下未加说明，参数全部是弧长参数</p>
+</h4><p>对正则曲线 $r(t)$，弧长满足 $ds=\|r&#39;(t)\|\,dt$。因此，若 $\|r&#39;(t)\|=1$，参数 $t$ 与正向弧长只差一个常数。下文未加说明时均以弧长 $s$ 为参数。</p>
 <h4 id="有向正则曲线">有向正则曲线
-</h4><ul>
-<li>
-<p>$t\left(u\right)$三次可微</p>
-</li>
-<li>
-<p>$t^{‘}$不为0</p>
-</li>
-</ul>
+</h4><p>取三次连续可微的曲线 $r$，并要求 $r&#39;(t)\ne0$。</p>
 <h4 id="曲线的主法向量">曲线的主法向量
-</h4><p>$r^{``}\left(s\right)$是曲线的主法向量，模长为曲率k(s是弧长)</p>
-<h4 id="frenet标架场和挠率">frenet标架场和挠率
-</h4><p>记$r^{‘}=\alpha,r^{“}=k\beta,\gamma=\alpha\times\beta$,则$\alpha,\beta,\gamma$是frenet标架场，$\|\gamma^{‘}\|=\tau$为挠率</p>
-<h4 id="frenet矩阵">frenet矩阵
-</h4><div>$$\left(\begin{matrix}\
-\alpha^{&#39;}\\\\
-\beta^{&#39;}\\\\
-\gamma^{‘}
+</h4><p>沿弧长参数有 $\kappa(s)=\|r&#39;&#39;(s)\|$。在 $\kappa&gt;0$ 的区间上，单位主法向量为 $\beta=r&#39;&#39;/\kappa$。</p>
+<h4 id="frenet-标架与挠率">Frenet 标架与挠率
+</h4><p>记 $\alpha=r&#39;$ 为单位切向量，$\gamma=\alpha\times\beta$ 为副法向量。标架 $(\alpha,\beta,\gamma)$ 的有符号挠率由 $\gamma&#39;=-\tau\beta$ 确定，因此 $\|\gamma&#39;\|=|\tau|$。</p>
+<h4 id="frenet-矩阵">Frenet 矩阵
+</h4><div>$$
+\left(\begin{matrix}
+\alpha&#39;\\
+\beta&#39;\\
+\gamma&#39;
 \end{matrix}\right)=\left(\begin{matrix}
-0&amp;k&amp;0\\\\
--k&amp;0&amp;\tau\\\\
+0&amp;\kappa&amp;0\\
+-\kappa&amp;0&amp;\tau\\
 0&amp;-\tau&amp;0
 \end{matrix}\right)\left(\begin{matrix}
-\alpha\\\\
-\beta\\\\
+\alpha\\
+\beta\\
 \gamma
-\end{matrix}\right)$$</div><p>
-其实对于正交坐标架他的微分矩阵都是反对称的</p>
-<p>有如下命题:</p>
-<p>$A^TA=I,dA^TA&#43;A^TdA=0,A=I,dA&#43;dA^T=0$ **</p>
+\end{matrix}\right)
+$$</div><p>正交标架的微分矩阵是反对称矩阵。事实上，由 $A^TA=I$ 得 $(dA)^TA&#43;A^T dA=0$，所以 $A^T dA$ 反对称。</p>
 <h4 id="曲线基本定理">曲线基本定理
-</h4><p>在3维空间中给定矩阵F，坐标架$\alpha,\beta,\gamma$（不一定正交，不一定单位模长）
-</p>
-<div>$$d\left(\begin{matrix}
-\alpha\\\\
-\beta\\\\
+</h4><p>给定曲率 $\kappa(s)&gt;0$ 与挠率 $\tau(s)$，将上面的 Frenet 系数矩阵记为 $F(s)$。标架满足</p>
+<div>$$
+d\left(\begin{matrix}
+\alpha\\
+\beta\\
 \gamma
 \end{matrix}\right)=F\left(\begin{matrix}
-\alpha\\\\
-\beta\\\\
+\alpha\\
+\beta\\
 \gamma
-\end{matrix}\right)ds$$</div><p>
-这是线性常微分方程，给定初始$\alpha^0,\beta^0 \gamma^0$.则曲线唯一确定（相差一个刚体变换）。</p>
+\end{matrix}\right)ds
+$$</div><p>给定初始正交标架，线性常微分方程唯一确定整个标架。再对 $r&#39;=\alpha$ 积分，便得到曲线。改变初始点和初始定向标架，只会给曲线施加平移和旋转。</p>
 <h4 id="隐函数定理">隐函数定理
-</h4><p>对于方程组$0=y_i\left(x_j...\right),n \le i&gt;0 ,m \le j&gt;0,m&gt;n$,若有,$\frac{\partial \left(y_1,y_2..y_n\right)}{\partial \left(x_1,..x_n\right)}$满秩，那么$x_1,..x_n$可以表示成$x_{n&#43;1}...x_m$的函数</p>
-<p>*proof *:</p>
-<p>$\frac{\partial y}{\partial x}dx=0$,得到$\frac{\partial \left(y_1,y_2..y_n\right)}{\partial \left(x_1,..x_n\right)}\left(dx_1..\right)=-\frac{\partial \left(y_1,y_2..y_n\right)}{\partial \left(x_{n&#43;1},..x_m\right)}\left(dx_{n&#43;1}...\right)$,</p>
-<p>左边存在逆矩阵，乘到右边，再积分即得证。</p>
-<h4 id="正则曲面">正则曲面
+</h4><p>设 $F(u,v)=0$ 是 $n$ 个连续可微的方程，其中 $u\in\mathbb R^n$、$v\in\mathbb R^{m-n}$。若在解 $(u_0,v_0)$ 处，关于 $u$ 的雅可比矩阵 $D_uF$ 可逆，则在该点附近存在唯一的可微函数 $u=g(v)$ 且 $g(v_0)=u_0$。对恒等式 $F(g(v),v)=0$ 求导，可得</p>
+<div>$$
+Dg(v)=-[D_uF(g(v),v)]^{-1}D_vF(g(v),v).
+$$</div><h4 id="正则曲面">正则曲面
 </h4><p>曲面$r\left(u,v\right)$的$r_{u}$和$r_{v}$线性无关<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></p>
 <h4 id="曲面的第一基本形式">曲面的第一基本形式
-</h4><p>曲面的度量张量称为第一基本形式</p>
-<div>$$\left(\begin{matrix}
-E&amp;F\\\\
+</h4><p>第一基本形式在局部坐标下的矩阵为</p>
+<div>$$
+\left(\begin{matrix}
+E&amp;F\\
 F&amp;G
-\end{matrix}\right)$$</div><p>或者$ds^2=Edu^2&#43;2Fdudv&#43;Gdv^2$
-度量g还有重要的写法是
-</p>
-<div>$$A=\left(\begin{matrix}
-\sqrt{E}&amp;\frac{F}{\sqrt{E}}\\\\
+\end{matrix}\right)
+$$</div><p>对应的线元为 $ds^2=E\,du^2&#43;2F\,du\,dv&#43;G\,dv^2$。度量矩阵 $g$ 也可分解为</p>
+<div>$$
+A=\left(\begin{matrix}
+\sqrt{E}&amp;\frac{F}{\sqrt{E}}\\
 0&amp;\sqrt{G-\frac{F^2}{E}}
-\end{matrix}\right),g=A^TA$$</div><p>
-用来求平均曲率和gauss曲率。</p>
+\end{matrix}\right),g=A^TA
+$$</div><p>结合第二基本形式，可以求出平均曲率和高斯曲率。</p>
 <h4 id="曲面上正交参数的存在性不是等温坐标系">曲面上正交参数的存在性（不是等温坐标系）<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup>
 </h4><h4 id="曲面的第二基本形式">曲面的第二基本形式
-</h4><p>设n为曲面点p处的法向量($du\wedge dv$),那么$&lt;d^2 r,n&gt;$为第二基本形式，因为$&lt;dr,n&gt;=0$,所以$&lt;d^2 r,n&gt;=-&lt;dr, dn &gt;$</p>
+</h4><p>设 $n$ 为曲面的单位法向量。第二基本形式为 $\langle d^2r,n\rangle$。由 $\langle dr,n\rangle=0$ 求导，可得 $\langle d^2r,n\rangle=-\langle dr,dn\rangle$。</p>
 <h4 id="曲面上曲线的法曲率">曲面上曲线的法曲率
-</h4><p>$&lt;d^2 r\left(s\right),n&gt;$称为曲线的法曲率，s为弧长参数.</p>
-<p>经过化简的到</p>
-<div>$$\frac{Ldu^2&#43;2Mdudv&#43;Ndv^2}{ds^2}=\frac{Ldu^2&#43;2Mdudv&#43;Ndv^2}{Edu^2&#43;2Fdudv&#43;Gdv^2}$$</div><p>由式子知道法曲率只跟切向量(du,dv)相关，所以我们可以考虑由法截面截取的曲线的法曲率。</p>
+</h4><p>设 $s$ 为曲线上按弧长取的参数，$n$ 为曲面的单位法向量。曲线的有符号法曲率为 $\kappa_n=\langle r&#39;&#39;(s),n\rangle$。</p>
+<p>将第一、第二基本形式代入，得到</p>
+<div>$$
+\frac{Ldu^2&#43;2Mdudv&#43;Ndv^2}{ds^2}=\frac{Ldu^2&#43;2Mdudv&#43;Ndv^2}{Edu^2&#43;2Fdudv&#43;Gdv^2}
+$$</div><p>由式子知道法曲率只跟切向量(du,dv)相关，所以我们可以考虑由法截面截取的曲线的法曲率。</p>
 <h4 id="主曲率和主方向">主曲率和主方向
 </h4><p>每点的法曲率的最大值和最小值称为该点的两个主曲率，两个方向称为该点的主方向。</p>
 <h4 id="平均曲率和gauss曲率">平均曲率和gauss曲率
-</h4><p>两个主曲率之和是平均曲率，两个主曲率之积是gauss曲率。gauss曲率在黎曼流形上的推广是截面曲率。</p>
+</h4><p>记主曲率为 $k_1,k_2$。采用平均值的约定，平均曲率为 $H=(k_1&#43;k_2)/2$，高斯曲率为 $K=k_1 k_2$。gauss曲率在黎曼流形上的推广是截面曲率。</p>
 <h4 id="曲面上自然标架场和微分">曲面上自然标架场和微分
-</h4><p>曲面上的自然标架場是$\{ r_1,r_2,n  \}$,记第一基本形式的张量为$g_{\alpha \beta}$，它的逆是$g^{\alpha \beta}$,第二基本形式张量为$b_{\alpha \beta}$,它的逆是$b^{\alpha \beta}$,</p>
-<p>如果命$b_{\alpha}^{\gamma}=b_{\alpha t}g^{t \gamma}$为指标的上升,以后指标的上升与下降都是这样的关系。</p>
-<p>那么自然标架的微分
-</p>
-<div>$$\frac{\partial r_{\alpha}}{\partial u^{\beta}}= b_{\alpha \beta}n&#43;r_{\gamma}\Gamma^{\gamma}_{\alpha \beta}$$</div><p>和</p>
-<div>$$\frac{\partial n}{\partial u^{\beta}}=-b_{\beta}^{\gamma}r_{\gamma}$$</div><p>计</p>
-<div>$$\Gamma^{\gamma}_{\alpha \beta}=g^{\gamma i}\Gamma _{i\alpha \beta}$$</div><p>（指标的上升）,</p>
-<div>$$\Gamma _{\gamma \alpha \beta}=\frac{1}{2}\left(\frac{\partial g _{\alpha \gamma}}{\partial u^{\beta}}&#43;\frac{\partial g _{ \gamma \beta}}{\partial u^{\alpha}}-\frac{\partial g _{\alpha \beta}}{\partial u^{\gamma}}\right)$$</div><div>$$\Gamma^{\gamma}_{\alpha \beta}=g^{\gamma i}\Gamma _{i\alpha \beta}=\frac{1}{2}g^{\gamma i}\left(\frac{\partial g _{\alpha \gamma}}{\partial u^{\beta}}&#43;\frac{\partial g _{ \gamma \beta}}{\partial u^{\alpha}}-\frac{\partial g _{\alpha \beta}}{\partial u^{\gamma}}\right)$$</div><p>
-由上知自然标架的christoffel符号是內蕴的
+</h4><p>曲面的自然标架为 $(r_1,r_2,n)$。记第一、第二基本形式的系数为 $g_{\alpha\beta}$ 和 $b_{\alpha\beta}$。逆度量 $g^{\alpha\beta}$ 用于升指标，例如 $b_\alpha{}^\gamma=b_{\alpha t}g^{t\gamma}$。下文对重复出现的一上一下指标求和。</p>
+<p>那么自然标架的微分</p>
+<div>$$
+\frac{\partial r_{\alpha}}{\partial u^{\beta}}= b_{\alpha \beta}n&#43;r_{\gamma}\Gamma^{\gamma}_{\alpha \beta}
+$$</div><p>单位法向量的导数为</p>
+<div>$$
+\frac{\partial n}{\partial u^{\beta}}=-b_{\beta}^{\gamma}r_{\gamma}
+$$</div><p>升起第一个指标可得</p>
+<div>$$
+\Gamma^{\gamma}_{\alpha \beta}=g^{\gamma i}\Gamma _{i\alpha \beta}
+$$</div><p>（指标的上升）,</p>
+<div>$$
+\Gamma _{\gamma \alpha \beta}=\frac{1}{2}\left(\frac{\partial g _{\alpha \gamma}}{\partial u^{\beta}}&#43;\frac{\partial g _{ \gamma \beta}}{\partial u^{\alpha}}-\frac{\partial g _{\alpha \beta}}{\partial u^{\gamma}}\right)
+$$</div><div>$$
+\Gamma^{\gamma}_{\alpha \beta}=g^{\gamma i}\Gamma _{i\alpha \beta}=\frac{1}{2}g^{\gamma i}\left(\frac{\partial g _{\alpha i}}{\partial u^{\beta}}&#43;\frac{\partial g _{i\beta}}{\partial u^{\alpha}}-\frac{\partial g _{\alpha \beta}}{\partial u^{i}}\right)
+$$</div><p>由上知自然标架的christoffel符号是內蕴的
 证明见微分几何初步(陈维桓)P.128</p>
 <h4 id="曲面唯一性定理">曲面唯一性定理
 </h4><p>（在刚体变换意义下）在$E^3$中，第一基本形式和第二基本形式决定了唯一一个曲面</p>
 <p>自然标架场的微分方程组是</p>
-<div>$$d\left(\begin{matrix}
-r _{1}\\\\
-r _{2}\\\\
+<div>$$
+d\left(\begin{matrix}
+r _{1}\\
+r _{2}\\
 n
-\end{matrix}\right)=\left(\begin{matrix}\left(\Gamma^{\gamma} _{1 \beta}r _{\gamma}&#43;b _{1 \beta}n\right)d\beta\\\\
-\left(\Gamma^{\gamma} _{2 \beta}r _{\gamma}&#43;b _{2 \beta}n\right)d\beta\\\\
-\left(-b^{\gamma} _{\beta}r _{\gamma}\right)d\beta
-\end{matrix}\right)$$</div><p>
-这是个偏微分方程组，如果给定第一基本量，和第二基本量，再给定初始条件，和</p>
-<div>$$dd\left(\begin{matrix}
-r _{1}\\\\
-r _{2}\\\\
+\end{matrix}\right)=\left(\begin{matrix}\left(\Gamma^{\gamma} _{1 \beta}r _{\gamma}&#43;b _{1 \beta}n\right)du^\beta\\
+\left(\Gamma^{\gamma} _{2 \beta}r _{\gamma}&#43;b _{2 \beta}n\right)du^\beta\\
+\left(-b^{\gamma} _{\beta}r _{\gamma}\right)du^\beta
+\end{matrix}\right)
+$$</div><p>如果这个标架方程有解，其各分量都必须满足</p>
+<div>$$
+d^2\left(\begin{matrix}
+r _{1}\\
+r _{2}\\
 n
-\end{matrix}\right)=0$$</div><p>,(dd是二次外微分，化简得到Gauss-Codazzi方程)，那么存在唯一的自然标架場是方程的解。</p>
+\end{matrix}\right)=0
+$$</div><p>其中 $d^2=0$ 是外微分的性质。把标架方程代入这一恒等式，即可导出 Gauss–Codazzi 相容条件。</p>
 <h4 id="gauss-codazzi方程">Gauss-Codazzi方程
-</h4><p>记$R^{\delta} _{\alpha\beta\gamma}=\frac{\partial \Gamma^{\delta} _{\alpha\gamma}}{\partial u^{\beta}}-\frac{\partial \Gamma^{\delta} _{\alpha\gamma}}{\partial u^{\beta}}&#43;\Gamma^{\eta} _{\alpha\beta}\Gamma^{\delta} _{\eta\beta}-\Gamma^{\eta} _{\alpha\gamma}\Gamma^{\delta} _{\eta\beta}$,同理$R _{\delta\alpha\beta\gamma}=g _{\delta\eta}R^{\eta} _{\alpha\beta\gamma}$
-那么$R^{\delta} _{\alpha\beta\gamma}=b _{\alpha\beta}b _{\gamma}^{\delta}-b _{\alpha\gamma}b _{\beta}^{\delta}$或者$R _{\delta\alpha\beta\gamma}=-\left(b _{\delta\beta}b _{\alpha\gamma}-b _{\delta\gamma}b _{\alpha\beta}\right)$称为gauss方程，
-$\frac{\partial b _{\alpha\beta}}{\partial u^{\gamma}}-\frac{\partial b _{\alpha\gamma}}{\partial u^{\beta}}=b _{\beta\delta}\Gamma^{\delta} _{\alpha\gamma}-b _{\gamma\delta}\Gamma^{\delta} _{\alpha\beta}$称为Codazzi方程.曲面方程的存在的充分必要条件是满足Gauss-codazzi方程。</p>
+</h4><p>记 $\partial_\beta=\partial/\partial u^\beta$，采用 $R(r_\beta,r_\gamma)r_\alpha=R^\delta{}_{\alpha\beta\gamma}r_\delta$ 及 $R(X,Y)=[\nabla_X,\nabla_Y]-\nabla_{[X,Y]}$ 的符号约定。曲率张量与第二基本形式满足 Gauss 方程：</p>
+<div>$$
+\begin{aligned}
+R^\delta{}_{\alpha\beta\gamma}
+ &amp;=\partial_\beta\Gamma^\delta_{\alpha\gamma}
+   -\partial_\gamma\Gamma^\delta_{\alpha\beta}
+   &#43;\Gamma^\eta_{\alpha\gamma}\Gamma^\delta_{\eta\beta}
+   -\Gamma^\eta_{\alpha\beta}\Gamma^\delta_{\eta\gamma}\\
+ &amp;=b_{\alpha\gamma} b_\beta{}^\delta-b_{\alpha\beta} b_\gamma{}^\delta.
+\end{aligned}
+$$</div><p>Codazzi 方程为 $\nabla_\gamma b_{\alpha\beta}=\nabla_\beta b_{\alpha\gamma}$。这两组方程是第一、第二基本形式局部实现为欧氏三维空间中曲面的相容条件。</p>
 <h4 id="gauss-theorem">gauss theorem
 </h4><p>求$\frac{Ldu^2&#43;2Mdudv&#43;Ndv^2}{Edu^2&#43;2Fdudv&#43;Gdv^2}$,的最大值和最小值之积是$\frac{|b|}{|g|}=|b||g^{-1}|$,因为$R _{\delta\alpha\beta\gamma}=g _{\delta\eta}R^{\eta} _{\alpha\beta\gamma}$，可以看出gauss曲率的值是等矩不变量。<sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup></p>
 <h4 id="测地曲率测地挠率">测地曲率，测地挠率
 </h4><p>在曲面S上有曲线$u^{\alpha}\left(s\right)$,在曲线上取正交正规坐标架</p>
 <p>$e _{i}$,其中$e _{1}=\frac{dr\left(s\right)}{ds}$,$e _{2}=n\times e _{1}$,$e _{3}=n$,</p>
 <p>对坐标架微分得到</p>
-<div>$$d\left(\begin{matrix}\
-e _{1}\left(s\right)\\\\
-e _{2}\left(s\right)\\\\
+<div>$$
+d\left(\begin{matrix}
+e _{1}\left(s\right)\\
+e _{2}\left(s\right)\\
 e _{3}\left(s\right)
-\end{matrix}\right)=M\left(\begin{matrix}\
-e _{1}\left(s\right)\\\\
-e _{2}\left(s\right)\\\\
+\end{matrix}\right)=M\left(\begin{matrix}
+e _{1}\left(s\right)\\
+e _{2}\left(s\right)\\
 e _{3}\left(s\right)
-\end{matrix}\right)ds$$</div><p>,由上知M是反对称矩阵，那么$M _{12}$称为测地曲率，$M _{23}$称为测地挠率，$M _{13}$是曲线的法曲率.</p>
-<p>$M _{12}=\left(n\times e _1\right)*e^{`} _1=\left(n,e _1,e^{&#39;} _1\right)$,其中三个量都是保长不变量，所以测地曲率是保长不变量。</p>
+\end{matrix}\right)ds
+$$</div><p>这里 $M$ 是反对称矩阵，其中 $M _{12}$称为测地曲率，$M _{23}$称为测地挠率，$M _{13}$是曲线的法曲率.</p>
+<p>$M _{12}=\left(n\times e _1\right)\cdot e&#39;_1=\left(n,e _1,e&#39;_1\right)$,其中三个量都是保长不变量，所以测地曲率是保长不变量。</p>
 <h4 id="测地线">测地线
 </h4><p>曲面上测地曲率等于0的曲线</p>
 <h4 id="曲面上向量场的平行移动">曲面上向量场的平行移动
@@ -617,9 +629,9 @@ e _{3}\left(s\right)
 </h3><h4 id="definition流形的凸性">Definition（流形的凸性）
 </h4><p>可定向流形流形的方向是单射。（准确的说可定向流形有一个类似gauss映射的推广函数，它是单射）</p>
 <h4 id="梯度算子">梯度算子
-</h4><p>梯度算子并不是微分算子，它是$C^{\infty}\left(M\right)\to TM$即光滑函数到切空间的映射。</p>
-<p>他有两个作用，第一个就是定义所说的可以通过度量张量来表示$X\left(f\right)$,</p>
-<p>第二个作用是梯度算子的结果是所有$|X|_g=1,X\in TM$,使得$X\left(f\right)$最大的切方向。</p>
+</h4><p>给定黎曼度量 $g$，梯度算子将光滑函数 $f$ 映为向量场 $\operatorname{grad}f$。</p>
+<p>它由 $g(\operatorname{grad} f,X)=df(X)=X(f)$ 唯一确定。</p>
+<p>在梯度非零的点，将梯度归一化便得到方向导数最大的单位切向量。</p>
 <h4 id="ricci-flow">Ricci flow
 </h4><p>给一个黎曼流形M,配有黎曼度量$g _{0}$.</p>
 <p>假设度量矩阵g是关于t的函数，且这个函数由常微分方程组$\frac{dg _{ij}}{dt}=-2 R _{ij}$，初始条件$g\left(0\right)=g _0$确定。$R _{ij}$是Ricci tensor.那么$g\left(t\right)$是Ricci flow</p>
@@ -629,7 +641,8 @@ e _{3}\left(s\right)
 <p><a class="link" href="https://blog.csdn.net/weixin_30415801/article/details/96829679"  target="_blank" rel="noopener"
     >这里</a></p>
 <p>laplace算子在流形上的推广为拉普拉斯-贝尔特拉米算子,在微分形式上的推广是拉普拉斯–德拉姆算子。</p>
-<p><a class="link" href="[https://baike.baidu.com/item/%E6%8B%89%E6%99%AE%E6%8B%89%E6%96%AF-%E8%B4%9D%E5%B0%94%E7%89%B9%E6%8B%89%E7%B1%B3%E7%AE%97%E5%AD%90/19136598?fr=aladdin]%28https://baike.baidu.com/item/%e6%8b%89%e6%99%ae%e6%8b%89%e6%96%af-%e8%b4%9d%e5%b0%94%e7%89%b9%e6%8b%89%e7%b1%b3%e7%ae%97%e5%ad%90/19136598?fr=aladdin%29" >拉普拉斯-贝尔特拉米算子</a></p>
+<p><a class="link" href="https://baike.baidu.com/item/%e6%8b%89%e6%99%ae%e6%8b%89%e6%96%af-%e8%b4%9d%e5%b0%94%e7%89%b9%e6%8b%89%e7%b1%b3%e7%ae%97%e5%ad%90/19136598"  target="_blank" rel="noopener"
+    >拉普拉斯–贝尔特拉米算子</a></p>
 <h4 id="stokes公式">Stokes公式
 </h4><p>在Rudin的一书中有Stokes公式的<a class="link" href="https://zhuanlan.zhihu.com/p/23870023"  target="_blank" rel="noopener"
     >证明</a></p>
@@ -683,8 +696,7 @@ e _{3}\left(s\right)
                 >
             </script><script>
     window.addEventListener("DOMContentLoaded", () => {
-	const mainArticleElement = document.querySelector(".main-article");
-        renderMathInElement(mainArticleElement, {
+        const options = {
             delimiters: [
                 { left: "$$", right: "$$", display: true },
                 { left: "$", right: "$", display: false },
@@ -692,7 +704,11 @@ e _{3}\left(s\right)
                 { left: "\\[", right: "\\]", display: true }
             ],
             ignoredClasses: ["gist"]
-        });})
+        };
+        document.querySelectorAll(".main-article, #TableOfContents").forEach(element => {
+            renderMathInElement(element, options);
+        });
+    });
 </script>
 
     
@@ -850,7 +866,7 @@ e _{3}\left(s\right)
                 src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
                 
                 >
-            </script><script type="text/javascript" src="../../ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script>
+            </script><script type="text/javascript" src="../../ts/main.b7c140af4ec7272bce21b92d81a1326b258b5bd684f509adb479392bd097fc08.js" defer></script>
 <script>
     (function () {
         const customFont = document.createElement('link');

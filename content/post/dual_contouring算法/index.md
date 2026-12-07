@@ -27,7 +27,9 @@ dc算法中，每个体素对应重建网格中的点，每个体素的面对应
 
 在 Dual Contouring 里，体素内顶点 (x) 本质上是一个 **QEF 最小二乘拟合点**。如果只做普通 QEF：
 
-$\min_x E(x)=\sum_i \left(n_i^T(x-p_i)\right)^2$
+$$
+\min_x E(x)=\sum_i \left(n_i^T(x-p_i)\right)^2
+$$
 
 这个点**不一定落在当前体素内**，尤其是在平面、边特征、法线退化、Hermite 数据噪声较大时。
 
@@ -36,16 +38,18 @@ $\min_x E(x)=\sum_i \left(n_i^T(x-p_i)\right)^2$
 | 方法                                 | 是否保证在体素内 | 是否改变原始 QEF   | 推荐程度    |
 | ---------------------------------- | -------- | ------------ | ------- |
 | 令 $y=x-c$，求离质点最近的 QEF 解            | 不严格保证    | 不改变原 QEF，只选解 | 推荐      |
-| 加入 $\lambda\|x-c\|^2$正则项           | 不严格保证    | 会改变 QEF      | 可用，但要谨慎 |
+| 加入 $\lambda\lVert x-c\rVert^2$正则项           | 不严格保证    | 会改变 QEF      | 可用，但要谨慎 |
 | 解盒约束 QEF：$\min E(x),\ l\le x\le u$ | **严格保证** | 不改变目标，只加约束   | **最推荐** |
 
 如果你的目标是“**绝对不能逃出体素**”，应该做：
 
-$\boxed{
-\min_x |Ax-b|^2,\quad l_x\le x_x\le u_x,\ l_y\le x_y\le u_y,\ l_z\le x_z\le u_z
-}$
+$$
+\boxed{
+\min_x \lVert Ax-b\rVert^2,\quad l_x\le x_x\le u_x,\ l_y\le x_y\le u_y,\ l_z\le x_z\le u_z
+}
+$$
 
-其中 (l,u) 是当前体素的最小、最大坐标。
+其中 $l$ 和 $u$ 分别是当前体素沿各坐标轴的下界和上界。
 
 ------
 
@@ -61,18 +65,26 @@ Dual Contouring，简称 DC，是一种从体素 / 标量场中提取等值面�
 
 假设有一个隐式函数：
 
-$f(x,y,z)$
+$$
+f(x,y,z)
+$$
 
 目标等值面是：
 
-$f(x,y,z)=0$
+$$
+f(x,y,z)=0
+$$
 
 对于一个体素，它有 8 个角点。如果某条体素边两端的 $f$值异号，说明等值面穿过这条边。
 
 设边的两个端点为 (a,b)，标量值为 $f(a),f(b)$，则交点可以线性插值：
-$t=\frac{f(a)}{f(a)-f(b)}$
+$$
+t=\frac{f(a)}{f(a)-f(b)}
+$$
 
-$p=a+t(b-a)$
+$$
+p=a+t(b-a)
+$$
 
 这里的 $p$就是 Hermite 点。
 
@@ -82,10 +94,12 @@ $p=a+t(b-a)$
 
 如果有隐式函数，可以直接用梯度：
 
-$n=\frac{\nabla f(p)}{|\nabla f(p)|}$
+$$
+n=\frac{\nabla f(p)}{\lVert \nabla f(p)\rVert}
+$$
 
 如果只有离散体素数据，可以用中心差分近似：
-$$ \nabla f(x,y,z)\left(
+$$ \nabla f(x,y,z)\approx\left(
 \frac{f(x+h,y,z)-f(x-h,y,z)}{2h},
 \frac{f(x,y+h,z)-f(x,y-h,z)}{2h},
 \frac{f(x,y,z+h)-f(x,y,z-h)}{2h}
@@ -93,11 +107,15 @@ $$ \nabla f(x,y,z)\left(
 
 归一化后得到：
 
-$n_i=\frac{\nabla f(p_i)}{|\nabla f(p_i)|}$
+$$
+n_i=\frac{\nabla f(p_i)}{\lVert \nabla f(p_i)\rVert}
+$$
 
 每个穿过当前体素边的交点 $p_i$和法线 $n_i$，组成一个 Hermite 样本：
 
-$(p_i,n_i)$
+$$
+(p_i,n_i)
+$$
 
 ------
 
@@ -107,7 +125,9 @@ $(p_i,n_i)$
 
 这个顶点不是简单取边交点平均，而是通过 QEF 拟合出来：
 
-$x^*=\arg\min_x E(x)$
+$$
+x^*=\arg\min_x E(x)
+$$
 
 ------
 
@@ -127,11 +147,15 @@ $x^*=\arg\min_x E(x)$
 
 对每个 Hermite 样本 $(p_i,n_i)$，用它构造一个切平面：
 
-$n_i^T(x-p_i)=0$
+$$
+n_i^T(x-p_i)=0
+$$
 
 也就是：
 
-$n_i^Tx=n_i^Tp_i$
+$$
+n_i^Tx=n_i^Tp_i
+$$
 
 其中：
 
@@ -141,17 +165,23 @@ $n_i^Tx=n_i^Tp_i$
 
 如果 (x) 在这个切平面上，那么：
 
-$n_i^T(x-p_i)=0$
+$$
+n_i^T(x-p_i)=0
+$$
 
 如果不在，则：
 
-$n_i^T(x-p_i)$
+$$
+n_i^T(x-p_i)
+$$
 
 就是 x到该切平面的有符号距离。
 
 因此，对所有交点的切平面做最小二乘拟合：
 
-$E(x)=\sum_i \left(n_i^T(x-p_i)\right)^2$
+$$
+E(x)=\sum_i \left(n_i^T(x-p_i)\right)^2
+$$
 
 这就是 QEF，Quadratic Error Function，二次误差函数。
 
@@ -166,9 +196,9 @@ $E(x)=\sum_i \left(n_i^T(x-p_i)\right)^2$
 $$
 A=
 \begin{bmatrix}
-n_1^T\
-n_2^T\
-\vdots\
+n_1^T\\
+n_2^T\\
+\vdots\\
 n_m^T
 \end{bmatrix}
 $$
@@ -176,47 +206,65 @@ $$
 $$
 b=
 \begin{bmatrix}
-n_1^Tp_1\
-n_2^Tp_2\
-\vdots\
+n_1^Tp_1\\
+n_2^Tp_2\\
+\vdots\\
 n_m^Tp_m
 \end{bmatrix}
 $$
 
 那么：
 
-$E(x)=|Ax-b|^2$
+$$
+E(x)=\lVert Ax-b\rVert^2
+$$
 
 展开为：
 
-$E(x)=
-x^TA^TAx-2x^TA^Tb+b^Tb$
+$$
+E(x)=
+x^TA^TAx-2x^TA^Tb+b^Tb
+$$
 
 原始 DC 的后续技术报告也采用了这种形式，并指出 (A^TA) 是一个对称 (3\times 3) 矩阵；同时，直接形成 (A^TA) 会平方条件数，因此数值稳定性会变差。([People @ EECS](https://people.eecs.berkeley.edu/~jrs/meshpapers/SchaeferWarren2.pdf))
 
 令：
 
-$M=A^TA$
+$$
+M=A^TA
+$$
 
-$q=A^Tb$
+$$
+q=A^Tb
+$$
 
-$r=b^Tb$
+$$
+r=b^Tb
+$$
 
 则：
 
-$E(x)=x^TMx-2x^Tq+r$
+$$
+E(x)=x^TMx-2x^Tq+r
+$$
 
 对 (x) 求导：
 
-$\nabla E(x)=2Mx-2q$
+$$
+\nabla E(x)=2Mx-2q
+$$
 
 最小值满足：
 
-$Mx=q$
+$$
+Mx=q
+$$
 
 也就是：
 
-$A^TAx=A^Tb$
+$$
+A^TAx=A^Tb
+$$
 
 这就是 QEF 的正规方程。
 
@@ -228,13 +276,17 @@ $A^TAx=A^Tb$
 
 例如在一个近似平面的体素中，所有法线都差不多：
 
-$n_1\approx n_2\approx \cdots \approx n_m$
+$$
+n_1\approx n_2\approx \cdots \approx n_m
+$$
 
 那么 QEF 只强烈约束法线方向，而对切平面上的两个切向方向几乎没有约束。
 
 此时最小解不是唯一的，而是一整个平面：
 
-${x\mid Ax=b}$
+$$
+\{x\mid Ax=b\}
+$$
 
 这时如果你用普通伪逆求解，它默认会选择“离世界坐标原点最近”的那个解。这个点可能远远跑出当前体素。
 
@@ -252,11 +304,15 @@ ${x\mid Ax=b}$
 
 QEF 本质是一个最小二乘问题：
 
-$\min_x |Ax-b|^2$
+$$
+\min_x \lVert Ax-b\rVert^2
+$$
 
 对 (A) 做奇异值分解：
 
-$A=U\Sigma V^T$
+$$
+A=U\Sigma V^T
+$$
 
 其中：
 
@@ -267,51 +323,73 @@ $A=U\Sigma V^T$
 
 令：
 
-$x=Vz$
+$$
+x=Vz
+$$
 
 由于 (V) 是正交矩阵，所以这只是换了一个坐标系。
 
 又因为：
 
-$Ax=U\Sigma V^T x$
+$$
+Ax=U\Sigma V^T x
+$$
 
-$V^Tx=z$
+$$
+V^Tx=z
+$$
 
 所以：
 
-$Ax=U\Sigma z$
+$$
+Ax=U\Sigma z
+$$
 
 左乘 (U^T)，利用正交矩阵不改变二范数：
 
-$|Ax-b|^2=|\Sigma z-U^Tb|^2$
+$$
+\lVert Ax-b\rVert^2=\lVert \Sigma z-U^Tb\rVert^2
+$$
 
 设：
 
-$\beta=U^Tb$
+$$
+\beta=U^Tb
+$$
 
 那么：
 
-$E(z)=\sum_i(\sigma_i z_i-\beta_i)^2+\text{常数项}$
+$$
+E(z)=\sum_i(\sigma_i z_i-\beta_i)^2+\text{常数项}
+$$
 
 对于每个 $\sigma_i>0$的方向：
 
-$z_i=\frac{\beta_i}{\sigma_i}$
+$$
+z_i=\frac{\beta_i}{\sigma_i}
+$$
 
 对于 $\sigma_i=0$的方向，目标函数不依赖 $z_i$，说明该方向没有被 QEF 约束。
 
 Moore-Penrose 伪逆默认取：
 
-$z_i=0$
+$$
+z_i=0
+$$
 
 也就是在所有最小二乘解中取欧氏范数最小的解。
 
 因此：
 
-$x=A^+b$
+$$
+x=A^+b
+$$
 
 其中：
 
-$A^+=V\Sigma^+U^T$
+$$
+A^+=V\Sigma^+U^T
+$$
 
 这就是 SVD 解 QEF 的理论来源。
 
@@ -323,7 +401,9 @@ $A^+=V\Sigma^+U^T$
 
 设 (V) 的列向量为：
 
-$v_1,v_2,v_3$
+$$
+v_1,v_2,v_3
+$$
 
 它们表示空间中的三个主方向。
 
@@ -337,7 +417,9 @@ $v_1,v_2,v_3$
 
 所有法线几乎相同，(A) 的秩约为 1：
 
-$\sigma_1\gg \sigma_2\approx 0,\quad \sigma_3\approx 0$
+$$
+\sigma_1\gg \sigma_2\approx 0,\quad \sigma_3\approx 0
+$$
 
 只约束法线方向，切平面内两个方向自由。
 
@@ -345,7 +427,9 @@ $\sigma_1\gg \sigma_2\approx 0,\quad \sigma_3\approx 0$
 
 存在两组明显不同的法线，秩约为 2：
 
-$\sigma_1,\sigma_2 \text{ 较大},\quad \sigma_3\approx 0$
+$$
+\sigma_1,\sigma_2 \text{ 较大},\quad \sigma_3\approx 0
+$$
 
 两个法线方向约束后，解空间接近一条线，也就是锐边。
 
@@ -353,7 +437,9 @@ $\sigma_1,\sigma_2 \text{ 较大},\quad \sigma_3\approx 0$
 
 三个方向都有约束，秩约为 3：
 
-$\sigma_1,\sigma_2,\sigma_3 \text{ 都较大}$
+$$
+\sigma_1,\sigma_2,\sigma_3 \text{ 都较大}
+$$
 
 此时 QEF 解接近唯一点，也就是角点。
 
@@ -365,31 +451,45 @@ $\sigma_1,\sigma_2,\sigma_3 \text{ 都较大}$
 
 如果：
 
-$A=U\Sigma V^T$
+$$
+A=U\Sigma V^T
+$$
 
 那么：
 
-$A^TA= V\Sigma^TU^TU\Sigma V^T$
+$$
+A^TA= V\Sigma^TU^TU\Sigma V^T
+$$
 
 因为：
 
-$U^TU=I$
+$$
+U^TU=I
+$$
 
 所以：
 
-$A^TA=V\Sigma^T\Sigma V^T$
+$$
+A^TA=V\Sigma^T\Sigma V^T
+$$
 
 也就是说：
 
-$A^TA$
+$$
+A^TA
+$$
 
 的特征向量就是 (V)，特征值是：
 
-$\lambda_i=\sigma_i^2$
+$$
+\lambda_i=\sigma_i^2
+$$
 
 因此：
 
-$\sigma_i=\sqrt{\lambda_i}$
+$$
+\sigma_i=\sqrt{\lambda_i}
+$$
 
 这说明两件事：
 
@@ -404,41 +504,57 @@ $\sigma_i=\sqrt{\lambda_i}$
 
 普通满秩情况下：
 
-$A^TAx=A^Tb$
+$$
+A^TAx=A^Tb
+$$
 
 如果 (A^TA) 可逆，则：
 
-$x=(A^TA)^{-1}A^Tb$
+$$
+x=(A^TA)^{-1}A^Tb
+$$
 
 但是在 DC 中，(A^TA) 经常不可逆或病态。比如平面区域、边区域，都会导致矩阵秩亏。
 
 于是需要用广义逆，尤其是 Moore-Penrose 伪逆：
 
-$x=(A^TA)^+A^Tb$
+$$
+x=(A^TA)^+A^Tb
+$$
 
 也可以写成：
 
-$x=A^+b$
+$$
+x=A^+b
+$$
 
 其中：
 
-$A^+=(A^TA)^+A^T$
+$$
+A^+=(A^TA)^+A^T
+$$
 
 在 Moore-Penrose 意义下成立。
 
 更一般地，最小二乘解集合可以写为：
 
-$x=A^+b+(I-A^+A)z$
+$$
+x=A^+b+(I-A^+A)z
+$$
 
 其中 $z$是任意向量。
 
 这里：
 
-$A^+b$
+$$
+A^+b
+$$
 
 是最小范数解；
 
-$(I-A^+A)z$
+$$
+(I-A^+A)z
+$$
 
 是 (A) 的零空间方向，也就是 QEF 没有约束的自由方向。
 
@@ -452,7 +568,9 @@ $(I-A^+A)z$
 
 ## 质点 / mass point
 
-$c=\frac{1}{m}\sum_i p_i$
+$$
+c=\frac{1}{m}\sum_i p_i
+$$
 
 因为每个 (p_i) 都在体素边上，所以它们的平均值是体素内点。
 
@@ -460,37 +578,53 @@ $c=\frac{1}{m}\sum_i p_i$
 
 现在令：
 
-$y=x-c$
+$$
+y=x-c
+$$
 
 则：
 
-$x=c+y$
+$$
+x=c+y
+$$
 
 代入 QEF：
 
-$\min_x |Ax-b|^2$
+$$
+\min_x \lVert Ax-b\rVert^2
+$$
 
 得到：
 
-$\min_y |A(c+y)-b|^2=\min_y |Ay-(b-Ac)|^2$
+$$
+\min_y \lVert A(c+y)-b\rVert^2=\min_y \lVert Ay-(b-Ac)\rVert^2
+$$
 
 令：
 
-$d=b-Ac$
+$$
+d=b-Ac
+$$
 
 则：
 
-$\min_y |Ay-d|^2$
+$$
+\min_y \lVert Ay-d\rVert^2
+$$
 
 用伪逆求最小范数解：
 
-$y=A^+d$
+$$
+y=A^+d
+$$
 
 所以：
 
-$\boxed{
+$$
+\boxed{
 x=c+A^+(b-Ac)
-}$
+}
+$$
 
 这就是“以质点为中心”的 QEF 解法。
 
@@ -502,11 +636,15 @@ x=c+A^+(b-Ac)
 
 因为：
 
-$x=c+y$
+$$
+x=c+y
+$$
 
-而伪逆求的是最小 $|y|$的解，所以等价于：
+而伪逆求的是最小 $\lVert y\rVert$的解，所以等价于：
 
-$\min |x-c|$
+$$
+\min \lVert x-c\rVert
+$$
 
 也就是说，在 QEF 欠定时，它不再选择“离世界原点最近”的解，而是选择“离体素内质点最近”的解。
 
@@ -518,37 +656,53 @@ $\min |x-c|$
 
 从正规方程角度看：
 
-$M=A^TA$
+$$
+M=A^TA
+$$
 
-$q=A^Tb$
+$$
+q=A^Tb
+$$
 
 令：
 
-$x=c+y$
+$$
+x=c+y
+$$
 
 代入：
 
-$M(c+y)=q$
+$$
+M(c+y)=q
+$$
 
 得到：
 
-$My=q-Mc$
+$$
+My=q-Mc
+$$
 
 用伪逆：
 
-$y=M^+(q-Mc)$
+$$
+y=M^+(q-Mc)
+$$
 
 所以：
 
-$\boxed{
+$$
+\boxed{
 x=c+M^+(q-Mc)
-}$
+}
+$$
 
 也就是：
 
-$\boxed{
+$$
+\boxed{
 x=c+(A^TA)^+(A^Tb-A^TAc)
-}$
+}
+$$
 
 这和原始 DC 技术报告里给出的“求离点 (p) 最近的 QEF 解”的形式一致。([People @ EECS](https://people.eecs.berkeley.edu/~jrs/meshpapers/SchaeferWarren2.pdf))
 
@@ -558,19 +712,25 @@ x=c+(A^TA)^+(A^Tb-A^TAc)
 
 有些实现会写成：
 
-$E_\lambda(x)=|Ax-b|^2+\lambda|x-c|^2$
+$$
+E_\lambda(x)=\lVert Ax-b\rVert^2+\lambda\lVert x-c\rVert^2
+$$
 
 这叫正则化，或者 Tikhonov / Ridge regularization。
 
 它的解为：
 
-$(A^TA+\lambda I)x=A^Tb+\lambda c$
+$$
+(A^TA+\lambda I)x=A^Tb+\lambda c
+$$
 
 即：
 
-$\boxed{
+$$
+\boxed{
 x=(A^TA+\lambda I)^{-1}(A^Tb+\lambda c)
-}$
+}
+$$
 
 这个方法的特点是：
 
@@ -584,11 +744,15 @@ x=(A^TA+\lambda I)^{-1}(A^Tb+\lambda c)
 
 令：
 
-$x=c+y$
+$$
+x=c+y
+$$
 
 则：
 
-$E_\lambda(y)=|Ay-(b-Ac)|^2+\lambda|y|^2$
+$$
+E_\lambda(y)=\lVert Ay-(b-Ac)\rVert^2+\lambda\lVert y\rVert^2
+$$
 
 解为：
 
@@ -613,7 +777,9 @@ U^T(b-Ac)
 
 当 $\sigma_i$很小时：
 
-$\frac{\sigma_i}{\sigma_i^2+\lambda}$
+$$
+\frac{\sigma_i}{\sigma_i^2+\lambda}
+$$
 
 会变得很小，说明小奇异值方向被压制。
 
@@ -625,19 +791,27 @@ $\frac{\sigma_i}{\sigma_i^2+\lambda}$
 
 推荐你最终使用这个形式：
 
-$\boxed{
-\min_x |Ax-b|^2
-}$
+$$
+\boxed{
+\min_x \lVert Ax-b\rVert^2
+}
+$$
 
 约束：
 
-$l\le x\le u$
+$$
+l\le x\le u
+$$
 
 其中：
 
-$l=(x_{\min},y_{\min},z_{\min})$
+$$
+l=(x_{\min},y_{\min},z_{\min})
+$$
 
-$u=(x_{\max},y_{\max},z_{\max})$
+$$
+u=(x_{\max},y_{\max},z_{\max})
+$$
 
 这是一个 3 维凸二次规划问题。
 
@@ -655,7 +829,9 @@ $u=(x_{\max},y_{\max},z_{\max})$
 
 所以一共有：
 
-$3^3=27$
+$$
+3^3=27
+$$
 
 种组合。
 
@@ -677,31 +853,43 @@ $3^3=27$
 
 原问题：
 
-$\min_x |Ax-b|^2$
+$$
+\min_x \lVert Ax-b\rVert^2
+$$
 
 拆成：
 
-$A_f x_f + A_k x_k$
+$$
+A_f x_f + A_k x_k
+$$
 
 其中 $x_k$ 已经被固定为某个边界值。
 
 于是变成：
 
-$\min_{x_f}|A_f x_f-(b-A_kx_k)|^2$
+$$
+\min_{x_f}|A_f x_f-(b-A_kx_k)|^2
+$$
 
 解：
 
-$x_f=A_f^+(b-A_kx_k)$
+$$
+x_f=A_f^+(b-A_kx_k)
+$$
 
 如果：
 
-$l_f\le x_f\le u_f$
+$$
+l_f\le x_f\le u_f
+$$
 
 则它是当前 active set 下的候选解。
 
 最后在所有候选解中取 QEF 最小者：
 
-$x^*=\arg\min_{x\in \text{candidates}} |Ax-b|^2$
+$$
+x^*=\arg\min_{x\in \text{candidates}} \lVert Ax-b\rVert^2
+$$
 
 这样得到的点一定在体素盒内。
 
@@ -741,15 +929,19 @@ $x^*=\arg\min_{x\in \text{candidates}} |Ax-b|^2$
 
 核心是：
 
-$\boxed{
+$$
+\boxed{
 x=c+A^+(b-Ac)
-}$
+}
+$$
 
 再配合：
 
-$\boxed{
+$$
+\boxed{
 l\le x\le u
-}$
+}
+$$
 
 这样既有 DC 的锐特征能力，又能避免体素点飞出。
 
@@ -759,7 +951,9 @@ l\le x\le u
 
 有些实现会直接：
 
-$x=\operatorname{clamp}(x,l,u)$
+$$
+x=\operatorname{clamp}(x,l,u)
+$$
 
 这虽然能把点拉回体素，但它不是 QEF 在体素边界上的最优解。
 
@@ -775,7 +969,9 @@ $x=\operatorname{clamp}(x,l,u)$
 
 更合理的是：
 
-$\min |Ax-b|^2,\quad l\le x\le u$
+$$
+\min \lVert Ax-b\rVert^2,\quad l\le x\le u
+$$
 
 也就是盒约束 QEF。
 
@@ -787,7 +983,9 @@ $\min |Ax-b|^2,\quad l\le x\le u$
 
 ## 做法一：令 (y=x-c)
 
-$x=c+A^+(b-Ac)$
+$$
+x=c+A^+(b-Ac)
+$$
 
 含义是：
 
@@ -799,11 +997,15 @@ $x=c+A^+(b-Ac)$
 
 ## 做法二：加入质点距离能量
 
-$E_\lambda(x)=|Ax-b|^2+\lambda|x-c|^2$
+$$
+E_\lambda(x)=\lVert Ax-b\rVert^2+\lambda\lVert x-c\rVert^2
+$$
 
 解为：
 
-$x=(A^TA+\lambda I)^{-1}(A^Tb+\lambda c)$
+$$
+x=(A^TA+\lambda I)^{-1}(A^Tb+\lambda c)
+$$
 
 含义是：
 
@@ -815,30 +1017,38 @@ $x=(A^TA+\lambda I)^{-1}(A^Tb+\lambda c)$
 
 ## 最稳工程方案
 
-$\boxed{
+$$
+\boxed{
 x_0=c+A^+(b-Ac)
-}$
+}
+$$
 
 如果：
 
-$x_0\in [l,u]$
+$$
+x_0\in [l,u]
+$$
 
 直接使用。
 
 否则求：
 
-$\boxed{
-x^*=\arg\min_{l\le x\le u}|Ax-b|^2
-}$
+$$
+\boxed{
+x^*=\arg\min_{l\le x\le u}\lVert Ax-b\rVert^2
+}
+$$
 
 如果仍然异常，使用：
 
-$\boxed{
-x=c}$
+$$
+\boxed{
+x=c}
+$$
 
 作为兜底。
 
-这个方案在工程上比单纯加 $\lambda|x-c|^2$更可靠，因为它真正保证顶点不会逃出当前体素。
+这个方案在工程上比单纯加 $\lambda\lVert x-c\rVert^2$更可靠，因为它真正保证顶点不会逃出当前体素。
 
 -----
 

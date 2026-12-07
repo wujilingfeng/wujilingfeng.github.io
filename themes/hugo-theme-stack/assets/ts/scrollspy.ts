@@ -31,10 +31,9 @@ type IdToElementMap = { [key: string]: HTMLElement };
 function buildIdToNavigationElementMap(navigation: NodeListOf<Element>): IdToElementMap {
     const sectionLinkRef: IdToElementMap = {};
     navigation.forEach((navigationElement: HTMLElement) => {
-        const link = navigationElement.querySelector("a");
-        const href = link.getAttribute("href");
-        if (href.startsWith("#")) {
-            sectionLinkRef[href.slice(1)] = navigationElement;
+        const link = navigationElement.querySelector<HTMLAnchorElement>(":scope > a[href^='#']");
+        if (link) {
+            sectionLinkRef[decodeURIComponent(link.hash.slice(1))] = navigationElement;
         }
     });
 

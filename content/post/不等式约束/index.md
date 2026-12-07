@@ -9,19 +9,16 @@ title = '不等式约束'
 
 #### 如何求解不等式约束是否有解
 
-有如下不等式约束n个$a_ix> \left(=\right)b_i$,(每个既可以是>，也可以是$\ge$),想要知道它是否有解。
+设第 $i$ 行的系数为 $a_i^T$，右端为 $b_i$。允许部分约束为 $a_i^Tx>b_i$，其余为 $a_i^Tx\ge b_i$。记严格约束的下标集合为 $S$。
 
-把上述不等式约束写为$Ax>\left(=\right)B$,则令$\lambda_i \ge 0,i\in 0..(n-1)$ , $A^T\lambda=0$,  $\max_{\lambda} B^T\lambda$
+考察满足 $\lambda\ge0$ 且 $A^T\lambda=0$ 的乘子。若原系统有解，把各行乘以 $\lambda_i$ 后求和，必有 $b^T\lambda\le0$。若某个严格约束的乘子为正，还必须有 $b^T\lambda<0$。反过来，线性不等式的择一定理保证，只要系统无解，就存在违反上述条件的乘子。因此以下两种情况都能证明无解：
 
-则不等式是否有解等价于 $0>\left(=\right) \max_{\lambda} B^T\lambda $是否恒成立。
-
-如果$\max_{\lambda} B^T\lambda$ 是大于0的数，则无解。
-
-如果 $\max_{\lambda} B^T\lambda$等于0，则看是否是$>$还是$\ge$, 前者无解，后者有解。至于到底是$>$ 还是$\ge$,那就要看那些$\lambda_i>0$的不等式了，如果那些$\lambda_i>0$的不等式有一个是$>$，那么判断的就是$0> \max_{\lambda} B^T\lambda$,否则就是$0 \ge \max_{\lambda} B^T\lambda$
+- $b^T\lambda>0$；
+- $b^T\lambda=0$ 且 $\sum_{i\in S}\lambda_i>0$。
 
 #### 具体算法
 
-只需要把$A^T\lambda =0$ 求解为$\lambda=A_b\lambda_{re}+b$, 其中$\lambda_{re}$是自由变量，然后代入$\max_{\lambda} B^T\lambda$,即可。
+非零乘子可按比例归一化为 $\sum_i\lambda_i=1$。在这个条件及 $\lambda\ge0,\ A^T\lambda=0$ 下，先最大化 $b^T\lambda$。若乘子集合为空或最大值小于零，原系统有解；若最大值大于零，原系统无解。若最大值为零，再在达到零的乘子中最大化 $\sum_{i\in S}\lambda_i$。第二次的最大值为正时无解，为零时有解。
 
 #### 不等式减少变量的手段
 
@@ -29,5 +26,4 @@ title = '不等式约束'
 
 
 
-任何非齐次不等式约束都可以通过坐标变换转化为齐次不等式，，如$Ax+b>0$ ,那么存在$A^`y>0$ 。
-
+非齐次系统也可以用增广变量齐次化。例如，令 $y=(z,t)$ 并要求 $t>0$，则 $Ax+b>0$ 等价于存在 $y$ 使 $Az+bt>0$。从后一个系统的解可取回 $x=z/t$。

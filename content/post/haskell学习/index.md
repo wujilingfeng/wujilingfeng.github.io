@@ -2,6 +2,7 @@
 author = 'libo'
 date = '2025-04-29T10:58:01+08:00'
 draft = false
+math = true
 title = 'Haskell学习'
 image = 'img.png'
 +++
@@ -43,8 +44,8 @@ haskell一种基于算子思想（functional）编程语言,以前我也设想�
 | div           | 整除                                                         |
 | even a        | a是否是偶数                                                  |
 | odd a         | a是否是奇数                                                  |
-| .和$          | ($) :: (a -> b) -> a -> b 和(.) :: (b -> c) -> (a -> b) -> a -> c，详细解释见下 |
-|               | 取出列表的前n个元素                                          |
+| `(.)` 和 `($)` | `(.) :: (b -> c) -> (a -> b) -> a -> c` 是函数复合；`($) :: (a -> b) -> a -> b` 是函数应用。 |
+| `take n` | 取出列表的前 `n` 个元素 |
 | map a [1,2..] | 一种经典用法 map (*) [1,2..]                                 |
 | \             | lambda算子,比如(\xs -> length xs > 15),xs是参数，length xs > 15是body |
 | 3             | 数字3也是算子，它是常量算子                                  |
@@ -55,12 +56,6 @@ haskell一种基于算子思想（functional）编程语言,以前我也设想�
 | sin           |                                                              |
 | acos          |                                                              |
 | asin          |                                                              |
-|               |                                                              |
-|               |                                                              |
-|               |                                                              |
-|               |                                                              |
-|               |                                                              |
-|               |                                                              |
 
 有些算子有歧义可以类似如下调用
 
@@ -280,23 +275,15 @@ data Shape=Circle Float Float | Rectangel Float Float Float Float
 
 上面的Circle和Rectangel是两个算子，Circle作用两个参数,且这两个参数分属Float 类型。Shape则是两个算子所属的类型。
 
-上面虽然讲Haskell秉承万物皆算子，但是上面的Shape和Mybool却不是算子，实际上类型都不是算子，比如Integer（haskell没有把它看作算子，但是却看成函子，详细见下）。
-
-带参数的类型,这个参数表示的是类型。
+这里要区分值和类型。比如，`Circle` 接受两个 `Float` 值，构造一个 `Shape` 值。类型构造器则可以接受类型参数：
 
 ```haskell
-data Node a =Cons a (Node a)
+data Node a = Cons a (Node a)
 ```
 
-这只有一个算子，那就是Cons 。它作用于两个参数,这两个参数属于类型 a和 (Node a)。系统找不到类型a的定义，自然表明它是任何类型，Node a则是引用了自身的定义。
+`Node` 接受类型参数 `a`，得到类型 `Node a`。数据构造器 `Cons` 接受一个 `a` 类型的值和一个 `Node a` 类型的值，返回一个新的 `Node a`。要让 `Node` 成为 `Functor` 的实例，还需要定义如何把函数作用到其中的元素上。
 
-Node a是Cons算子属于的类型.
-
-上面讲Haskell没有把Shape等视为算子，但是Haskell却把Shape 和Node a等视为函子。因为它是类型到类型的映射，比如Shape 是常量 ,而Node  则是把类型a映射为 Node,即a->Node a。Node a也是函子，只不过它是常量。
-
-所有类型都视为函子。
-
-https://www.cnblogs.com/livewithnorest/archive/2012/08/02/2620718.html)
+[相关学习笔记](https://www.cnblogs.com/livewithnorest/archive/2012/08/02/2620718.html)
 
 #### 范畴和函子
 
@@ -304,70 +291,57 @@ https://www.cnblogs.com/livewithnorest/archive/2012/08/02/2620718.html)
 
 ##### 范畴
 
-* 范畴C包含"物件"，记为obj(C)(比如拓扑空间的开集就是Hausdoff空间的物件)
-* 范畴C包含态射或者箭头，改态射将物件a映射为物件b,记为$Hom_C \left(a,b\right)$
-* 范畴C,态射之间存在"作用"或者二元运算，称作态射的复合，这样的态射构成"幺半群（满足结合律和单位元）"。[^1]
+* 范畴 $C$ 包含对象和对象之间的态射。对象 $A$ 到 $B$ 的态射全体记为 $\operatorname{Hom}_C(A,B)$。
+* 若 $f:A\to B$、$g:B\to D$，可将它们复合为 $g\circ f:A\to D$。复合满足结合律，每个对象都有恒等态射。固定一个对象时，它到自身的态射在复合下构成幺半群。
 
-[^2]: 加引号是因为复合这个作用并不能作用在所有态射上，而群是要求所有元素都可作用。
+<div class="line-diagram">
+
+![范畴中的对象与态射](cate.png)
+
+</div>
 
 ##### 函子
 
-设C和D为范畴，函子F是C到D的映射，满足
+从范畴 $C$ 到范畴 $D$ 的协变函子 $F$ 把对象 $A$ 映到对象 $F(A)$，把态射 $f:A\to B$ 映到态射 $F(f):F(A)\to F(B)$，并保持恒等态射与复合：
 
-* 将C的每个物件$X\in C$映射至$F\left(X\right)\in D$上
-* 将C的每个态射$f\in Hom_C\left(a,b\right)$映射至$F\left(f\right)\in Hom_D\left(F\left(a\right),F\left(b\right)\right)$
-* 将C的态射的单位元映射到D的态射单位元
-* 对”态射构成的幺半群“是“同态”。[^2]
+$$
+F(\operatorname{id}_A)=\operatorname{id}_{F(A)},\qquad
+F(g\circ f)=F(g)\circ F(f).
+$$
 
-[^2]: 同态是群上的定义，幺半群加引号，同态也要加引号。
+<div class="line-diagram">
 
-按照定义范畴有一堆集合，和箭头。
+![函子同时映射对象与态射](functor.png)
 
-{% asset_img cate.png 范畴 %}
+</div>
 
-函子是范畴和范畴之间集合的箭头
-
-{% asset_img functor.png 函子 %}
-
-如上图，假设A,B是范畴1的集合，C,D是范畴2的集合，A到C的箭头是函子，B到D的箭头是函子，那么从A到B的箭头可以诱导C到D的箭头。
-
-注意上面讲：类型类主要用来让函数（算子）接受不同类型的参数。
-
-数学上函子不但联系了两个范畴的对象，还将两个范畴的箭头进行联系。而Haskell的类型系统只是完成了两个范畴对象的对应(没有给出映射)。
-
-比如`[Int]`联系了集合Int 和 [Int],并没有映射，它们之间也没有映射。
-
-haskell有个类型类Functor,这里的Functor主要解决两个对应类型之间的诱导映射。每一个类型都联系了两个类型（比如Int类型联系了Int到自身），这里的Functor（它的核心是算子fmap）主要解决类型诱导的映射问题。
-
-
-
-你已经注意到这里我说的函子都是数学上严格定义的函子，haskell的Functor虽然名字叫函子，它并非严格意义的函子，上面也说了：它是主要是解决类型诱导的映射。
+在 Haskell 中，类型构造器 `f` 描述对象的对应关系，`fmap` 描述函数的对应关系。例如，列表构造器把类型 `a` 映到 `[a]`，而 `map` 把函数 `a -> b` 提升为逐个变换元素的函数 `[a] -> [b]`。列表的 `Functor` 实例可写为：
 
 ```haskell
 class Functor f where
-	fmap:: (a->a)->f a->f a
+    fmap :: (a -> b) -> f a -> f b
+
 instance Functor [] where
     fmap = map
 ```
 
-
+实例应满足 `fmap id = id` 和 `fmap (g . h) = fmap g . fmap h`，分别对应保持恒等态射和保持复合。[Haskell 2010 语言报告，第 6.3.5 节](https://www.haskell.org/onlinereport/haskell2010/haskellch6.html)
 
 #### 单子
 
-设有范畴C,T是$C\to C$的函子，u是$c\to TC$的函子，v是$TTC\to TC$的函子，如果u，v满足$vTu=vuT=id$和$uTu=uuT:T^3C\to TC$,那么称$\left(T,u,v\right)$是C的单子。
+范畴 $C$ 上的单子由自函子 $T:C\to C$ 和两个自然变换组成。单位 $\eta:\operatorname{Id}_C\Rightarrow T$ 在每个对象 $A$ 上给出态射 $A\to T(A)$，乘法 $\mu:T^2\Rightarrow T$ 把两层作用合并为一层。它们满足单位律和结合律：
 
-haskell语言单子与数学上单子不同，主要体现在不严谨性，比如现在的haskell 的Monad的return函数在$TC$上没有定义,整个函数也没有定义在$TTC$...,而且函数式编程语言的定义:自函子上的幺半群并非数学上的定义，应该是编程语言自己加的结构。
+$$
+\mu\circ T\eta=\mu\circ\eta T=\operatorname{id}_T,
+\qquad
+\mu\circ T\mu=\mu\circ\mu T.
+$$
 
-
+在 Haskell 中，`pure :: a -> m a` 对应单位，`join :: m (m a) -> m a` 对应乘法。`Monad` 的类型签名规定了这些操作的形状，具体实例还应满足单子律。
 
 #### 总结
 
-总结来说，haskell的重要概念都是围绕两个元素服务的1:算子，2:函子。
-
-其中函子(数学上的严格定义)在haskell表现为:
-
-* 定义新的类型 --- 将范畴映射为另一范畴。（函子）
-* "算子类"---函子诱导的映射（不论是haskell的Functor,Manod都属于这一概念）。
+我最初从“算子”的角度理解 Haskell。学到 `Functor` 后，列表给了我一个具体的例子：写出 `[a]` 可以描述元素的类型，使用 `fmap` 则能把对元素的操作提升为对整个列表的操作。
 
 本文也有弊端，一方面本文试图从数学角度统一解释，但是文章叙述确实参杂各种工程术语，并且文章也叙述了很细小的工程细节，希望以后能够修改本文。
 

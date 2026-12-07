@@ -294,6 +294,10 @@
         word-break: break-word;
     }
 
+    .line-diagram img {
+        background-color: white;
+    }
+
     .gallery {
         position: relative;
         display: flex;
@@ -332,6 +336,7 @@
         background-color: var(--pre-background-color);
         padding: var(--card-padding);
         position: relative;
+        overflow-x: auto;
 
         &:hover {
             .copyCodeButton {

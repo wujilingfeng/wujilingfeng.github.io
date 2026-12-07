@@ -9,7 +9,7 @@
 
 <link rel='canonical' href='https://wujilingfeng.github.io/p/qem%E7%AE%97%E6%B3%95/'>
 
-<link rel="stylesheet" href="../../scss/style.min.9a6f47bb0cccb59cea32f2407a4d279494201cb8a12596986b2cc96158da0dea.css"><meta property='og:title' content="Qem算法">
+<link rel="stylesheet" href="../../scss/style.min.de3a75caf6fa19996334eb8c32b21c06aec4a37f1cc8a941a81a416f113779ce.css"><meta property='og:title' content="Qem算法">
 <meta property='og:description' content="qem在merge边为点时,创建的一组三角形可能出现折叠.先统计并维护其中出现折叠的边, 然后通过折耳朵多边形来减少折叠的边.\n注意每次折耳朵会消失两个边,创建一个边.对于新创建的边要判断是否和merge的顶点折叠.如果折叠就加入维护的容器.知道容器清空.\n网格简化中的 QEM（Quadric Error Metrics，二次误差度量） 算法由 Garland &amp; Heckbert 于 1997 年提出。你提到的“拟合点”和“能量更新”正是该算法的数学核心。下面从原理到实现逐步拆解：\n🔷 一、拟合点（最优收缩目标点）是如何计算的？ 1. 平面距离的二次型表示 对于三角形面片所在的平面方程 $ax &#43; by &#43; cz &#43; d = 0$，设法向量已单位化（$a^2&#43;b^2&#43;c^2=1$），记平面参数向量为 $\\mathbf{p} = [a, b, c, d]^\\top$。\n齐次坐标下的点 $\\mathbf{v} = [x, y, z, 1]^\\top$ 到该平面的有符号距离为 $\\mathbf{p}^\\top \\mathbf{v}$，距离平方为： $$ (\\mathbf{p}^\\top \\mathbf{v})^2 = \\mathbf{v}^\\top (\\mathbf{p}\\mathbf{p}^\\top) \\mathbf{v} $$ 定义该平面的基础二次型矩阵为 $K_\\mathbf{p} = \\mathbf{p}\\mathbf{p}^\\top$（$4\\times4$ 对称半正定矩阵）。\n2. 顶点的 Quadric 矩阵 对每个顶点 $v$，将其所有相邻面片的 $K_\\mathbf{p}$ 累加： $$ Q_v = \\sum_{f \\in \\text{adj}(v)} K_{\\mathbf{p}_f} $$ $Q_v$ 隐含了该顶点周围局部几何的“平面约束集合”。\n">
 <meta property='og:url' content='https://wujilingfeng.github.io/p/qem%E7%AE%97%E6%B3%95/'>
 <meta property='og:site_name' content='五级灵风'>
@@ -348,28 +348,28 @@
         
         <div class="widget--toc">
             <nav id="TableOfContents">
-  <ol>
+  <ul>
     <li>
-      <ol>
+      <ul>
         <li><a href="#-一拟合点最优收缩目标点是如何计算的">🔷 一、拟合点（最优收缩目标点）是如何计算的？</a>
-          <ol>
+          <ul>
             <li><a href="#1-平面距离的二次型表示">1. 平面距离的二次型表示</a></li>
             <li><a href="#2-顶点的-quadric-矩阵">2. 顶点的 Quadric 矩阵</a></li>
             <li><a href="#3-边收缩的最优目标点">3. 边收缩的最优目标点</a></li>
             <li><a href="#4-奇异情况处理">4. 奇异情况处理</a></li>
-          </ol>
+          </ul>
         </li>
         <li><a href="#-二能量是如何更新的">🔷 二、“能量”是如何更新的？</a>
-          <ol>
+          <ul>
             <li><a href="#1-初始化">1. 初始化</a></li>
             <li><a href="#2-边收缩时的更新">2. 边收缩时的更新</a></li>
-          </ol>
+          </ul>
         </li>
         <li><a href="#-三工程实现注意事项">🔷 三、工程实现注意事项</a></li>
         <li><a href="#-原始文献与参考实现">📚 原始文献与参考实现</a></li>
-      </ol>
+      </ul>
     </li>
-  </ol>
+  </ul>
 </nav>
         </div>
     </section>
@@ -602,8 +602,7 @@ $A\mathbf{x} = -\mathbf{b}$ 实际上是超定平面方程组 $\mathbf{p}_i^\top
                 >
             </script><script>
     window.addEventListener("DOMContentLoaded", () => {
-	const mainArticleElement = document.querySelector(".main-article");
-        renderMathInElement(mainArticleElement, {
+        const options = {
             delimiters: [
                 { left: "$$", right: "$$", display: true },
                 { left: "$", right: "$", display: false },
@@ -611,7 +610,11 @@ $A\mathbf{x} = -\mathbf{b}$ 实际上是超定平面方程组 $\mathbf{p}_i^\top
                 { left: "\\[", right: "\\]", display: true }
             ],
             ignoredClasses: ["gist"]
-        });})
+        };
+        document.querySelectorAll(".main-article, #TableOfContents").forEach(element => {
+            renderMathInElement(element, options);
+        });
+    });
 </script>
 
     
@@ -769,7 +772,7 @@ $A\mathbf{x} = -\mathbf{b}$ 实际上是超定平面方程组 $\mathbf{p}_i^\top
                 src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
                 
                 >
-            </script><script type="text/javascript" src="../../ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script>
+            </script><script type="text/javascript" src="../../ts/main.b7c140af4ec7272bce21b92d81a1326b258b5bd684f509adb479392bd097fc08.js" defer></script>
 <script>
     (function () {
         const customFont = document.createElement('link');

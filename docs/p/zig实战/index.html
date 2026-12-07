@@ -9,7 +9,7 @@
 
 <link rel='canonical' href='https://wujilingfeng.github.io/p/zig%E5%AE%9E%E6%88%98/'>
 
-<link rel="stylesheet" href="../../scss/style.min.9a6f47bb0cccb59cea32f2407a4d279494201cb8a12596986b2cc96158da0dea.css"><meta property='og:title' content="Zig实战">
+<link rel="stylesheet" href="../../scss/style.min.de3a75caf6fa19996334eb8c32b21c06aec4a37f1cc8a941a81a416f113779ce.css"><meta property='og:title' content="Zig实战">
 <meta property='og:description' content="zig语言中文社区\nzig编译为webassembly\nhttps://dev.to/sleibrock/webassembly-with-zig-part-1-4onm\nzig语言tips 最新版本的zig调用外部函数的用法改为callconv(.c)，而非callconv(.C)。大写改为小写。\n最新的zig当需要忽略捕获值时，除了for循环必须写||，其他的try catch 不用写| _ |, switch 也不用写 | | 。\nzig的文件互相不可循环导入，如果要循环导入（彼此依赖），必须导入对方时不可见（不可声明为pub）.\n也就是两个模块互相导入时不能声明为pub。\nzig语言的type类型可以直接比较判断\n1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 pub fn normalize(p: anytype) Math_Compute_Abandon!void { comptime { const T=@TypeOf(p[0]); if(@TypeOf(p)!=[]T) { @compileError(&#34;normalize error\\n&#34; ++ @typeName(@TypeOf(p)) ++ &#34;fdsf&#34;); } } const norm = lb_norm(p); if (approxEqAbs(@TypeOf(p[0]), norm, 0, null)) { return error.Math_Compute_Abandon; } for (p) |*pv| { pv.* /= norm; } } 下面是zig语言类型反射的一些用法，包括访问struct类型，访问字段类型\n">
 <meta property='og:url' content='https://wujilingfeng.github.io/p/zig%E5%AE%9E%E6%88%98/'>
 <meta property='og:site_name' content='五级灵风'>
@@ -349,54 +349,54 @@
         
         <div class="widget--toc">
             <nav id="TableOfContents">
-  <ol>
+  <ul>
     <li>
-      <ol>
+      <ul>
         <li>
-          <ol>
+          <ul>
             <li><a href="#test函数">test函数</a></li>
             <li><a href="#as和作用和intcast等其他转换函数的区别">@as和作用和@intCast等其他转换函数的区别</a></li>
             <li><a href="#数值之间的隐式转换">数值之间的隐式转换</a></li>
             <li><a href="#常见整数溢出">常见整数溢出</a></li>
             <li><a href="#整数整除需要注意">整数整除需要注意</a></li>
             <li><a href="#tuple的用法">tuple的用法</a></li>
-          </ol>
+          </ul>
         </li>
         <li><a href="#comptime实战">comptime实战</a></li>
         <li><a href="#编译系统zig-0160更新">编译系统（Zig 0.16.0更新）</a>
-          <ol>
+          <ul>
             <li><a href="#基本构建选项">基本构建选项</a></li>
             <li><a href="#模块依赖管理">模块依赖管理</a></li>
             <li><a href="#c语言项目构建">C语言项目构建</a></li>
             <li><a href="#构建选项注入">构建选项注入</a></li>
             <li><a href="#webassembly多目标构建">WebAssembly多目标构建</a></li>
             <li><a href="#自动测试发现">自动测试发现</a></li>
-          </ol>
+          </ul>
         </li>
         <li><a href="#webassembly构建zig-0160更新">WebAssembly构建（Zig 0.16.0更新）</a>
-          <ol>
+          <ul>
             <li><a href="#基础webassembly构建">基础WebAssembly构建</a></li>
             <li><a href="#webassembly兼容的io代码">WebAssembly兼容的IO代码</a></li>
             <li><a href="#条件编译处理">条件编译处理</a></li>
             <li><a href="#emscripten-vs-wasi">Emscripten vs WASI</a></li>
-          </ol>
+          </ul>
         </li>
-      </ol>
+      </ul>
     </li>
-  </ol>
+  </ul>
 
-  <ol>
+  <ul>
     <li><a href="#最新io-api用法zig-0160重大更新">最新IO API用法（Zig 0.16.0重大更新）</a>
-      <ol>
+      <ul>
         <li><a href="#io系统设计理念">IO系统设计理念</a></li>
         <li><a href="#io系统初始化">IO系统初始化</a></li>
         <li><a href="#asyncawait语法回归zig-0160重大特性">async/await语法回归（Zig 0.16.0重大特性）</a>
-          <ol>
+          <ul>
             <li><a href="#基本asyncawait语法">基本async/await语法</a></li>
             <li><a href="#完整的async函数签名">完整的async函数签名</a></li>
             <li><a href="#错误处理的正确模式重要">错误处理的正确模式（重要）</a></li>
             <li><a href="#并发执行示例">并发执行示例</a></li>
-          </ol>
+          </ul>
         </li>
         <li><a href="#group-api多任务管理">Group API多任务管理</a></li>
         <li><a href="#不同io后端的选择">不同IO后端的选择</a></li>
@@ -408,61 +408,61 @@
         <li><a href="#实际应用http并发请求示例">实际应用：HTTP并发请求示例</a></li>
         <li><a href="#juicy-main完整应用实例">&ldquo;Juicy Main&quot;完整应用实例</a></li>
         <li><a href="#性能分析与对比">性能分析与对比</a>
-          <ol>
+          <ul>
             <li><a href="#传统串行io-vs-新的asyncawait">传统串行IO vs 新的async/await</a></li>
-          </ol>
+          </ul>
         </li>
         <li><a href="#io后端选择指南">IO后端选择指南</a>
-          <ol>
+          <ul>
             <li><a href="#stdiothreaded-推荐大多数场景">std.Io.Threaded (推荐大多数场景)</a></li>
             <li><a href="#stdioevented-实验性高性能">std.Io.Evented (实验性高性能)</a></li>
             <li><a href="#单线程模式-webassembly">单线程模式 (WebAssembly)</a></li>
-          </ol>
+          </ul>
         </li>
         <li><a href="#最佳实践总结">最佳实践总结</a>
-          <ol>
+          <ul>
             <li><a href="#1-错误处理黄金法则">1. 错误处理黄金法则</a></li>
             <li><a href="#2-资源管理策略">2. 资源管理策略</a></li>
             <li><a href="#3-async函数设计规范">3. async函数设计规范</a></li>
             <li><a href="#4-io实例生命周期管理">4. IO实例生命周期管理</a></li>
-          </ol>
+          </ul>
         </li>
         <li><a href="#常见问题和解决方案">常见问题和解决方案</a>
-          <ol>
+          <ul>
             <li><a href="#q-如何处理io超时">Q: 如何处理IO超时？</a></li>
             <li><a href="#q-如何取消正在运行的异步任务">Q: 如何取消正在运行的异步任务？</a></li>
             <li><a href="#q-juicy-main与传统main如何选择">Q: &ldquo;Juicy Main&quot;与传统main如何选择？</a></li>
             <li><a href="#q-如何在不同平台间移植io代码">Q: 如何在不同平台间移植IO代码？</a></li>
-          </ol>
+          </ul>
         </li>
         <li><a href="#技术深入fiber和任务级并发">技术深入：fiber和任务级并发</a></li>
         <li><a href="#迁移指南从传统io到新io系统">迁移指南：从传统IO到新IO系统</a>
-          <ol>
+          <ul>
             <li><a href="#传统文件读取--新io方式">传统文件读取 → 新IO方式</a></li>
             <li><a href="#传统main--juicy-main">传统main → &ldquo;Juicy Main&rdquo;</a></li>
-          </ol>
+          </ul>
         </li>
-      </ol>
+      </ul>
     </li>
     <li><a href="#编写-zig-代码举例">编写 Zig 代码举例</a></li>
     <li><a href="#编写-buildzig">编写 build.zig</a>
-      <ol>
+      <ul>
         <li><a href="#编译命令">编译命令</a></li>
-      </ol>
+      </ul>
     </li>
     <li><a href="#用-javascript-加载-wasm">用 JavaScript 加载 WASM</a></li>
     <li><a href="#进阶提示">进阶提示</a></li>
     <li><a href="#参考更复杂的实际-buildzig-示例">参考更复杂的实际 build.zig 示例</a></li>
     <li><a href="#标准库数据结构与内存管理zig-0160更新">标准库数据结构与内存管理（Zig 0.16.0更新）</a>
-      <ol>
+      <ul>
         <li><a href="#zig-016内存分配器完整指南">Zig 0.16内存分配器完整指南</a>
-          <ol>
+          <ul>
             <li><a href="#-主要api变化">🔄 主要API变化</a></li>
             <li><a href="#-完整的分配器体系">📊 完整的分配器体系</a></li>
             <li><a href="#-分配器选择决策表">🎯 分配器选择决策表</a></li>
             <li><a href="#-最佳实践">💡 最佳实践</a></li>
             <li><a href="#-实际应用示例">🔧 实际应用示例</a></li>
-          </ol>
+          </ul>
         </li>
         <li><a href="#arraylist动态数组zig-0160-api">ArrayList动态数组（Zig 0.16.0 API）</a></li>
         <li><a href="#arraylist动态数组zig-0160-api-1">ArrayList动态数组（Zig 0.16.0 API）</a></li>
@@ -474,7 +474,7 @@
         <li><a href="#defer模式的正确使用">defer模式的正确使用</a></li>
         <li><a href="#最佳实践总结-1">最佳实践总结</a></li>
         <li><a href="#c_allocator详细用法zig-0160">c_allocator详细用法（Zig 0.16.0）</a>
-          <ol>
+          <ul>
             <li><a href="#c_allocator的初始化和配置">c_allocator的初始化和配置</a></li>
             <li><a href="#c_allocator基本用法">c_allocator基本用法</a></li>
             <li><a href="#c_allocator的核心优势">c_allocator的核心优势</a></li>
@@ -482,31 +482,31 @@
             <li><a href="#c_allocator的常见错误和解决方案">c_allocator的常见错误和解决方案</a></li>
             <li><a href="#c_allocator完整使用模板">c_allocator完整使用模板</a></li>
             <li><a href="#c_allocator的限制和注意事项">c_allocator的限制和注意事项</a></li>
-          </ol>
+          </ul>
         </li>
         <li><a href="#详细时间api用法zig-0160">详细时间API用法（Zig 0.16.0）</a>
-          <ol>
+          <ul>
             <li><a href="#时间api基本用法">时间API基本用法</a></li>
             <li><a href="#时间戳类型和选项">时间戳类型和选项</a></li>
             <li><a href="#实际应用示例">实际应用示例</a></li>
             <li><a href="#时间测量的最佳实践">时间测量的最佳实践</a></li>
             <li><a href="#webassembly兼容的时间测量">WebAssembly兼容的时间测量</a></li>
             <li><a href="#时间api的高级用法">时间API的高级用法</a></li>
-          </ol>
+          </ul>
         </li>
-      </ol>
+      </ul>
     </li>
     <li><a href="#常见问题">常见问题</a>
-      <ol>
+      <ul>
         <li>
-          <ol>
+          <ul>
             <li><a href="#生成文档">生成文档</a></li>
             <li><a href="#zig-gamedev项目实战">zig-gamedev项目实战</a></li>
-          </ol>
+          </ul>
         </li>
-      </ol>
+      </ul>
     </li>
-  </ol>
+  </ul>
 </nav>
         </div>
     </section>
@@ -5311,7 +5311,7 @@ A: 目前Zig不直接输出专为Emscripten定制代码。需自己对接JS glue
                 src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
                 
                 >
-            </script><script type="text/javascript" src="../../ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script>
+            </script><script type="text/javascript" src="../../ts/main.b7c140af4ec7272bce21b92d81a1326b258b5bd684f509adb479392bd097fc08.js" defer></script>
 <script>
     (function () {
         const customFont = document.createElement('link');

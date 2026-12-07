@@ -4,18 +4,18 @@
     dir="ltr"
 >
     <head><meta charset='utf-8'>
-<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="封面的完整图如下，他展示了几种临界情况:\n对于多边形出现退化的情况，也就是 也就是出现折叠的情况，上面折叠顶点的内角，一个是凸的0度，一个是凹的2pi。但是在计算中，由于无法确定方向，自然无法确定凸凹。 此外在旋转指标定理中，这个折叠点的旋转角度是pi,但是方向（正负）无法确定。\n而且还可能出现 多个这种临界情况。\n这里我们先解决定向问题。对于这种不能确定$ pi $方向的情况，我们可以在计算旋转指标定理时，删除所有临界点（注意是删除，不是忽略），然后即可计算，最终结果是2pi * n,n是方向。\n但此时只能解决定向问题，每个临界点方向仍未确定。\n为了确定每个临界点的方向，我们只需要把所有其他临界点删除，此时只剩下一个临界点，由于所有的点旋转角度乘以方向之和是2pi*n, 这样就确定这个临界点的方向，其他临界点类似。\n确定好了方向，自然顶点的内角的凸凹也就确定了。\n注意是删除临界点，而不是忽略临界点，因为删除意味者改变拓扑结构， 忽略(continue)只是不让这个临界点参与计算\n">
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="封面的完整图如下，他展示了几种临界情况:\n下图给出边界折回时的一种退化情形。\n从折叠的两侧趋近，内角的极限分别为 $0$ 和 $2\\pi$。但是在计算中，由于无法确定方向，自然无法确定凸凹。 此外在旋转指标定理中，折叠点的转角绝对值为 $\\pi$，符号仍待确定。\n而且还可能出现 多个这种临界情况。\n这里我们先解决定向问题。对于这种不能确定转角符号的情况，我们可以在计算旋转指标定理时，删除所有临界点（注意是删除，不是忽略），然后即可计算，闭合边界的有向转角之和为 $2\\pi n$，其中 $n$ 为切向的旋转指标。\n但此时只能解决定向问题，每个临界点方向仍未确定。\n为了确定每个临界点的方向，我们只需要把所有其他临界点删除，此时只剩下一个临界点，由于各顶点的有向转角之和应为 $2\\pi n$, 这样就确定这个临界点的方向，其他临界点类似。\n确定好了方向，自然顶点的内角的凸凹也就确定了。\n注意是删除临界点，而不是忽略临界点，因为删除意味者改变拓扑结构， 忽略(continue)只是不让这个临界点参与计算\n">
 <title>对于多边形临界角度的判断</title>
 
 <link rel='canonical' href='https://wujilingfeng.github.io/p/%E5%AF%B9%E4%BA%8E%E5%A4%9A%E8%BE%B9%E5%BD%A2%E4%B8%B4%E7%95%8C%E8%A7%92%E5%BA%A6%E7%9A%84%E5%88%A4%E6%96%AD/'>
 
-<link rel="stylesheet" href="../../scss/style.min.9a6f47bb0cccb59cea32f2407a4d279494201cb8a12596986b2cc96158da0dea.css"><meta property='og:title' content="对于多边形临界角度的判断">
-<meta property='og:description' content="封面的完整图如下，他展示了几种临界情况:\n对于多边形出现退化的情况，也就是 也就是出现折叠的情况，上面折叠顶点的内角，一个是凸的0度，一个是凹的2pi。但是在计算中，由于无法确定方向，自然无法确定凸凹。 此外在旋转指标定理中，这个折叠点的旋转角度是pi,但是方向（正负）无法确定。\n而且还可能出现 多个这种临界情况。\n这里我们先解决定向问题。对于这种不能确定$ pi $方向的情况，我们可以在计算旋转指标定理时，删除所有临界点（注意是删除，不是忽略），然后即可计算，最终结果是2pi * n,n是方向。\n但此时只能解决定向问题，每个临界点方向仍未确定。\n为了确定每个临界点的方向，我们只需要把所有其他临界点删除，此时只剩下一个临界点，由于所有的点旋转角度乘以方向之和是2pi*n, 这样就确定这个临界点的方向，其他临界点类似。\n确定好了方向，自然顶点的内角的凸凹也就确定了。\n注意是删除临界点，而不是忽略临界点，因为删除意味者改变拓扑结构， 忽略(continue)只是不让这个临界点参与计算\n">
+<link rel="stylesheet" href="../../scss/style.min.de3a75caf6fa19996334eb8c32b21c06aec4a37f1cc8a941a81a416f113779ce.css"><meta property='og:title' content="对于多边形临界角度的判断">
+<meta property='og:description' content="封面的完整图如下，他展示了几种临界情况:\n下图给出边界折回时的一种退化情形。\n从折叠的两侧趋近，内角的极限分别为 $0$ 和 $2\\pi$。但是在计算中，由于无法确定方向，自然无法确定凸凹。 此外在旋转指标定理中，折叠点的转角绝对值为 $\\pi$，符号仍待确定。\n而且还可能出现 多个这种临界情况。\n这里我们先解决定向问题。对于这种不能确定转角符号的情况，我们可以在计算旋转指标定理时，删除所有临界点（注意是删除，不是忽略），然后即可计算，闭合边界的有向转角之和为 $2\\pi n$，其中 $n$ 为切向的旋转指标。\n但此时只能解决定向问题，每个临界点方向仍未确定。\n为了确定每个临界点的方向，我们只需要把所有其他临界点删除，此时只剩下一个临界点，由于各顶点的有向转角之和应为 $2\\pi n$, 这样就确定这个临界点的方向，其他临界点类似。\n确定好了方向，自然顶点的内角的凸凹也就确定了。\n注意是删除临界点，而不是忽略临界点，因为删除意味者改变拓扑结构， 忽略(continue)只是不让这个临界点参与计算\n">
 <meta property='og:url' content='https://wujilingfeng.github.io/p/%E5%AF%B9%E4%BA%8E%E5%A4%9A%E8%BE%B9%E5%BD%A2%E4%B8%B4%E7%95%8C%E8%A7%92%E5%BA%A6%E7%9A%84%E5%88%A4%E6%96%AD/'>
 <meta property='og:site_name' content='五级灵风'>
 <meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-03-17T15:23:49&#43;08:00'/><meta property='article:modified_time' content='2026-03-17T15:23:49&#43;08:00'/><meta property='og:image' content='https://wujilingfeng.github.io/p/%E5%AF%B9%E4%BA%8E%E5%A4%9A%E8%BE%B9%E5%BD%A2%E4%B8%B4%E7%95%8C%E8%A7%92%E5%BA%A6%E7%9A%84%E5%88%A4%E6%96%AD/linjie.png' />
 <meta name="twitter:title" content="对于多边形临界角度的判断">
-<meta name="twitter:description" content="封面的完整图如下，他展示了几种临界情况:\n对于多边形出现退化的情况，也就是 也就是出现折叠的情况，上面折叠顶点的内角，一个是凸的0度，一个是凹的2pi。但是在计算中，由于无法确定方向，自然无法确定凸凹。 此外在旋转指标定理中，这个折叠点的旋转角度是pi,但是方向（正负）无法确定。\n而且还可能出现 多个这种临界情况。\n这里我们先解决定向问题。对于这种不能确定$ pi $方向的情况，我们可以在计算旋转指标定理时，删除所有临界点（注意是删除，不是忽略），然后即可计算，最终结果是2pi * n,n是方向。\n但此时只能解决定向问题，每个临界点方向仍未确定。\n为了确定每个临界点的方向，我们只需要把所有其他临界点删除，此时只剩下一个临界点，由于所有的点旋转角度乘以方向之和是2pi*n, 这样就确定这个临界点的方向，其他临界点类似。\n确定好了方向，自然顶点的内角的凸凹也就确定了。\n注意是删除临界点，而不是忽略临界点，因为删除意味者改变拓扑结构， 忽略(continue)只是不让这个临界点参与计算\n"><meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:description" content="封面的完整图如下，他展示了几种临界情况:\n下图给出边界折回时的一种退化情形。\n从折叠的两侧趋近，内角的极限分别为 $0$ 和 $2\\pi$。但是在计算中，由于无法确定方向，自然无法确定凸凹。 此外在旋转指标定理中，折叠点的转角绝对值为 $\\pi$，符号仍待确定。\n而且还可能出现 多个这种临界情况。\n这里我们先解决定向问题。对于这种不能确定转角符号的情况，我们可以在计算旋转指标定理时，删除所有临界点（注意是删除，不是忽略），然后即可计算，闭合边界的有向转角之和为 $2\\pi n$，其中 $n$ 为切向的旋转指标。\n但此时只能解决定向问题，每个临界点方向仍未确定。\n为了确定每个临界点的方向，我们只需要把所有其他临界点删除，此时只剩下一个临界点，由于各顶点的有向转角之和应为 $2\\pi n$, 这样就确定这个临界点的方向，其他临界点类似。\n确定好了方向，自然顶点的内角的凸凹也就确定了。\n注意是删除临界点，而不是忽略临界点，因为删除意味者改变拓扑结构， 忽略(continue)只是不让这个临界点参与计算\n"><meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content='https://wujilingfeng.github.io/p/%E5%AF%B9%E4%BA%8E%E5%A4%9A%E8%BE%B9%E5%BD%A2%E4%B8%B4%E7%95%8C%E8%A7%92%E5%BA%A6%E7%9A%84%E5%88%A4%E6%96%AD/linjie.png' />
     <link rel="shortcut icon" href="../../favicon.ico" />
 
@@ -418,7 +418,8 @@
 		data-flex-basis="384px"
 	
 ></p>
-<p>对于多边形出现退化的情况，也就是   <img src="../../p/%E5%AF%B9%E4%BA%8E%E5%A4%9A%E8%BE%B9%E5%BD%A2%E4%B8%B4%E7%95%8C%E8%A7%92%E5%BA%A6%E7%9A%84%E5%88%A4%E6%96%AD/Untitled.png"
+<p>下图给出边界折回时的一种退化情形。</p>
+<p><img src="../../p/%E5%AF%B9%E4%BA%8E%E5%A4%9A%E8%BE%B9%E5%BD%A2%E4%B8%B4%E7%95%8C%E8%A7%92%E5%BA%A6%E7%9A%84%E5%88%A4%E6%96%AD/Untitled.png"
 	width="1152"
 	height="720"
 	srcset="../../p/%E5%AF%B9%E4%BA%8E%E5%A4%9A%E8%BE%B9%E5%BD%A2%E4%B8%B4%E7%95%8C%E8%A7%92%E5%BA%A6%E7%9A%84%E5%88%A4%E6%96%AD/Untitled_hu_7f299fd68e22f17c.png 480w, ../../p/%E5%AF%B9%E4%BA%8E%E5%A4%9A%E8%BE%B9%E5%BD%A2%E4%B8%B4%E7%95%8C%E8%A7%92%E5%BA%A6%E7%9A%84%E5%88%A4%E6%96%AD/Untitled_hu_df41341038796c02.png 1024w"
@@ -432,12 +433,12 @@
 		data-flex-basis="384px"
 	
 ></p>
-<p>也就是出现折叠的情况，上面折叠顶点的内角，一个是凸的0度，一个是凹的2pi。但是在计算中，由于无法确定方向，自然无法确定凸凹。
-此外在旋转指标定理中，这个折叠点的旋转角度是pi,但是方向（正负）无法确定。</p>
+<p>从折叠的两侧趋近，内角的极限分别为 $0$ 和 $2\pi$。但是在计算中，由于无法确定方向，自然无法确定凸凹。
+此外在旋转指标定理中，折叠点的转角绝对值为 $\pi$，符号仍待确定。</p>
 <p>而且还可能出现 多个这种临界情况。</p>
-<p>这里我们先解决定向问题。对于这种不能确定$ pi $方向的情况，我们可以在计算旋转指标定理时，删除所有临界点（注意是删除，不是忽略），然后即可计算，最终结果是2pi * n,n是方向。</p>
+<p>这里我们先解决定向问题。对于这种不能确定转角符号的情况，我们可以在计算旋转指标定理时，删除所有临界点（注意是删除，不是忽略），然后即可计算，闭合边界的有向转角之和为 $2\pi n$，其中 $n$ 为切向的旋转指标。</p>
 <p>但此时只能解决定向问题，每个临界点方向仍未确定。</p>
-<p>为了确定每个临界点的方向，我们只需要把所有其他临界点删除，此时只剩下一个临界点，由于所有的点旋转角度乘以方向之和是2pi*n, 这样就确定这个临界点的方向，其他临界点类似。</p>
+<p>为了确定每个临界点的方向，我们只需要把所有其他临界点删除，此时只剩下一个临界点，由于各顶点的有向转角之和应为 $2\pi n$, 这样就确定这个临界点的方向，其他临界点类似。</p>
 <p>确定好了方向，自然顶点的内角的凸凹也就确定了。</p>
 <p>注意是删除临界点，而不是忽略临界点，因为删除意味者改变拓扑结构，
 忽略(continue)只是不让这个临界点参与计算</p>
@@ -477,8 +478,7 @@
                 >
             </script><script>
     window.addEventListener("DOMContentLoaded", () => {
-	const mainArticleElement = document.querySelector(".main-article");
-        renderMathInElement(mainArticleElement, {
+        const options = {
             delimiters: [
                 { left: "$$", right: "$$", display: true },
                 { left: "$", right: "$", display: false },
@@ -486,7 +486,11 @@
                 { left: "\\[", right: "\\]", display: true }
             ],
             ignoredClasses: ["gist"]
-        });})
+        };
+        document.querySelectorAll(".main-article, #TableOfContents").forEach(element => {
+            renderMathInElement(element, options);
+        });
+    });
 </script>
 
     
@@ -644,7 +648,7 @@
                 src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
                 
                 >
-            </script><script type="text/javascript" src="../../ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script>
+            </script><script type="text/javascript" src="../../ts/main.b7c140af4ec7272bce21b92d81a1326b258b5bd684f509adb479392bd097fc08.js" defer></script>
 <script>
     (function () {
         const customFont = document.createElement('link');

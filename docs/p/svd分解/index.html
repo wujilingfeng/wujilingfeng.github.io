@@ -9,7 +9,7 @@
 
 <link rel='canonical' href='https://wujilingfeng.github.io/p/svd%E5%88%86%E8%A7%A3/'>
 
-<link rel="stylesheet" href="../../scss/style.min.9a6f47bb0cccb59cea32f2407a4d279494201cb8a12596986b2cc96158da0dea.css"><meta property='og:title' content="Svd分解">
+<link rel="stylesheet" href="../../scss/style.min.de3a75caf6fa19996334eb8c32b21c06aec4a37f1cc8a941a81a416f113779ce.css"><meta property='og:title' content="Svd分解">
 <meta property='og:description' content="直接回答：有限维矩阵的 SVD 存在性证明是构造性证明。它不仅断言分解存在，还给出了显式的构造步骤。下面从证明结构、构造细节、常见误解来源以及与数值算法的关系进行严格拆解。\n一、标准证明的构造性本质 设 $A \\in \\mathbb{C}^{m \\times n}$（实矩阵同理，将共轭转置 $^*$ 换为转置 $^\\top$，酉矩阵换为正交矩阵）。\n构造步骤（经典谱定理路径） 构造半正定 Hermitian 矩阵\n$H = A^*A \\in \\mathbb{C}^{n \\times n}$。显然 $H^* = H$，且 $\\forall x,\\ x^*Hx = \\|Ax\\|^2 \\ge 0$，故 $H$ 半正定。\n对角化 $H$（谱定理）\n有限维 Hermitian 矩阵必可酉对角化：存在酉矩阵 $V \\in \\mathbb{C}^{n \\times n}$ 和实对角阵 $\\Lambda = \\text{diag}(\\lambda_1,\\dots,\\lambda_n)$，$\\lambda_i \\ge 0$，使得 $$ A^*A = V \\Lambda V^*. $$ 令 $v_i$ 为 $V$ 的第 $i$ 列（$H$ 的标准正交特征向量）。\n定义奇异值与 $\\Sigma$\n$\\sigma_i = \\sqrt{\\lambda_i} \\ge 0$。构造 $\\Sigma \\in \\mathbb{R}^{m \\times n}$，其 $(i,i)$ 元为 $\\sigma_i$（$i=1,\\dots,\\min(m,n)$），其余为 0。\n构造左奇异向量\n对每个 $\\sigma_i &gt; 0$，定义 $$ u_i = \\frac{1}{\\sigma_i} A v_i. $$ 可验证：\n$\\|u_i\\| = 1$（因 $\\|Av_i\\|^2 = v_i^*A^*Av_i = v_i^*\\lambda_i v_i = \\lambda_i = \\sigma_i^2$） $u_i^* u_j = 0\\ (i \\ne j)$（因 $v_i$ 正交且 $A^*A v_j = \\lambda_j v_j$） 扩充为标准正交基\n将 $\\{u_i \\mid \\sigma_i &gt; 0\\}$ 用 Gram-Schmidt 扩充为 $\\mathbb{C}^m$ 的标准正交基，组成酉矩阵 $U \\in \\mathbb{C}^{m \\times m}$。\n验证分解\n直接计算可得 $A = U \\Sigma V^*$。每一步均给出显式对象，证明本身即构造过程。\n">
 <meta property='og:url' content='https://wujilingfeng.github.io/p/svd%E5%88%86%E8%A7%A3/'>
 <meta property='og:site_name' content='五级灵风'>
@@ -349,58 +349,58 @@
         
         <div class="widget--toc">
             <nav id="TableOfContents">
-  <ol>
+  <ul>
     <li><a href="#一标准证明的构造性本质">一、标准证明的构造性本质</a>
-      <ol>
+      <ul>
         <li><a href="#构造步骤经典谱定理路径">构造步骤（经典谱定理路径）</a></li>
-      </ol>
+      </ul>
     </li>
     <li><a href="#二为什么常被误认为存在性证明">二、为什么常被误认为“存在性”证明？</a></li>
     <li><a href="#三其他证明路径的构造性分析">三、其他证明路径的构造性分析</a>
-      <ol>
+      <ul>
         <li><a href="#1-变分归纳构造更贴近算法思想">1. 变分/归纳构造（更贴近算法思想）</a></li>
         <li><a href="#2-极分解路径">2. 极分解路径</a></li>
         <li><a href="#3-代数几何外积路径">3. 代数几何/外积路径</a></li>
-      </ol>
+      </ul>
     </li>
     <li><a href="#四严格数学视角下的构造性界定">四、严格数学视角下的“构造性”界定</a></li>
     <li><a href="#五与-dcqef-的关联提醒">五、与 DC/QEF 的关联提醒</a></li>
     <li><a href="#六总结">六、总结</a></li>
-  </ol>
+  </ul>
 
-  <ol>
+  <ul>
     <li><a href="#一pca-的数学定义与优化目标">一、PCA 的数学定义与优化目标</a>
-      <ol>
+      <ul>
         <li><a href="#1-协方差矩阵">1. 协方差矩阵</a></li>
         <li><a href="#2-pca-的两种等价表述">2. PCA 的两种等价表述</a></li>
-      </ol>
+      </ul>
     </li>
     <li><a href="#二pca-如何拟合主方向严格推导">二、PCA 如何拟合“主方向”？（严格推导）</a>
-      <ol>
+      <ul>
         <li><a href="#1-第一主方向rayleigh-商与-lagrange-乘子">1. 第一主方向：Rayleigh 商与 Lagrange 乘子</a></li>
         <li><a href="#2-几何直观数据椭球">2. 几何直观：数据椭球</a></li>
-      </ol>
+      </ul>
     </li>
     <li><a href="#三pca-与-svd-的严格等价关系">三、PCA 与 SVD 的严格等价关系</a>
-      <ol>
+      <ul>
         <li><a href="#1-数学等价性">1. 数学等价性</a></li>
         <li><a href="#2-为什么工程上必用-svd">2. 为什么工程上必用 SVD？</a></li>
-      </ol>
+      </ul>
     </li>
     <li><a href="#四点云法向估计中的-pca-应用">四、点云法向估计中的 PCA 应用</a>
-      <ol>
+      <ul>
         <li><a href="#1-局部-pca-流程">1. 局部 PCA 流程</a></li>
         <li><a href="#2-为什么法向是最小方差方向">2. 为什么法向是最小方差方向？</a></li>
         <li><a href="#3-符号歧义与一致性定向">3. 符号歧义与一致性定向</a></li>
-      </ol>
+      </ul>
     </li>
     <li><a href="#五特征值的几何意义与工程诊断">五、特征值的几何意义与工程诊断</a>
-      <ol>
+      <ul>
         <li><a href="#工程实践要点">工程实践要点</a></li>
-      </ol>
+      </ul>
     </li>
     <li><a href="#六总结pca-拟合主方向的理论闭环">六、总结：PCA 拟合主方向的理论闭环</a></li>
-  </ol>
+  </ul>
 </nav>
         </div>
     </section>
@@ -899,8 +899,7 @@ $$</div><p>
                 >
             </script><script>
     window.addEventListener("DOMContentLoaded", () => {
-	const mainArticleElement = document.querySelector(".main-article");
-        renderMathInElement(mainArticleElement, {
+        const options = {
             delimiters: [
                 { left: "$$", right: "$$", display: true },
                 { left: "$", right: "$", display: false },
@@ -908,7 +907,11 @@ $$</div><p>
                 { left: "\\[", right: "\\]", display: true }
             ],
             ignoredClasses: ["gist"]
-        });})
+        };
+        document.querySelectorAll(".main-article, #TableOfContents").forEach(element => {
+            renderMathInElement(element, options);
+        });
+    });
 </script>
 
     
@@ -1066,7 +1069,7 @@ $$</div><p>
                 src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
                 
                 >
-            </script><script type="text/javascript" src="../../ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script>
+            </script><script type="text/javascript" src="../../ts/main.b7c140af4ec7272bce21b92d81a1326b258b5bd684f509adb479392bd097fc08.js" defer></script>
 <script>
     (function () {
         const customFont = document.createElement('link');

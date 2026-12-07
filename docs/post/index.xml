@@ -52,7 +52,8 @@ $$&lt;/div&gt;&lt;p&gt;取 $L=H$，则在正侧有 $\|q_\perp\|=s(q)$，所以 $
 $$&lt;/div&gt;&lt;p&gt;因此，能改进或追平当前候选的正侧输入点，恰好是下列&lt;strong&gt;正侧球冠&lt;/strong&gt;中的输入点。&lt;/p&gt;
 &lt;div&gt;$$
 K(h)=\{q:\ s(q)&amp;gt;0,\ \|q-C\|^2\le R^2\}
-$$&lt;/div&gt;&lt;p&gt;在正侧，球内点更优，球面点并列。候选高度降低时，$K(h)$ 按包含关系缩小，即使整个外接球的半径在负高度区间随之变大。&lt;a class=&#34;link&#34; href=&#34;../delaunay.md&#34; &gt;原始能量与跨面不等式&lt;/a&gt;&lt;/p&gt;
+$$&lt;/div&gt;&lt;p&gt;在正侧，球内点更优，球面点并列。候选高度降低时，$K(h)$ 按包含关系缩小，即使整个外接球的半径在负高度区间随之变大。&lt;a class=&#34;link&#34; href=&#34;https://gitee.com/wujilingfeng/zlibcell/blob/master/delaunay.md&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;原始能量与跨面不等式&lt;/a&gt;&lt;/p&gt;
 &lt;h2 id=&#34;3-用不等式剪去整组候选点&#34;&gt;3. 用不等式剪去整组候选点
 &lt;/h2&gt;&lt;p&gt;&lt;strong&gt;按到原点的距离截断。&lt;/strong&gt; 设 $c$ 是当前候选的能量，$c_&amp;#43;=\max(c,0)$，$b=2\|O\|$。任何能量不超过 $c$ 的候选都满足&lt;/p&gt;
 &lt;div&gt;$$
@@ -101,12 +102,13 @@ $$&lt;/div&gt;&lt;p&gt;&lt;strong&gt;若 $L_A&amp;gt;R^2$，整棵子树都可�
         <guid>https://wujilingfeng.github.io/p/%E6%96%B0%E7%9A%84%E6%9B%B2%E9%9D%A2%E5%B9%B3%E6%BB%91%E7%AE%97%E6%B3%95/</guid>
         <description>&lt;img src="https://wujilingfeng.github.io/p/%E6%96%B0%E7%9A%84%E6%9B%B2%E9%9D%A2%E5%B9%B3%E6%BB%91%E7%AE%97%E6%B3%95/image.png" alt="Featured image of post 新的曲面平滑算法 " /&gt;&lt;h1 id=&#34;新的曲面平滑算法&#34;&gt;新的曲面平滑算法
 &lt;/h1&gt;&lt;p&gt;本文沿用带符号精确二面角 $\left(\phi\right)$ 的定义，并引入无符号精确二面角 $\left(\theta\right)$，半边向量修改为：&lt;/p&gt;
-&lt;p&gt;$\boxed{N(e)=\phi\frac{e}{\|e\|}&amp;#43;\lambda\theta
+&lt;div&gt;$$
+\boxed{N(e)=\phi\frac{e}{\|e\|}&amp;#43;\lambda\theta
 \left(
 \frac{e\times a}{\|e\times a\|}&amp;#43;
 \frac{b\times e}{\|b\times e\|}
-\right).}$&lt;/p&gt;
-&lt;p&gt;下文中三维楔积 $\left(\wedge\right)$ 统一写成叉积 $\left(\times\right)$，$\lambda$ 为 $[0,0.5]$ 区间内的固定参数，不是变量。&lt;/p&gt;
+\right).}
+$$&lt;/div&gt;&lt;p&gt;下文中三维楔积 $\left(\wedge\right)$ 统一写成叉积 $\left(\times\right)$，$\lambda$ 为 $[0,0.5]$ 区间内的固定参数，不是变量。&lt;/p&gt;
 &lt;p&gt;$\lambda$ 调节向量补偿的方向，越低 $\sum N(e)$ 的模长在低能量下增长缓慢，低识别。$\lambda$ 越高，$\sum N(e)$ 的模长在低能量下增长迅速，高识别，但在高能量处增长缓慢，低识别。&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;1-半边法向量定义&#34;&gt;1. 半边法向量定义
@@ -4123,8 +4125,9 @@ $$&lt;/div&gt;&lt;p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;结论先说防止-dc-顶点逃出体素最稳的是盒约束-qef&#34;&gt;结论先说：防止 DC 顶点逃出体素，最稳的是“盒约束 QEF”
 &lt;/h2&gt;&lt;p&gt;在 Dual Contouring 里，体素内顶点 (x) 本质上是一个 &lt;strong&gt;QEF 最小二乘拟合点&lt;/strong&gt;。如果只做普通 QEF：&lt;/p&gt;
-&lt;p&gt;$\min_x E(x)=\sum_i \left(n_i^T(x-p_i)\right)^2$&lt;/p&gt;
-&lt;p&gt;这个点&lt;strong&gt;不一定落在当前体素内&lt;/strong&gt;，尤其是在平面、边特征、法线退化、Hermite 数据噪声较大时。&lt;/p&gt;
+&lt;div&gt;$$
+\min_x E(x)=\sum_i \left(n_i^T(x-p_i)\right)^2
+$$&lt;/div&gt;&lt;p&gt;这个点&lt;strong&gt;不一定落在当前体素内&lt;/strong&gt;，尤其是在平面、边特征、法线退化、Hermite 数据噪声较大时。&lt;/p&gt;
 &lt;p&gt;工程上有三种常见处理：&lt;/p&gt;
 &lt;table&gt;
 	&lt;thead&gt;
@@ -4143,7 +4146,7 @@ $$&lt;/div&gt;&lt;p&gt;
 					&lt;td&gt;推荐&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
-					&lt;td&gt;加入 $\lambda\|x-c\|^2$正则项&lt;/td&gt;
+					&lt;td&gt;加入 $\lambda\lVert x-c\rVert^2$正则项&lt;/td&gt;
 					&lt;td&gt;不严格保证&lt;/td&gt;
 					&lt;td&gt;会改变 QEF&lt;/td&gt;
 					&lt;td&gt;可用，但要谨慎&lt;/td&gt;
@@ -4157,10 +4160,11 @@ $$&lt;/div&gt;&lt;p&gt;
 	&lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;如果你的目标是“&lt;strong&gt;绝对不能逃出体素&lt;/strong&gt;”，应该做：&lt;/p&gt;
-&lt;p&gt;$\boxed{
-\min_x |Ax-b|^2,\quad l_x\le x_x\le u_x,\ l_y\le x_y\le u_y,\ l_z\le x_z\le u_z
-}$&lt;/p&gt;
-&lt;p&gt;其中 (l,u) 是当前体素的最小、最大坐标。&lt;/p&gt;
+&lt;div&gt;$$
+\boxed{
+\min_x \lVert Ax-b\rVert^2,\quad l_x\le x_x\le u_x,\ l_y\le x_y\le u_y,\ l_z\le x_z\le u_z
+}
+$$&lt;/div&gt;&lt;p&gt;其中 $l$ 和 $u$ 分别是当前体素沿各坐标轴的下界和上界。&lt;/p&gt;
 &lt;hr&gt;
 &lt;h1 id=&#34;1-dual-contouring-算法整体流程&#34;&gt;1. Dual Contouring 算法整体流程
 &lt;/h1&gt;&lt;p&gt;Dual Contouring，简称 DC，是一种从体素 / 标量场中提取等值面的算法。它与 Marching Cubes 不同，Marching Cubes 是在每个体素边上插值出三角形，而 DC 是在每个包含等值面穿过的体素内部放置一个代表顶点，然后连接相邻体素的代表顶点。原始 DC 论文使用的是 Hermite 数据，也就是每条穿过等值面的体素边会保存交点位置和法线信息；这个方法的优势是可以较好保留锐边，而不需要显式识别特征线。(&lt;a class=&#34;link&#34; href=&#34;https://www.semanticscholar.org/paper/Dual-contouring-of-hermite-data-Ju-Losasso/23d67521848ca436ab9ec1b89bca6d35bc885d26?utm_source=chatgpt.com&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
@@ -4169,34 +4173,43 @@ $$&lt;/div&gt;&lt;p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;11-输入标量场&#34;&gt;1.1 输入：标量场
 &lt;/h2&gt;&lt;p&gt;假设有一个隐式函数：&lt;/p&gt;
-&lt;p&gt;$f(x,y,z)$&lt;/p&gt;
-&lt;p&gt;目标等值面是：&lt;/p&gt;
-&lt;p&gt;$f(x,y,z)=0$&lt;/p&gt;
-&lt;p&gt;对于一个体素，它有 8 个角点。如果某条体素边两端的 $f$值异号，说明等值面穿过这条边。&lt;/p&gt;
+&lt;div&gt;$$
+f(x,y,z)
+$$&lt;/div&gt;&lt;p&gt;目标等值面是：&lt;/p&gt;
+&lt;div&gt;$$
+f(x,y,z)=0
+$$&lt;/div&gt;&lt;p&gt;对于一个体素，它有 8 个角点。如果某条体素边两端的 $f$值异号，说明等值面穿过这条边。&lt;/p&gt;
 &lt;p&gt;设边的两个端点为 (a,b)，标量值为 $f(a),f(b)$，则交点可以线性插值：
-$t=\frac{f(a)}{f(a)-f(b)}$&lt;/p&gt;
-&lt;p&gt;$p=a&amp;#43;t(b-a)$&lt;/p&gt;
-&lt;p&gt;这里的 $p$就是 Hermite 点。&lt;/p&gt;
+&lt;/p&gt;
+&lt;div&gt;$$
+t=\frac{f(a)}{f(a)-f(b)}
+$$&lt;/div&gt;&lt;div&gt;$$
+p=a&amp;#43;t(b-a)
+$$&lt;/div&gt;&lt;p&gt;这里的 $p$就是 Hermite 点。&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;12-法线计算&#34;&gt;1.2 法线计算
 &lt;/h2&gt;&lt;p&gt;如果有隐式函数，可以直接用梯度：&lt;/p&gt;
-&lt;p&gt;$n=\frac{\nabla f(p)}{|\nabla f(p)|}$&lt;/p&gt;
-&lt;p&gt;如果只有离散体素数据，可以用中心差分近似：
+&lt;div&gt;$$
+n=\frac{\nabla f(p)}{\lVert \nabla f(p)\rVert}
+$$&lt;/div&gt;&lt;p&gt;如果只有离散体素数据，可以用中心差分近似：
 &lt;/p&gt;
-&lt;div&gt;$$ \nabla f(x,y,z)\left(
+&lt;div&gt;$$ \nabla f(x,y,z)\approx\left(
 \frac{f(x&amp;#43;h,y,z)-f(x-h,y,z)}{2h},
 \frac{f(x,y&amp;#43;h,z)-f(x,y-h,z)}{2h},
 \frac{f(x,y,z&amp;#43;h)-f(x,y,z-h)}{2h}
 \right)$$&lt;/div&gt;&lt;p&gt;归一化后得到：&lt;/p&gt;
-&lt;p&gt;$n_i=\frac{\nabla f(p_i)}{|\nabla f(p_i)|}$&lt;/p&gt;
-&lt;p&gt;每个穿过当前体素边的交点 $p_i$和法线 $n_i$，组成一个 Hermite 样本：&lt;/p&gt;
-&lt;p&gt;$(p_i,n_i)$&lt;/p&gt;
-&lt;hr&gt;
+&lt;div&gt;$$
+n_i=\frac{\nabla f(p_i)}{\lVert \nabla f(p_i)\rVert}
+$$&lt;/div&gt;&lt;p&gt;每个穿过当前体素边的交点 $p_i$和法线 $n_i$，组成一个 Hermite 样本：&lt;/p&gt;
+&lt;div&gt;$$
+(p_i,n_i)
+$$&lt;/div&gt;&lt;hr&gt;
 &lt;h2 id=&#34;13-每个活跃体素生成一个顶点&#34;&gt;1.3 每个活跃体素生成一个顶点
 &lt;/h2&gt;&lt;p&gt;如果一个体素中存在至少一条异号边，就认为这个体素被等值面穿过，需要生成一个 DC 顶点。&lt;/p&gt;
 &lt;p&gt;这个顶点不是简单取边交点平均，而是通过 QEF 拟合出来：&lt;/p&gt;
-&lt;p&gt;$x^*=\arg\min_x E(x)$&lt;/p&gt;
-&lt;hr&gt;
+&lt;div&gt;$$
+x^*=\arg\min_x E(x)
+$$&lt;/div&gt;&lt;hr&gt;
 &lt;h2 id=&#34;14-根据符号变化连接相邻体素顶点&#34;&gt;1.4 根据符号变化连接相邻体素顶点
 &lt;/h2&gt;&lt;p&gt;在 3D 中，一条发生符号变化的网格边通常被 4 个体素共享。DC 会把这 4 个体素各自的代表点连接成一个四边形。&lt;/p&gt;
 &lt;p&gt;也就是说：&lt;/p&gt;
@@ -4208,23 +4221,28 @@ $t=\frac{f(a)}{f(a)-f(b)}$&lt;/p&gt;
 &lt;hr&gt;
 &lt;h1 id=&#34;2-qef-的来源点到切平面的平方距离&#34;&gt;2. QEF 的来源：点到切平面的平方距离
 &lt;/h1&gt;&lt;p&gt;对每个 Hermite 样本 $(p_i,n_i)$，用它构造一个切平面：&lt;/p&gt;
-&lt;p&gt;$n_i^T(x-p_i)=0$&lt;/p&gt;
-&lt;p&gt;也就是：&lt;/p&gt;
-&lt;p&gt;$n_i^Tx=n_i^Tp_i$&lt;/p&gt;
-&lt;p&gt;其中：&lt;/p&gt;
+&lt;div&gt;$$
+n_i^T(x-p_i)=0
+$$&lt;/div&gt;&lt;p&gt;也就是：&lt;/p&gt;
+&lt;div&gt;$$
+n_i^Tx=n_i^Tp_i
+$$&lt;/div&gt;&lt;p&gt;其中：&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;$p_i$：等值面与体素边的交点；&lt;/li&gt;
 &lt;li&gt;$n_i$：该点处的单位法线；&lt;/li&gt;
 &lt;li&gt;$x$：要求的体素内代表顶点。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;如果 (x) 在这个切平面上，那么：&lt;/p&gt;
-&lt;p&gt;$n_i^T(x-p_i)=0$&lt;/p&gt;
-&lt;p&gt;如果不在，则：&lt;/p&gt;
-&lt;p&gt;$n_i^T(x-p_i)$&lt;/p&gt;
-&lt;p&gt;就是 x到该切平面的有符号距离。&lt;/p&gt;
+&lt;div&gt;$$
+n_i^T(x-p_i)=0
+$$&lt;/div&gt;&lt;p&gt;如果不在，则：&lt;/p&gt;
+&lt;div&gt;$$
+n_i^T(x-p_i)
+$$&lt;/div&gt;&lt;p&gt;就是 x到该切平面的有符号距离。&lt;/p&gt;
 &lt;p&gt;因此，对所有交点的切平面做最小二乘拟合：&lt;/p&gt;
-&lt;p&gt;$E(x)=\sum_i \left(n_i^T(x-p_i)\right)^2$&lt;/p&gt;
-&lt;p&gt;这就是 QEF，Quadratic Error Function，二次误差函数。&lt;/p&gt;
+&lt;div&gt;$$
+E(x)=\sum_i \left(n_i^T(x-p_i)\right)^2
+$$&lt;/div&gt;&lt;p&gt;这就是 QEF，Quadratic Error Function，二次误差函数。&lt;/p&gt;
 &lt;hr&gt;
 &lt;h1 id=&#34;3-qef-的矩阵形式&#34;&gt;3. QEF 的矩阵形式
 &lt;/h1&gt;&lt;p&gt;把所有法线堆成矩阵 (A)，把所有平面右端项堆成向量 (b)。&lt;/p&gt;
@@ -4232,48 +4250,59 @@ $t=\frac{f(a)}{f(a)-f(b)}$&lt;/p&gt;
 &lt;div&gt;$$
 A=
 \begin{bmatrix}
-n_1^T\
-n_2^T\
-\vdots\
+n_1^T\\
+n_2^T\\
+\vdots\\
 n_m^T
 \end{bmatrix}
 $$&lt;/div&gt;&lt;div&gt;$$
 b=
 \begin{bmatrix}
-n_1^Tp_1\
-n_2^Tp_2\
-\vdots\
+n_1^Tp_1\\
+n_2^Tp_2\\
+\vdots\\
 n_m^Tp_m
 \end{bmatrix}
 $$&lt;/div&gt;&lt;p&gt;那么：&lt;/p&gt;
-&lt;p&gt;$E(x)=|Ax-b|^2$&lt;/p&gt;
-&lt;p&gt;展开为：&lt;/p&gt;
-&lt;p&gt;$E(x)=
-x^TA^TAx-2x^TA^Tb&amp;#43;b^Tb$&lt;/p&gt;
-&lt;p&gt;原始 DC 的后续技术报告也采用了这种形式，并指出 (A^TA) 是一个对称 (3\times 3) 矩阵；同时，直接形成 (A^TA) 会平方条件数，因此数值稳定性会变差。(&lt;a class=&#34;link&#34; href=&#34;https://people.eecs.berkeley.edu/~jrs/meshpapers/SchaeferWarren2.pdf&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+&lt;div&gt;$$
+E(x)=\lVert Ax-b\rVert^2
+$$&lt;/div&gt;&lt;p&gt;展开为：&lt;/p&gt;
+&lt;div&gt;$$
+E(x)=
+x^TA^TAx-2x^TA^Tb&amp;#43;b^Tb
+$$&lt;/div&gt;&lt;p&gt;原始 DC 的后续技术报告也采用了这种形式，并指出 (A^TA) 是一个对称 (3\times 3) 矩阵；同时，直接形成 (A^TA) 会平方条件数，因此数值稳定性会变差。(&lt;a class=&#34;link&#34; href=&#34;https://people.eecs.berkeley.edu/~jrs/meshpapers/SchaeferWarren2.pdf&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;People @ EECS&lt;/a&gt;)&lt;/p&gt;
 &lt;p&gt;令：&lt;/p&gt;
-&lt;p&gt;$M=A^TA$&lt;/p&gt;
-&lt;p&gt;$q=A^Tb$&lt;/p&gt;
-&lt;p&gt;$r=b^Tb$&lt;/p&gt;
-&lt;p&gt;则：&lt;/p&gt;
-&lt;p&gt;$E(x)=x^TMx-2x^Tq&amp;#43;r$&lt;/p&gt;
-&lt;p&gt;对 (x) 求导：&lt;/p&gt;
-&lt;p&gt;$\nabla E(x)=2Mx-2q$&lt;/p&gt;
-&lt;p&gt;最小值满足：&lt;/p&gt;
-&lt;p&gt;$Mx=q$&lt;/p&gt;
-&lt;p&gt;也就是：&lt;/p&gt;
-&lt;p&gt;$A^TAx=A^Tb$&lt;/p&gt;
-&lt;p&gt;这就是 QEF 的正规方程。&lt;/p&gt;
+&lt;div&gt;$$
+M=A^TA
+$$&lt;/div&gt;&lt;div&gt;$$
+q=A^Tb
+$$&lt;/div&gt;&lt;div&gt;$$
+r=b^Tb
+$$&lt;/div&gt;&lt;p&gt;则：&lt;/p&gt;
+&lt;div&gt;$$
+E(x)=x^TMx-2x^Tq&amp;#43;r
+$$&lt;/div&gt;&lt;p&gt;对 (x) 求导：&lt;/p&gt;
+&lt;div&gt;$$
+\nabla E(x)=2Mx-2q
+$$&lt;/div&gt;&lt;p&gt;最小值满足：&lt;/p&gt;
+&lt;div&gt;$$
+Mx=q
+$$&lt;/div&gt;&lt;p&gt;也就是：&lt;/p&gt;
+&lt;div&gt;$$
+A^TAx=A^Tb
+$$&lt;/div&gt;&lt;p&gt;这就是 QEF 的正规方程。&lt;/p&gt;
 &lt;hr&gt;
 &lt;h1 id=&#34;4-为什么-qef-拟合点会逃出体素&#34;&gt;4. 为什么 QEF 拟合点会逃出体素？
 &lt;/h1&gt;&lt;p&gt;关键原因是：&lt;strong&gt;QEF 只关心拟合切平面，不关心体素边界。&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;例如在一个近似平面的体素中，所有法线都差不多：&lt;/p&gt;
-&lt;p&gt;$n_1\approx n_2\approx \cdots \approx n_m$&lt;/p&gt;
-&lt;p&gt;那么 QEF 只强烈约束法线方向，而对切平面上的两个切向方向几乎没有约束。&lt;/p&gt;
+&lt;div&gt;$$
+n_1\approx n_2\approx \cdots \approx n_m
+$$&lt;/div&gt;&lt;p&gt;那么 QEF 只强烈约束法线方向，而对切平面上的两个切向方向几乎没有约束。&lt;/p&gt;
 &lt;p&gt;此时最小解不是唯一的，而是一整个平面：&lt;/p&gt;
-&lt;p&gt;${x\mid Ax=b}$&lt;/p&gt;
-&lt;p&gt;这时如果你用普通伪逆求解，它默认会选择“离世界坐标原点最近”的那个解。这个点可能远远跑出当前体素。&lt;/p&gt;
+&lt;div&gt;$$
+\{x\mid Ax=b\}
+$$&lt;/div&gt;&lt;p&gt;这时如果你用普通伪逆求解，它默认会选择“离世界坐标原点最近”的那个解。这个点可能远远跑出当前体素。&lt;/p&gt;
 &lt;p&gt;类似地：&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;平面特征：约束秩约为 1，解空间接近平面；&lt;/li&gt;
@@ -4284,10 +4313,12 @@ x^TA^TAx-2x^TA^Tb&amp;#43;b^Tb$&lt;/p&gt;
 &lt;hr&gt;
 &lt;h1 id=&#34;5-svd-和-qef-的关系&#34;&gt;5. SVD 和 QEF 的关系
 &lt;/h1&gt;&lt;p&gt;QEF 本质是一个最小二乘问题：&lt;/p&gt;
-&lt;p&gt;$\min_x |Ax-b|^2$&lt;/p&gt;
-&lt;p&gt;对 (A) 做奇异值分解：&lt;/p&gt;
-&lt;p&gt;$A=U\Sigma V^T$&lt;/p&gt;
-&lt;p&gt;其中：&lt;/p&gt;
+&lt;div&gt;$$
+\min_x \lVert Ax-b\rVert^2
+$$&lt;/div&gt;&lt;p&gt;对 (A) 做奇异值分解：&lt;/p&gt;
+&lt;div&gt;$$
+A=U\Sigma V^T
+$$&lt;/div&gt;&lt;p&gt;其中：&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;$U$：左奇异向量矩阵；&lt;/li&gt;
 &lt;li&gt;$\Sigma$：奇异值矩阵；&lt;/li&gt;
@@ -4295,69 +4326,91 @@ x^TA^TAx-2x^TA^Tb&amp;#43;b^Tb$&lt;/p&gt;
 &lt;li&gt;$\sigma_i$：奇异值。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;令：&lt;/p&gt;
-&lt;p&gt;$x=Vz$&lt;/p&gt;
-&lt;p&gt;由于 (V) 是正交矩阵，所以这只是换了一个坐标系。&lt;/p&gt;
+&lt;div&gt;$$
+x=Vz
+$$&lt;/div&gt;&lt;p&gt;由于 (V) 是正交矩阵，所以这只是换了一个坐标系。&lt;/p&gt;
 &lt;p&gt;又因为：&lt;/p&gt;
-&lt;p&gt;$Ax=U\Sigma V^T x$&lt;/p&gt;
-&lt;p&gt;$V^Tx=z$&lt;/p&gt;
-&lt;p&gt;所以：&lt;/p&gt;
-&lt;p&gt;$Ax=U\Sigma z$&lt;/p&gt;
-&lt;p&gt;左乘 (U^T)，利用正交矩阵不改变二范数：&lt;/p&gt;
-&lt;p&gt;$|Ax-b|^2=|\Sigma z-U^Tb|^2$&lt;/p&gt;
-&lt;p&gt;设：&lt;/p&gt;
-&lt;p&gt;$\beta=U^Tb$&lt;/p&gt;
-&lt;p&gt;那么：&lt;/p&gt;
-&lt;p&gt;$E(z)=\sum_i(\sigma_i z_i-\beta_i)^2&amp;#43;\text{常数项}$&lt;/p&gt;
-&lt;p&gt;对于每个 $\sigma_i&amp;gt;0$的方向：&lt;/p&gt;
-&lt;p&gt;$z_i=\frac{\beta_i}{\sigma_i}$&lt;/p&gt;
-&lt;p&gt;对于 $\sigma_i=0$的方向，目标函数不依赖 $z_i$，说明该方向没有被 QEF 约束。&lt;/p&gt;
+&lt;div&gt;$$
+Ax=U\Sigma V^T x
+$$&lt;/div&gt;&lt;div&gt;$$
+V^Tx=z
+$$&lt;/div&gt;&lt;p&gt;所以：&lt;/p&gt;
+&lt;div&gt;$$
+Ax=U\Sigma z
+$$&lt;/div&gt;&lt;p&gt;左乘 (U^T)，利用正交矩阵不改变二范数：&lt;/p&gt;
+&lt;div&gt;$$
+\lVert Ax-b\rVert^2=\lVert \Sigma z-U^Tb\rVert^2
+$$&lt;/div&gt;&lt;p&gt;设：&lt;/p&gt;
+&lt;div&gt;$$
+\beta=U^Tb
+$$&lt;/div&gt;&lt;p&gt;那么：&lt;/p&gt;
+&lt;div&gt;$$
+E(z)=\sum_i(\sigma_i z_i-\beta_i)^2&amp;#43;\text{常数项}
+$$&lt;/div&gt;&lt;p&gt;对于每个 $\sigma_i&amp;gt;0$的方向：&lt;/p&gt;
+&lt;div&gt;$$
+z_i=\frac{\beta_i}{\sigma_i}
+$$&lt;/div&gt;&lt;p&gt;对于 $\sigma_i=0$的方向，目标函数不依赖 $z_i$，说明该方向没有被 QEF 约束。&lt;/p&gt;
 &lt;p&gt;Moore-Penrose 伪逆默认取：&lt;/p&gt;
-&lt;p&gt;$z_i=0$&lt;/p&gt;
-&lt;p&gt;也就是在所有最小二乘解中取欧氏范数最小的解。&lt;/p&gt;
+&lt;div&gt;$$
+z_i=0
+$$&lt;/div&gt;&lt;p&gt;也就是在所有最小二乘解中取欧氏范数最小的解。&lt;/p&gt;
 &lt;p&gt;因此：&lt;/p&gt;
-&lt;p&gt;$x=A^&amp;#43;b$&lt;/p&gt;
-&lt;p&gt;其中：&lt;/p&gt;
-&lt;p&gt;$A^&amp;#43;=V\Sigma^&amp;#43;U^T$&lt;/p&gt;
-&lt;p&gt;这就是 SVD 解 QEF 的理论来源。&lt;/p&gt;
+&lt;div&gt;$$
+x=A^&amp;#43;b
+$$&lt;/div&gt;&lt;p&gt;其中：&lt;/p&gt;
+&lt;div&gt;$$
+A^&amp;#43;=V\Sigma^&amp;#43;U^T
+$$&lt;/div&gt;&lt;p&gt;这就是 SVD 解 QEF 的理论来源。&lt;/p&gt;
 &lt;hr&gt;
 &lt;h1 id=&#34;6-svd-的几何意义&#34;&gt;6. SVD 的几何意义
 &lt;/h1&gt;&lt;p&gt;在 DC 的 QEF 中，奇异值可以理解为“某个方向被法线约束的强度”。&lt;/p&gt;
 &lt;p&gt;设 (V) 的列向量为：&lt;/p&gt;
-&lt;p&gt;$v_1,v_2,v_3$&lt;/p&gt;
-&lt;p&gt;它们表示空间中的三个主方向。&lt;/p&gt;
+&lt;div&gt;$$
+v_1,v_2,v_3
+$$&lt;/div&gt;&lt;p&gt;它们表示空间中的三个主方向。&lt;/p&gt;
 &lt;p&gt;如果某个奇异值 $\sigma_i$很大，说明 QEF 对方向 (v_i) 约束强。&lt;/p&gt;
 &lt;p&gt;如果某个奇异值 $\sigma_i$ 很小，说明该方向几乎没有约束。&lt;/p&gt;
 &lt;p&gt;因此：&lt;/p&gt;
 &lt;h2 id=&#34;平面区域&#34;&gt;平面区域
 &lt;/h2&gt;&lt;p&gt;所有法线几乎相同，(A) 的秩约为 1：&lt;/p&gt;
-&lt;p&gt;$\sigma_1\gg \sigma_2\approx 0,\quad \sigma_3\approx 0$&lt;/p&gt;
-&lt;p&gt;只约束法线方向，切平面内两个方向自由。&lt;/p&gt;
+&lt;div&gt;$$
+\sigma_1\gg \sigma_2\approx 0,\quad \sigma_3\approx 0
+$$&lt;/div&gt;&lt;p&gt;只约束法线方向，切平面内两个方向自由。&lt;/p&gt;
 &lt;h2 id=&#34;边特征&#34;&gt;边特征
 &lt;/h2&gt;&lt;p&gt;存在两组明显不同的法线，秩约为 2：&lt;/p&gt;
-&lt;p&gt;$\sigma_1,\sigma_2 \text{ 较大},\quad \sigma_3\approx 0$&lt;/p&gt;
-&lt;p&gt;两个法线方向约束后，解空间接近一条线，也就是锐边。&lt;/p&gt;
+&lt;div&gt;$$
+\sigma_1,\sigma_2 \text{ 较大},\quad \sigma_3\approx 0
+$$&lt;/div&gt;&lt;p&gt;两个法线方向约束后，解空间接近一条线，也就是锐边。&lt;/p&gt;
 &lt;h2 id=&#34;角点特征&#34;&gt;角点特征
 &lt;/h2&gt;&lt;p&gt;三个方向都有约束，秩约为 3：&lt;/p&gt;
-&lt;p&gt;$\sigma_1,\sigma_2,\sigma_3 \text{ 都较大}$&lt;/p&gt;
-&lt;p&gt;此时 QEF 解接近唯一点，也就是角点。&lt;/p&gt;
+&lt;div&gt;$$
+\sigma_1,\sigma_2,\sigma_3 \text{ 都较大}
+$$&lt;/div&gt;&lt;p&gt;此时 QEF 解接近唯一点，也就是角点。&lt;/p&gt;
 &lt;p&gt;这也是 DC 能保留锐边的核心原因：它不是只插值边上的点，而是让多个局部切平面在一个体素内共同决定顶点位置。&lt;/p&gt;
 &lt;hr&gt;
 &lt;h1 id=&#34;7-svd-和特征值的关系&#34;&gt;7. $A^TA$、SVD 和特征值的关系
 &lt;/h1&gt;&lt;p&gt;如果：&lt;/p&gt;
-&lt;p&gt;$A=U\Sigma V^T$&lt;/p&gt;
-&lt;p&gt;那么：&lt;/p&gt;
-&lt;p&gt;$A^TA= V\Sigma^TU^TU\Sigma V^T$&lt;/p&gt;
-&lt;p&gt;因为：&lt;/p&gt;
-&lt;p&gt;$U^TU=I$&lt;/p&gt;
-&lt;p&gt;所以：&lt;/p&gt;
-&lt;p&gt;$A^TA=V\Sigma^T\Sigma V^T$&lt;/p&gt;
-&lt;p&gt;也就是说：&lt;/p&gt;
-&lt;p&gt;$A^TA$&lt;/p&gt;
-&lt;p&gt;的特征向量就是 (V)，特征值是：&lt;/p&gt;
-&lt;p&gt;$\lambda_i=\sigma_i^2$&lt;/p&gt;
-&lt;p&gt;因此：&lt;/p&gt;
-&lt;p&gt;$\sigma_i=\sqrt{\lambda_i}$&lt;/p&gt;
-&lt;p&gt;这说明两件事：&lt;/p&gt;
+&lt;div&gt;$$
+A=U\Sigma V^T
+$$&lt;/div&gt;&lt;p&gt;那么：&lt;/p&gt;
+&lt;div&gt;$$
+A^TA= V\Sigma^TU^TU\Sigma V^T
+$$&lt;/div&gt;&lt;p&gt;因为：&lt;/p&gt;
+&lt;div&gt;$$
+U^TU=I
+$$&lt;/div&gt;&lt;p&gt;所以：&lt;/p&gt;
+&lt;div&gt;$$
+A^TA=V\Sigma^T\Sigma V^T
+$$&lt;/div&gt;&lt;p&gt;也就是说：&lt;/p&gt;
+&lt;div&gt;$$
+A^TA
+$$&lt;/div&gt;&lt;p&gt;的特征向量就是 (V)，特征值是：&lt;/p&gt;
+&lt;div&gt;$$
+\lambda_i=\sigma_i^2
+$$&lt;/div&gt;&lt;p&gt;因此：&lt;/p&gt;
+&lt;div&gt;$$
+\sigma_i=\sqrt{\lambda_i}
+$$&lt;/div&gt;&lt;p&gt;这说明两件事：&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;对 (A) 做 SVD 和对 (A^TA) 做特征分解本质上是相关的；&lt;/li&gt;
 &lt;li&gt;但直接构造 (A^TA) 会把条件数平方，数值稳定性更差。&lt;/li&gt;
@@ -4367,97 +4420,127 @@ x^TA^TAx-2x^TA^Tb&amp;#43;b^Tb$&lt;/p&gt;
 &lt;hr&gt;
 &lt;h1 id=&#34;8-qef-和广义逆矩阵的关系&#34;&gt;8. QEF 和广义逆矩阵的关系
 &lt;/h1&gt;&lt;p&gt;普通满秩情况下：&lt;/p&gt;
-&lt;p&gt;$A^TAx=A^Tb$&lt;/p&gt;
-&lt;p&gt;如果 (A^TA) 可逆，则：&lt;/p&gt;
-&lt;p&gt;$x=(A^TA)^{-1}A^Tb$&lt;/p&gt;
-&lt;p&gt;但是在 DC 中，(A^TA) 经常不可逆或病态。比如平面区域、边区域，都会导致矩阵秩亏。&lt;/p&gt;
+&lt;div&gt;$$
+A^TAx=A^Tb
+$$&lt;/div&gt;&lt;p&gt;如果 (A^TA) 可逆，则：&lt;/p&gt;
+&lt;div&gt;$$
+x=(A^TA)^{-1}A^Tb
+$$&lt;/div&gt;&lt;p&gt;但是在 DC 中，(A^TA) 经常不可逆或病态。比如平面区域、边区域，都会导致矩阵秩亏。&lt;/p&gt;
 &lt;p&gt;于是需要用广义逆，尤其是 Moore-Penrose 伪逆：&lt;/p&gt;
-&lt;p&gt;$x=(A^TA)^&amp;#43;A^Tb$&lt;/p&gt;
-&lt;p&gt;也可以写成：&lt;/p&gt;
-&lt;p&gt;$x=A^&amp;#43;b$&lt;/p&gt;
-&lt;p&gt;其中：&lt;/p&gt;
-&lt;p&gt;$A^&amp;#43;=(A^TA)^&amp;#43;A^T$&lt;/p&gt;
-&lt;p&gt;在 Moore-Penrose 意义下成立。&lt;/p&gt;
+&lt;div&gt;$$
+x=(A^TA)^&amp;#43;A^Tb
+$$&lt;/div&gt;&lt;p&gt;也可以写成：&lt;/p&gt;
+&lt;div&gt;$$
+x=A^&amp;#43;b
+$$&lt;/div&gt;&lt;p&gt;其中：&lt;/p&gt;
+&lt;div&gt;$$
+A^&amp;#43;=(A^TA)^&amp;#43;A^T
+$$&lt;/div&gt;&lt;p&gt;在 Moore-Penrose 意义下成立。&lt;/p&gt;
 &lt;p&gt;更一般地，最小二乘解集合可以写为：&lt;/p&gt;
-&lt;p&gt;$x=A^&amp;#43;b&amp;#43;(I-A^&amp;#43;A)z$&lt;/p&gt;
-&lt;p&gt;其中 $z$是任意向量。&lt;/p&gt;
+&lt;div&gt;$$
+x=A^&amp;#43;b&amp;#43;(I-A^&amp;#43;A)z
+$$&lt;/div&gt;&lt;p&gt;其中 $z$是任意向量。&lt;/p&gt;
 &lt;p&gt;这里：&lt;/p&gt;
-&lt;p&gt;$A^&amp;#43;b$&lt;/p&gt;
-&lt;p&gt;是最小范数解；&lt;/p&gt;
-&lt;p&gt;$(I-A^&amp;#43;A)z$&lt;/p&gt;
-&lt;p&gt;是 (A) 的零空间方向，也就是 QEF 没有约束的自由方向。&lt;/p&gt;
+&lt;div&gt;$$
+A^&amp;#43;b
+$$&lt;/div&gt;&lt;p&gt;是最小范数解；&lt;/p&gt;
+&lt;div&gt;$$
+(I-A^&amp;#43;A)z
+$$&lt;/div&gt;&lt;p&gt;是 (A) 的零空间方向，也就是 QEF 没有约束的自由方向。&lt;/p&gt;
 &lt;p&gt;这正是 DC 顶点可能飞出去的根源：欠约束方向没有几何限制。&lt;/p&gt;
 &lt;hr&gt;
 &lt;h1 id=&#34;9-令-yx-c到底是什么意思&#34;&gt;9. “令 (y=x-c)”到底是什么意思？
 &lt;/h1&gt;&lt;p&gt;设 (c) 是体素内的参考点，常用的是：&lt;/p&gt;
 &lt;h2 id=&#34;质点--mass-point&#34;&gt;质点 / mass point
-&lt;/h2&gt;&lt;p&gt;$c=\frac{1}{m}\sum_i p_i$&lt;/p&gt;
-&lt;p&gt;因为每个 (p_i) 都在体素边上，所以它们的平均值是体素内点。&lt;/p&gt;
+&lt;/h2&gt;&lt;div&gt;$$
+c=\frac{1}{m}\sum_i p_i
+$$&lt;/div&gt;&lt;p&gt;因为每个 (p_i) 都在体素边上，所以它们的平均值是体素内点。&lt;/p&gt;
 &lt;p&gt;原始 DC 后续说明中也采用了 mass point，即边交点平均值；它的好处是作为边交点的凸组合，天然位于生成它的体素内部。(&lt;a class=&#34;link&#34; href=&#34;https://people.eecs.berkeley.edu/~jrs/meshpapers/SchaeferWarren2.pdf&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;People @ EECS&lt;/a&gt;)&lt;/p&gt;
 &lt;p&gt;现在令：&lt;/p&gt;
-&lt;p&gt;$y=x-c$&lt;/p&gt;
-&lt;p&gt;则：&lt;/p&gt;
-&lt;p&gt;$x=c&amp;#43;y$&lt;/p&gt;
-&lt;p&gt;代入 QEF：&lt;/p&gt;
-&lt;p&gt;$\min_x |Ax-b|^2$&lt;/p&gt;
-&lt;p&gt;得到：&lt;/p&gt;
-&lt;p&gt;$\min_y |A(c&amp;#43;y)-b|^2=\min_y |Ay-(b-Ac)|^2$&lt;/p&gt;
-&lt;p&gt;令：&lt;/p&gt;
-&lt;p&gt;$d=b-Ac$&lt;/p&gt;
-&lt;p&gt;则：&lt;/p&gt;
-&lt;p&gt;$\min_y |Ay-d|^2$&lt;/p&gt;
-&lt;p&gt;用伪逆求最小范数解：&lt;/p&gt;
-&lt;p&gt;$y=A^&amp;#43;d$&lt;/p&gt;
-&lt;p&gt;所以：&lt;/p&gt;
-&lt;p&gt;$\boxed{
+&lt;div&gt;$$
+y=x-c
+$$&lt;/div&gt;&lt;p&gt;则：&lt;/p&gt;
+&lt;div&gt;$$
+x=c&amp;#43;y
+$$&lt;/div&gt;&lt;p&gt;代入 QEF：&lt;/p&gt;
+&lt;div&gt;$$
+\min_x \lVert Ax-b\rVert^2
+$$&lt;/div&gt;&lt;p&gt;得到：&lt;/p&gt;
+&lt;div&gt;$$
+\min_y \lVert A(c&amp;#43;y)-b\rVert^2=\min_y \lVert Ay-(b-Ac)\rVert^2
+$$&lt;/div&gt;&lt;p&gt;令：&lt;/p&gt;
+&lt;div&gt;$$
+d=b-Ac
+$$&lt;/div&gt;&lt;p&gt;则：&lt;/p&gt;
+&lt;div&gt;$$
+\min_y \lVert Ay-d\rVert^2
+$$&lt;/div&gt;&lt;p&gt;用伪逆求最小范数解：&lt;/p&gt;
+&lt;div&gt;$$
+y=A^&amp;#43;d
+$$&lt;/div&gt;&lt;p&gt;所以：&lt;/p&gt;
+&lt;div&gt;$$
+\boxed{
 x=c&amp;#43;A^&amp;#43;(b-Ac)
-}$&lt;/p&gt;
-&lt;p&gt;这就是“以质点为中心”的 QEF 解法。&lt;/p&gt;
+}
+$$&lt;/div&gt;&lt;p&gt;这就是“以质点为中心”的 QEF 解法。&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;91-它的意义&#34;&gt;9.1 它的意义
 &lt;/h2&gt;&lt;p&gt;这个方法不是给 QEF 加惩罚项，而是在所有 QEF 最小解中，选择距离 (c) 最近的那个解。&lt;/p&gt;
 &lt;p&gt;因为：&lt;/p&gt;
-&lt;p&gt;$x=c&amp;#43;y$&lt;/p&gt;
-&lt;p&gt;而伪逆求的是最小 $|y|$的解，所以等价于：&lt;/p&gt;
-&lt;p&gt;$\min |x-c|$&lt;/p&gt;
-&lt;p&gt;也就是说，在 QEF 欠定时，它不再选择“离世界原点最近”的解，而是选择“离体素内质点最近”的解。&lt;/p&gt;
+&lt;div&gt;$$
+x=c&amp;#43;y
+$$&lt;/div&gt;&lt;p&gt;而伪逆求的是最小 $\lVert y\rVert$的解，所以等价于：&lt;/p&gt;
+&lt;div&gt;$$
+\min \lVert x-c\rVert
+$$&lt;/div&gt;&lt;p&gt;也就是说，在 QEF 欠定时，它不再选择“离世界原点最近”的解，而是选择“离体素内质点最近”的解。&lt;/p&gt;
 &lt;p&gt;这能显著减少顶点逃出体素的情况。&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;92-与-写法的关系&#34;&gt;9.2 与 $A^TA$写法的关系
 &lt;/h2&gt;&lt;p&gt;从正规方程角度看：&lt;/p&gt;
-&lt;p&gt;$M=A^TA$&lt;/p&gt;
-&lt;p&gt;$q=A^Tb$&lt;/p&gt;
-&lt;p&gt;令：&lt;/p&gt;
-&lt;p&gt;$x=c&amp;#43;y$&lt;/p&gt;
-&lt;p&gt;代入：&lt;/p&gt;
-&lt;p&gt;$M(c&amp;#43;y)=q$&lt;/p&gt;
-&lt;p&gt;得到：&lt;/p&gt;
-&lt;p&gt;$My=q-Mc$&lt;/p&gt;
-&lt;p&gt;用伪逆：&lt;/p&gt;
-&lt;p&gt;$y=M^&amp;#43;(q-Mc)$&lt;/p&gt;
-&lt;p&gt;所以：&lt;/p&gt;
-&lt;p&gt;$\boxed{
+&lt;div&gt;$$
+M=A^TA
+$$&lt;/div&gt;&lt;div&gt;$$
+q=A^Tb
+$$&lt;/div&gt;&lt;p&gt;令：&lt;/p&gt;
+&lt;div&gt;$$
+x=c&amp;#43;y
+$$&lt;/div&gt;&lt;p&gt;代入：&lt;/p&gt;
+&lt;div&gt;$$
+M(c&amp;#43;y)=q
+$$&lt;/div&gt;&lt;p&gt;得到：&lt;/p&gt;
+&lt;div&gt;$$
+My=q-Mc
+$$&lt;/div&gt;&lt;p&gt;用伪逆：&lt;/p&gt;
+&lt;div&gt;$$
+y=M^&amp;#43;(q-Mc)
+$$&lt;/div&gt;&lt;p&gt;所以：&lt;/p&gt;
+&lt;div&gt;$$
+\boxed{
 x=c&amp;#43;M^&amp;#43;(q-Mc)
-}$&lt;/p&gt;
-&lt;p&gt;也就是：&lt;/p&gt;
-&lt;p&gt;$\boxed{
+}
+$$&lt;/div&gt;&lt;p&gt;也就是：&lt;/p&gt;
+&lt;div&gt;$$
+\boxed{
 x=c&amp;#43;(A^TA)^&amp;#43;(A^Tb-A^TAc)
-}$&lt;/p&gt;
-&lt;p&gt;这和原始 DC 技术报告里给出的“求离点 (p) 最近的 QEF 解”的形式一致。(&lt;a class=&#34;link&#34; href=&#34;https://people.eecs.berkeley.edu/~jrs/meshpapers/SchaeferWarren2.pdf&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+}
+$$&lt;/div&gt;&lt;p&gt;这和原始 DC 技术报告里给出的“求离点 (p) 最近的 QEF 解”的形式一致。(&lt;a class=&#34;link&#34; href=&#34;https://people.eecs.berkeley.edu/~jrs/meshpapers/SchaeferWarren2.pdf&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;People @ EECS&lt;/a&gt;)&lt;/p&gt;
 &lt;hr&gt;
 &lt;h1 id=&#34;10-和加入质点距离能量项的区别&#34;&gt;10. 和“加入质点距离能量项”的区别
 &lt;/h1&gt;&lt;p&gt;有些实现会写成：&lt;/p&gt;
-&lt;p&gt;$E_\lambda(x)=|Ax-b|^2&amp;#43;\lambda|x-c|^2$&lt;/p&gt;
-&lt;p&gt;这叫正则化，或者 Tikhonov / Ridge regularization。&lt;/p&gt;
+&lt;div&gt;$$
+E_\lambda(x)=\lVert Ax-b\rVert^2&amp;#43;\lambda\lVert x-c\rVert^2
+$$&lt;/div&gt;&lt;p&gt;这叫正则化，或者 Tikhonov / Ridge regularization。&lt;/p&gt;
 &lt;p&gt;它的解为：&lt;/p&gt;
-&lt;p&gt;$(A^TA&amp;#43;\lambda I)x=A^Tb&amp;#43;\lambda c$&lt;/p&gt;
-&lt;p&gt;即：&lt;/p&gt;
-&lt;p&gt;$\boxed{
+&lt;div&gt;$$
+(A^TA&amp;#43;\lambda I)x=A^Tb&amp;#43;\lambda c
+$$&lt;/div&gt;&lt;p&gt;即：&lt;/p&gt;
+&lt;div&gt;$$
+\boxed{
 x=(A^TA&amp;#43;\lambda I)^{-1}(A^Tb&amp;#43;\lambda c)
-}$&lt;/p&gt;
-&lt;p&gt;这个方法的特点是：&lt;/p&gt;
+}
+$$&lt;/div&gt;&lt;p&gt;这个方法的特点是：&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;$\lambda&amp;gt;0$后矩阵一定更稳定；&lt;/li&gt;
 &lt;li&gt;小奇异值方向会被抑制；&lt;/li&gt;
@@ -4467,10 +4550,12 @@ x=(A^TA&amp;#43;\lambda I)^{-1}(A^Tb&amp;#43;\lambda c)
 &lt;/ul&gt;
 &lt;p&gt;用 SVD 看得更清楚。&lt;/p&gt;
 &lt;p&gt;令：&lt;/p&gt;
-&lt;p&gt;$x=c&amp;#43;y$&lt;/p&gt;
-&lt;p&gt;则：&lt;/p&gt;
-&lt;p&gt;$E_\lambda(y)=|Ay-(b-Ac)|^2&amp;#43;\lambda|y|^2$&lt;/p&gt;
-&lt;p&gt;解为：&lt;/p&gt;
+&lt;div&gt;$$
+x=c&amp;#43;y
+$$&lt;/div&gt;&lt;p&gt;则：&lt;/p&gt;
+&lt;div&gt;$$
+E_\lambda(y)=\lVert Ay-(b-Ac)\rVert^2&amp;#43;\lambda\lVert y\rVert^2
+$$&lt;/div&gt;&lt;p&gt;解为：&lt;/p&gt;
 &lt;div&gt;$$y=V
 \operatorname{diag}
 \left(
@@ -4486,21 +4571,26 @@ V
 \right)
 U^T(b-Ac)
 }$$&lt;/div&gt;&lt;p&gt;当 $\sigma_i$很小时：&lt;/p&gt;
-&lt;p&gt;$\frac{\sigma_i}{\sigma_i^2&amp;#43;\lambda}$&lt;/p&gt;
-&lt;p&gt;会变得很小，说明小奇异值方向被压制。&lt;/p&gt;
+&lt;div&gt;$$
+\frac{\sigma_i}{\sigma_i^2&amp;#43;\lambda}
+$$&lt;/div&gt;&lt;p&gt;会变得很小，说明小奇异值方向被压制。&lt;/p&gt;
 &lt;p&gt;所以这个方法更像“软约束”，而不是“严格不出体素”。&lt;/p&gt;
 &lt;hr&gt;
 &lt;h1 id=&#34;11-如果要严格防止逃出体素盒约束-qef&#34;&gt;11. 如果要严格防止逃出体素：盒约束 QEF
 &lt;/h1&gt;&lt;p&gt;推荐你最终使用这个形式：&lt;/p&gt;
-&lt;p&gt;$\boxed{
-\min_x |Ax-b|^2
-}$&lt;/p&gt;
-&lt;p&gt;约束：&lt;/p&gt;
-&lt;p&gt;$l\le x\le u$&lt;/p&gt;
-&lt;p&gt;其中：&lt;/p&gt;
-&lt;p&gt;$l=(x_{\min},y_{\min},z_{\min})$&lt;/p&gt;
-&lt;p&gt;$u=(x_{\max},y_{\max},z_{\max})$&lt;/p&gt;
-&lt;p&gt;这是一个 3 维凸二次规划问题。&lt;/p&gt;
+&lt;div&gt;$$
+\boxed{
+\min_x \lVert Ax-b\rVert^2
+}
+$$&lt;/div&gt;&lt;p&gt;约束：&lt;/p&gt;
+&lt;div&gt;$$
+l\le x\le u
+$$&lt;/div&gt;&lt;p&gt;其中：&lt;/p&gt;
+&lt;div&gt;$$
+l=(x_{\min},y_{\min},z_{\min})
+$$&lt;/div&gt;&lt;div&gt;$$
+u=(x_{\max},y_{\max},z_{\max})
+$$&lt;/div&gt;&lt;p&gt;这是一个 3 维凸二次规划问题。&lt;/p&gt;
 &lt;p&gt;因为变量只有 3 个，所以不需要复杂 QP 求解器，可以直接枚举边界状态。&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;111-盒约束求解思路&#34;&gt;11.1 盒约束求解思路
@@ -4511,8 +4601,9 @@ U^T(b-Ac)
 &lt;li&gt;固定在上边界。&lt;/li&gt;
 &lt;/ol&gt;
 &lt;p&gt;所以一共有：&lt;/p&gt;
-&lt;p&gt;$3^3=27$&lt;/p&gt;
-&lt;p&gt;种组合。&lt;/p&gt;
+&lt;div&gt;$$
+3^3=27
+$$&lt;/div&gt;&lt;p&gt;种组合。&lt;/p&gt;
 &lt;p&gt;对于每一种组合：&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;固定某些坐标到边界；&lt;/li&gt;
@@ -4528,20 +4619,26 @@ U^T(b-Ac)
 &lt;li&gt;固定变量：$x_k$&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;原问题：&lt;/p&gt;
-&lt;p&gt;$\min_x |Ax-b|^2$&lt;/p&gt;
-&lt;p&gt;拆成：&lt;/p&gt;
-&lt;p&gt;$A_f x_f &amp;#43; A_k x_k$&lt;/p&gt;
-&lt;p&gt;其中 $x_k$ 已经被固定为某个边界值。&lt;/p&gt;
+&lt;div&gt;$$
+\min_x \lVert Ax-b\rVert^2
+$$&lt;/div&gt;&lt;p&gt;拆成：&lt;/p&gt;
+&lt;div&gt;$$
+A_f x_f &amp;#43; A_k x_k
+$$&lt;/div&gt;&lt;p&gt;其中 $x_k$ 已经被固定为某个边界值。&lt;/p&gt;
 &lt;p&gt;于是变成：&lt;/p&gt;
-&lt;p&gt;$\min_{x_f}|A_f x_f-(b-A_kx_k)|^2$&lt;/p&gt;
-&lt;p&gt;解：&lt;/p&gt;
-&lt;p&gt;$x_f=A_f^&amp;#43;(b-A_kx_k)$&lt;/p&gt;
-&lt;p&gt;如果：&lt;/p&gt;
-&lt;p&gt;$l_f\le x_f\le u_f$&lt;/p&gt;
-&lt;p&gt;则它是当前 active set 下的候选解。&lt;/p&gt;
+&lt;div&gt;$$
+\min_{x_f}|A_f x_f-(b-A_kx_k)|^2
+$$&lt;/div&gt;&lt;p&gt;解：&lt;/p&gt;
+&lt;div&gt;$$
+x_f=A_f^&amp;#43;(b-A_kx_k)
+$$&lt;/div&gt;&lt;p&gt;如果：&lt;/p&gt;
+&lt;div&gt;$$
+l_f\le x_f\le u_f
+$$&lt;/div&gt;&lt;p&gt;则它是当前 active set 下的候选解。&lt;/p&gt;
 &lt;p&gt;最后在所有候选解中取 QEF 最小者：&lt;/p&gt;
-&lt;p&gt;$x^*=\arg\min_{x\in \text{candidates}} |Ax-b|^2$&lt;/p&gt;
-&lt;p&gt;这样得到的点一定在体素盒内。&lt;/p&gt;
+&lt;div&gt;$$
+x^*=\arg\min_{x\in \text{candidates}} \lVert Ax-b\rVert^2
+$$&lt;/div&gt;&lt;p&gt;这样得到的点一定在体素盒内。&lt;/p&gt;
 &lt;hr&gt;
 &lt;h1 id=&#34;12-实际推荐计算流程&#34;&gt;12. 实际推荐计算流程
 &lt;/h1&gt;&lt;p&gt;我建议你的 DC 顶点放置流程这样写：&lt;/p&gt;
@@ -4602,19 +4699,22 @@ U^T(b-Ac)
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;核心是：&lt;/p&gt;
-&lt;p&gt;$\boxed{
+&lt;div&gt;$$
+\boxed{
 x=c&amp;#43;A^&amp;#43;(b-Ac)
-}$&lt;/p&gt;
-&lt;p&gt;再配合：&lt;/p&gt;
-&lt;p&gt;$\boxed{
+}
+$$&lt;/div&gt;&lt;p&gt;再配合：&lt;/p&gt;
+&lt;div&gt;$$
+\boxed{
 l\le x\le u
-}$&lt;/p&gt;
-&lt;p&gt;这样既有 DC 的锐特征能力，又能避免体素点飞出。&lt;/p&gt;
+}
+$$&lt;/div&gt;&lt;p&gt;这样既有 DC 的锐特征能力，又能避免体素点飞出。&lt;/p&gt;
 &lt;hr&gt;
 &lt;h1 id=&#34;13-不建议直接-clamp&#34;&gt;13. 不建议直接 clamp
 &lt;/h1&gt;&lt;p&gt;有些实现会直接：&lt;/p&gt;
-&lt;p&gt;$x=\operatorname{clamp}(x,l,u)$&lt;/p&gt;
-&lt;p&gt;这虽然能把点拉回体素，但它不是 QEF 在体素边界上的最优解。&lt;/p&gt;
+&lt;div&gt;$$
+x=\operatorname{clamp}(x,l,u)
+$$&lt;/div&gt;&lt;p&gt;这虽然能把点拉回体素，但它不是 QEF 在体素边界上的最优解。&lt;/p&gt;
 &lt;p&gt;直接 clamp 可能导致：&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;顶点沿某个坐标轴被硬拉回；&lt;/li&gt;
@@ -4625,45 +4725,53 @@ l\le x\le u
 &lt;/ul&gt;
 &lt;p&gt;所以 clamp 只能作为最后兜底，不应该作为主要方法。&lt;/p&gt;
 &lt;p&gt;更合理的是：&lt;/p&gt;
-&lt;p&gt;$\min |Ax-b|^2,\quad l\le x\le u$&lt;/p&gt;
-&lt;p&gt;也就是盒约束 QEF。&lt;/p&gt;
+&lt;div&gt;$$
+\min \lVert Ax-b\rVert^2,\quad l\le x\le u
+$$&lt;/div&gt;&lt;p&gt;也就是盒约束 QEF。&lt;/p&gt;
 &lt;hr&gt;
 &lt;h1 id=&#34;14-小结&#34;&gt;14. 小结
 &lt;/h1&gt;&lt;p&gt;你看到的两种做法本质不同：&lt;/p&gt;
 &lt;h2 id=&#34;做法一令-yx-c&#34;&gt;做法一：令 (y=x-c)
-&lt;/h2&gt;&lt;p&gt;$x=c&amp;#43;A^&amp;#43;(b-Ac)$&lt;/p&gt;
-&lt;p&gt;含义是：&lt;/p&gt;
+&lt;/h2&gt;&lt;div&gt;$$
+x=c&amp;#43;A^&amp;#43;(b-Ac)
+$$&lt;/div&gt;&lt;p&gt;含义是：&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;在原始 QEF 的所有最小解中，选离体素内质点 (c) 最近的解。&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;它不改变原 QEF，满秩时结果和普通 QEF 一样，欠秩时才发挥作用。&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;做法二加入质点距离能量&#34;&gt;做法二：加入质点距离能量
-&lt;/h2&gt;&lt;p&gt;$E_\lambda(x)=|Ax-b|^2&amp;#43;\lambda|x-c|^2$&lt;/p&gt;
-&lt;p&gt;解为：&lt;/p&gt;
-&lt;p&gt;$x=(A^TA&amp;#43;\lambda I)^{-1}(A^Tb&amp;#43;\lambda c)$&lt;/p&gt;
-&lt;p&gt;含义是：&lt;/p&gt;
+&lt;/h2&gt;&lt;div&gt;$$
+E_\lambda(x)=\lVert Ax-b\rVert^2&amp;#43;\lambda\lVert x-c\rVert^2
+$$&lt;/div&gt;&lt;p&gt;解为：&lt;/p&gt;
+&lt;div&gt;$$
+x=(A^TA&amp;#43;\lambda I)^{-1}(A^Tb&amp;#43;\lambda c)
+$$&lt;/div&gt;&lt;p&gt;含义是：&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;在 QEF 拟合和靠近质点之间做折中。&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;它会改变原 QEF 的最优点，但数值更稳定。&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;最稳工程方案&#34;&gt;最稳工程方案
-&lt;/h2&gt;&lt;p&gt;$\boxed{
+&lt;/h2&gt;&lt;div&gt;$$
+\boxed{
 x_0=c&amp;#43;A^&amp;#43;(b-Ac)
-}$&lt;/p&gt;
-&lt;p&gt;如果：&lt;/p&gt;
-&lt;p&gt;$x_0\in [l,u]$&lt;/p&gt;
-&lt;p&gt;直接使用。&lt;/p&gt;
+}
+$$&lt;/div&gt;&lt;p&gt;如果：&lt;/p&gt;
+&lt;div&gt;$$
+x_0\in [l,u]
+$$&lt;/div&gt;&lt;p&gt;直接使用。&lt;/p&gt;
 &lt;p&gt;否则求：&lt;/p&gt;
-&lt;p&gt;$\boxed{
-x^*=\arg\min_{l\le x\le u}|Ax-b|^2
-}$&lt;/p&gt;
-&lt;p&gt;如果仍然异常，使用：&lt;/p&gt;
-&lt;p&gt;$\boxed{
-x=c}$&lt;/p&gt;
-&lt;p&gt;作为兜底。&lt;/p&gt;
-&lt;p&gt;这个方案在工程上比单纯加 $\lambda|x-c|^2$更可靠，因为它真正保证顶点不会逃出当前体素。&lt;/p&gt;
+&lt;div&gt;$$
+\boxed{
+x^*=\arg\min_{l\le x\le u}\lVert Ax-b\rVert^2
+}
+$$&lt;/div&gt;&lt;p&gt;如果仍然异常，使用：&lt;/p&gt;
+&lt;div&gt;$$
+\boxed{
+x=c}
+$$&lt;/div&gt;&lt;p&gt;作为兜底。&lt;/p&gt;
+&lt;p&gt;这个方案在工程上比单纯加 $\lambda\lVert x-c\rVert^2$更可靠，因为它真正保证顶点不会逃出当前体素。&lt;/p&gt;
 &lt;hr&gt;
 &lt;p&gt;这里为你提供一套&lt;strong&gt;完全自洽、严谨且适合直接转化为代码&lt;/strong&gt;的 Jacobi 方法（基于 Givens 旋转）求解实对称矩阵特征值和特征向量的理论公式与算法流程。&lt;/p&gt;
 &lt;p&gt;我们采用数值线性代数经典教材（如 Golub &amp;amp; Van Loan）中推荐的符号约定，确保矩阵定义、角度推导和更新公式&lt;strong&gt;100% 自洽&lt;/strong&gt;。&lt;/p&gt;
@@ -4908,155 +5016,194 @@ $$&lt;/div&gt;&lt;p&gt;
         
         <guid>https://wujilingfeng.github.io/p/%E6%B3%8A%E6%9D%BE%E9%87%8D%E5%BB%BA/</guid>
         <description>&lt;hr&gt;
-&lt;p&gt;注意泊松重建构造的方程$Ax=b$中的A是奇异矩阵，因为含有特征值为0的特征向量(1,1,1&amp;hellip;.1)，要保证这个特性要限制定义域完全落在基函数单位分解的区域。dirichlet边界条件不用加$x_0=0$或$\sigma x=0$这种约束。&lt;/p&gt;
+&lt;p&gt;在连通域上采用纯 Neumann 边界条件时，如果有限元基函数构成单位分解，Poisson 刚度矩阵满足 $A\mathbf{1}=0$。若已在一块正面积的边界上施加 Dirichlet 条件，常数零空间就被消除，无需再固定 $x_0=0$ 或要求 $\sum_i x_i=0$。&lt;/p&gt;
 &lt;p&gt;下面给出一套从连续理论到八叉树有限元离散的统一框架。为了避免概念混淆，先明确两个完全不同的&amp;quot;边界&amp;quot;：&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;待重建物体的表面&lt;/strong&gt; $\partial M$：未知，是最终要提取的等值面；&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;计算域的外边界&lt;/strong&gt; $\Gamma=\partial\Omega$：通常是包围点云的立方体或八叉树根节点边界，Dirichlet、Neumann 条件施加在这里。
-原始 Poisson 重建利用广义 Stokes/散度定理把 $\partial M$ 上的法向信息转化成指示函数的梯度；有限元弱形式则再次利用分部积分，在 $\partial\Omega$ 上产生边界项。这两次出现的&amp;quot;边界&amp;quot;不是同一个边界。原始论文也是先从指示函数与表面法向的积分关系出发，再构造向量场并求解空间 Poisson 方程。([Hugues Hoppe][1])&lt;/li&gt;
+原始 Poisson 重建利用广义 Stokes/散度定理把 $\partial M$ 上的法向信息转化成指示函数的梯度；有限元弱形式则再次利用分部积分，在 $\partial\Omega$ 上产生边界项。这两次出现的&amp;quot;边界&amp;quot;不是同一个边界。原始论文也是先从指示函数与表面法向的积分关系出发，再构造向量场并求解空间 Poisson 方程。(&lt;a class=&#34;link&#34; href=&#34;https://hhoppe.com/poissonrecon.pdf&#34;  title=&#34;Poisson surface reconstruction&#34;
+     target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Hugues Hoppe&lt;/a&gt;)&lt;/li&gt;
 &lt;/ul&gt;
 &lt;hr&gt;
-&lt;h1 id=&#34;一poisson-重建到底在求什么&#34;&gt;一、Poisson 重建到底在求什么
-&lt;/h1&gt;&lt;h2 id=&#34;这样即使--存在整体缩放或平移等值面仍可以保持一致原始论文明确采用输入点函数值的平均值确定等值面hugues-hoppe1&#34;&gt;设未知实体为
-$
+&lt;h2 id=&#34;一poisson-重建到底在求什么&#34;&gt;一、Poisson 重建到底在求什么
+&lt;/h2&gt;&lt;p&gt;设未知实体为
+&lt;/p&gt;
+&lt;div&gt;$$
 M\subset\mathbb R^3,
-$
+$$&lt;/div&gt;&lt;p&gt;
 定义其指示函数
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \chi_M(x)=
 \begin{cases}
 1,&amp;amp;x\in M,\\
 0,&amp;amp;x\notin M.
 \end{cases}
-$
+$$&lt;/div&gt;&lt;p&gt;
 如果能够恢复 $\chi_M$，那么物体表面就是它的跳变位置。实际计算得到的是平滑近似 $\chi$，最后提取某个等值面：
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 S=\{x\in\Omega:\chi(x)=\gamma\}.
-$
+$$&lt;/div&gt;&lt;p&gt;
 Screened Poisson 常把点云位置约束到
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \chi(p_i)\approx \frac12,
-$
+$$&lt;/div&gt;&lt;p&gt;
 因此通常取 $\gamma=0.5$。原始非 screened 方法则常用所有输入点上的平均函数值作为等值面值：
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \gamma=\frac{1}{N}\sum_{i=1}^{N}\chi(p_i).
-$
-这样，即使 $\chi$ 存在整体缩放或平移，等值面仍可以保持一致。原始论文明确采用输入点函数值的平均值确定等值面。([Hugues Hoppe][1])
-&lt;/h2&gt;&lt;h1 id=&#34;二广义-stokes-公式如何把法向变成指示函数梯度&#34;&gt;二、广义 Stokes 公式如何把法向变成指示函数梯度
-&lt;/h1&gt;&lt;p&gt;这是 Poisson 重建最核心的理论起点。&lt;/p&gt;
-&lt;h2 id=&#34;21-指示函数的梯度不是普通函数&#34;&gt;2.1 指示函数的梯度不是普通函数
-&lt;/h2&gt;&lt;h2 id=&#34;这就是指示函数梯度等于表面法向场的严格含义&#34;&gt;$\chi_M$ 在内部和外部都是常数，所以普通意义下
-$
+$$&lt;/div&gt;&lt;p&gt;
+这样，即使 $\chi$ 存在整体缩放或平移，等值面仍可以保持一致。原始论文明确采用输入点函数值的平均值确定等值面。(&lt;a class=&#34;link&#34; href=&#34;https://hhoppe.com/poissonrecon.pdf&#34;  title=&#34;Poisson surface reconstruction&#34;
+     target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Hugues Hoppe&lt;/a&gt;)&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;二广义-stokes-公式如何把法向变成指示函数梯度&#34;&gt;二、广义 Stokes 公式如何把法向变成指示函数梯度
+&lt;/h2&gt;&lt;p&gt;这是 Poisson 重建最核心的理论起点。&lt;/p&gt;
+&lt;h3 id=&#34;21-指示函数的梯度不是普通函数&#34;&gt;2.1 指示函数的梯度不是普通函数
+&lt;/h3&gt;&lt;p&gt;$\chi_M$ 在内部和外部都是常数，所以普通意义下
+&lt;/p&gt;
+&lt;div&gt;$$
 \nabla\chi_M=0
-$
+$$&lt;/div&gt;&lt;p&gt;
 几乎处处成立。
 但它在表面 $\partial M$ 发生跳变，因此从&lt;strong&gt;分布意义&lt;/strong&gt;看，梯度集中在表面上。
 设 $\varphi$ 是光滑测试函数，取外法向为 $n_{\mathrm{out}}$。分布导数定义为
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \langle \partial_j\chi_M,\varphi\rangle
 = -\langle\chi_M,\partial_j\varphi\rangle
 = -\int_M\partial_j\varphi\,dx.
-$
+$$&lt;/div&gt;&lt;p&gt;
 利用散度定理：
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \int_M\partial_j\varphi\,dx
 = \int_{\partial M}\varphi n_{\mathrm{out},j}\,dS.
-$
+$$&lt;/div&gt;&lt;p&gt;
 所以
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \langle \partial_j\chi_M,\varphi\rangle
 = -\int_{\partial M}\varphi n_{\mathrm{out},j}\,dS.
-$
+$$&lt;/div&gt;&lt;p&gt;
 若使用内法向
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 n_{\mathrm{in}}=-n_{\mathrm{out}},
-$
+$$&lt;/div&gt;&lt;p&gt;
 则
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \langle \partial_j\chi_M,\varphi\rangle
 = \int_{\partial M}\varphi n_{\mathrm{in},j}\,dS.
-$
+$$&lt;/div&gt;&lt;p&gt;
 因此可以形式化地写成
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \boxed{
 \nabla\chi_M=n_{\mathrm{in}}\delta_{\partial M}
 }
-$
+$$&lt;/div&gt;&lt;p&gt;
 其中 $\delta_{\partial M}$ 是集中在物体表面上的面 Dirac 分布。
-这就是&amp;quot;指示函数梯度等于表面法向场&amp;quot;的严格含义。
-&lt;/h2&gt;&lt;h2 id=&#34;22-为什么需要平滑核&#34;&gt;2.2 为什么需要平滑核
-&lt;/h2&gt;&lt;h2 id=&#34;这就是原始-poisson-重建论文中的核心积分关系论文利用散度定理证明平滑指示函数的梯度等于经过相同平滑核处理的表面法向场hugues-hoppe1&#34;&gt;直接使用 $\nabla\chi_M$ 会得到表面上的奇异分布，因此引入平滑核 $F$：
-$
+这就是&amp;quot;指示函数梯度等于表面法向场&amp;quot;的严格含义。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h3 id=&#34;22-为什么需要平滑核&#34;&gt;2.2 为什么需要平滑核
+&lt;/h3&gt;&lt;p&gt;直接使用 $\nabla\chi_M$ 会得到表面上的奇异分布，因此引入平滑核 $F$：
+&lt;/p&gt;
+&lt;div&gt;$$
 \widetilde\chi=\chi_M*F.
-$
+$$&lt;/div&gt;&lt;p&gt;
 利用微分与卷积可交换：
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \nabla\widetilde\chi
 = \nabla(\chi_M*F)
 = (\nabla\chi_M)*F.
-$
+$$&lt;/div&gt;&lt;p&gt;
 代入表面分布：
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \boxed{
 \nabla\widetilde\chi(q)
 = \int_{\partial M}
 F(q-p)n_{\mathrm{in}}(p)\,dS(p)
 }
-$
-这就是原始 Poisson 重建论文中的核心积分关系。论文利用散度定理证明，平滑指示函数的梯度等于经过相同平滑核处理的表面法向场。([Hugues Hoppe][1])
-&lt;/h2&gt;&lt;h2 id=&#34;23-用离散有向点近似积分&#34;&gt;2.3 用离散有向点近似积分
-&lt;/h2&gt;&lt;h2 id=&#34;原始论文也是将表面积分用有向点和面片面积的加权和近似再把结果记作向量场-hugues-hoppe1&#34;&gt;输入点云为
-$
+$$&lt;/div&gt;&lt;p&gt;
+这就是原始 Poisson 重建论文中的核心积分关系。论文利用散度定理证明，平滑指示函数的梯度等于经过相同平滑核处理的表面法向场。(&lt;a class=&#34;link&#34; href=&#34;https://hhoppe.com/poissonrecon.pdf&#34;  title=&#34;Poisson surface reconstruction&#34;
+     target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Hugues Hoppe&lt;/a&gt;)&lt;/p&gt;
+&lt;hr&gt;
+&lt;h3 id=&#34;23-用离散有向点近似积分&#34;&gt;2.3 用离散有向点近似积分
+&lt;/h3&gt;&lt;p&gt;输入点云为
+&lt;/p&gt;
+&lt;div&gt;$$
 P=\{(p_s,n_s)\}_{s=1}^{N},
-$
+$$&lt;/div&gt;&lt;p&gt;
 其中 $n_s$ 是一致定向的法向。
 将表面分成每个采样点对应的小面片 $P_s$，可近似为
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \nabla\widetilde\chi(q)
 \approx
 \sum_s |P_s|F(q-p_s)n_s.
-$
+$$&lt;/div&gt;&lt;p&gt;
 定义向量场
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \boxed{
 V(q)=\sum_s w_s F(q-p_s)n_s
 }
-$
+$$&lt;/div&gt;&lt;p&gt;
 其中 $w_s\approx |P_s|$ 是局部面积或密度补偿权重。
 于是目标变成：
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \nabla\chi\approx V.
-$
-原始论文也是将表面积分用有向点和面片面积的加权和近似，再把结果记作向量场 $V$。([Hugues Hoppe][1])
-&lt;/h2&gt;&lt;h1 id=&#34;三为什么得到的是-poisson-方程&#34;&gt;三、为什么得到的是 Poisson 方程
-&lt;/h1&gt;&lt;h2 id=&#34;hugues-hoppe1&#34;&gt;由于点云噪声、法向误差、离散误差以及采样不均匀，构造出的 $V$ 通常不是严格可积场：
-$
+$$&lt;/div&gt;&lt;p&gt;
+原始论文也是将表面积分用有向点和面片面积的加权和近似，再把结果记作向量场 $V$。(&lt;a class=&#34;link&#34; href=&#34;https://hhoppe.com/poissonrecon.pdf&#34;  title=&#34;Poisson surface reconstruction&#34;
+     target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Hugues Hoppe&lt;/a&gt;)&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;三为什么得到的是-poisson-方程&#34;&gt;三、为什么得到的是 Poisson 方程
+&lt;/h2&gt;&lt;p&gt;由于点云噪声、法向误差、离散误差以及采样不均匀，构造出的 $V$ 通常不是严格可积场：
+&lt;/p&gt;
+&lt;div&gt;$$
 \nabla\times V\neq 0.
-$
+$$&lt;/div&gt;&lt;p&gt;
 因此一般不存在一个函数 $\chi$ 能够处处满足
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \nabla\chi=V.
-$
+$$&lt;/div&gt;&lt;p&gt;
 于是改为求最小二乘意义下最接近的梯度场：
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \boxed{
 E_0(\chi)
 = \frac12\int_\Omega
 |\nabla\chi-V|^2\,dx
 }
-$
+$$&lt;/div&gt;&lt;p&gt;
 这比直接写
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \Delta\chi=\nabla\cdot V
-$
+$$&lt;/div&gt;&lt;p&gt;
 更基础，因为 Poisson 方程实际上是这个能量的 Euler–Lagrange 方程。
 原始 Poisson 重建将问题描述为寻找梯度最接近 $V$ 的指示函数，并由此得到
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \Delta\chi=\nabla\cdot V.
-$
-([Hugues Hoppe][1])
-&lt;/h2&gt;&lt;h1 id=&#34;四从能量到带边界条件的-poisson-方程&#34;&gt;四、从能量到带边界条件的 Poisson 方程
-&lt;/h1&gt;&lt;p&gt;取任意扰动函数 $\phi$，令
+$$&lt;/div&gt;&lt;p&gt;
+(&lt;a class=&#34;link&#34; href=&#34;https://hhoppe.com/poissonrecon.pdf&#34;  title=&#34;Poisson surface reconstruction&#34;
+     target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Hugues Hoppe&lt;/a&gt;)&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;四从能量到带边界条件的-poisson-方程&#34;&gt;四、从能量到带边界条件的 Poisson 方程
+&lt;/h2&gt;&lt;p&gt;取任意扰动函数 $\phi$，令
 &lt;/p&gt;
 &lt;div&gt;$$
 \chi_\varepsilon=\chi&amp;#43;\varepsilon\phi.
@@ -5082,8 +5229,8 @@ V\cdot\nabla\phi\,dx
 $$&lt;/div&gt;&lt;p&gt;
 对所有允许的测试函数 $\phi$ 成立。
 这就是最基本的&lt;strong&gt;弱形式&lt;/strong&gt;。&lt;/p&gt;
-&lt;h2 id=&#34;41-使用广义-stokesgreen-公式&#34;&gt;4.1 使用广义 Stokes/Green 公式
-&lt;/h2&gt;&lt;p&gt;取
+&lt;h3 id=&#34;41-使用广义-stokesgreen-公式&#34;&gt;4.1 使用广义 Stokes/Green 公式
+&lt;/h3&gt;&lt;p&gt;取
 &lt;/p&gt;
 &lt;div&gt;$$
 W=\phi(\nabla\chi-V).
@@ -5097,8 +5244,9 @@ $$&lt;/div&gt;&lt;p&gt;
 \phi(\Delta\chi-\nabla\cdot V).
 $$&lt;/div&gt;&lt;p&gt;
 在 $\Omega$ 上积分并应用散度定理：&lt;/p&gt;
-&lt;h2 id=&#34;弱形式通过-green-公式把二阶导数转移成一阶导数并自然产生边界项这也是有限元处理-poisson-方程的标准方式挪威科技大学数学系2&#34;&gt;$\int  \nabla \cdot W dx=\int_{\Gamma} (\nabla \cdot W) \cdot n dS$(散度公式)
-$
+&lt;p&gt;散度定理给出 $\int_\Omega \nabla\cdot W\,dx=\int_\Gamma W\cdot n\,dS$，其中 $n$ 为计算域的单位外法向。代入上式可得
+&lt;/p&gt;
+&lt;div&gt;$$
 \int_\Omega
 (\nabla\chi-V)\cdot\nabla\phi\,dx
 = -\int_\Omega
@@ -5106,53 +5254,61 @@ $
 &amp;#43;
 \int_{\Gamma}
 \phi(\partial_n\chi-V\cdot n)\,dS.
-$
+$$&lt;/div&gt;&lt;p&gt;
 因此平稳条件是
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 -\int_\Omega
 \phi(\Delta\chi-\nabla\cdot V)\,dx
 &amp;#43;
 \int_{\Gamma}
 \phi(\partial_n\chi-V\cdot n)\,dS
 =0.
-$
+$$&lt;/div&gt;&lt;p&gt;
 如果 $\phi$ 在内部和边界上都可以任意变化，就得到(强形式就是令两项都为0即可)：
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \boxed{
 \Delta\chi=\nabla\cdot V
 \qquad\text{in }\Omega
 }
-$
+$$&lt;/div&gt;&lt;p&gt;
 以及自然边界条件
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \boxed{
 \partial_n\chi=V\cdot n
 \qquad\text{on }\Gamma.
 }
-$
+$$&lt;/div&gt;&lt;p&gt;
 所以，完整的强形式并不只是
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \Delta\chi=\nabla\cdot V,
-$
+$$&lt;/div&gt;&lt;p&gt;
 而是
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \boxed{
 \begin{cases}
 \Delta\chi=\nabla\cdot V,&amp;amp;x\in\Omega,\\
 \partial_n\chi=V\cdot n,&amp;amp;x\in\partial\Omega.
 \end{cases}
 }
-$
-弱形式通过 Green 公式把二阶导数转移成一阶导数，并自然产生边界项；这也是有限元处理 Poisson 方程的标准方式。([挪威科技大学数学系][2])
-&lt;/h2&gt;&lt;h1 id=&#34;五neumanndirichlet-和混合边界条件&#34;&gt;五、Neumann、Dirichlet 和混合边界条件
-&lt;/h1&gt;&lt;p&gt;设
+$$&lt;/div&gt;&lt;p&gt;
+弱形式通过 Green 公式把二阶导数转移成一阶导数，并自然产生边界项；这也是有限元处理 Poisson 方程的标准方式。(&lt;a class=&#34;link&#34; href=&#34;https://www.math.ntnu.no/emner/MA8502/2024h/lectures/html/chapter_01/weak_form_pdes.html&#34;  title=&#34;Weak formulation of partial differential equations — MA8502 - Numerical Solutions of Partial Differential Equations&#34;
+     target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;挪威科技大学数学系&lt;/a&gt;)&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;五neumanndirichlet-和混合边界条件&#34;&gt;五、Neumann、Dirichlet 和混合边界条件
+&lt;/h2&gt;&lt;p&gt;设
 &lt;/p&gt;
 &lt;div&gt;$$
 \Gamma=\Gamma_D\cup\Gamma_N,
 \qquad
 \Gamma_D\cap\Gamma_N=\varnothing.
-$$&lt;/div&gt;&lt;h2 id=&#34;51-dirichlet-边界条件&#34;&gt;5.1 Dirichlet 边界条件
-&lt;/h2&gt;&lt;p&gt;规定函数值：
+$$&lt;/div&gt;&lt;h3 id=&#34;51-dirichlet-边界条件&#34;&gt;5.1 Dirichlet 边界条件
+&lt;/h3&gt;&lt;p&gt;规定函数值：
 &lt;/p&gt;
 &lt;div&gt;$$
 \boxed{
@@ -5194,9 +5350,11 @@ $$&lt;/div&gt;&lt;p&gt;
 \quad\text{on }\Gamma.
 $$&lt;/div&gt;&lt;p&gt;
 因为约定物体外部指示函数为零，它会强迫重建表面在计算域内部闭合。
-2020 年的 envelope-constrained Poisson 重建把这种思想扩展到一般包络面：通过限制 B-spline 支撑域，使隐式函数在包络外部为零，从而把重建表面限制在包络内部。([普林斯顿图形组][3])&lt;/p&gt;
-&lt;h3 id=&#34;离散实现&#34;&gt;离散实现
-&lt;/h3&gt;&lt;p&gt;对于齐次 Dirichlet 条件，可以：&lt;/p&gt;
+2020 年的 envelope-constrained Poisson 重建把这种思想扩展到一般包络面：通过限制 B-spline 支撑域，使隐式函数在包络外部为零，从而把重建表面限制在包络内部。(&lt;a class=&#34;link&#34; href=&#34;https://gfx.cs.princeton.edu/pubs/Kazhdan_2020_PSR/SGP20.pdf&#34;  title=&#34;Poisson Surface Reconstruction with Envelope Constraints&#34;
+     target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;普林斯顿图形组&lt;/a&gt;)&lt;/p&gt;
+&lt;h4 id=&#34;离散实现&#34;&gt;离散实现
+&lt;/h4&gt;&lt;p&gt;对于齐次 Dirichlet 条件，可以：&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;删除或修改与外部区域重叠的基函数；&lt;/li&gt;
 &lt;li&gt;保留基函数，但固定相应自由度；&lt;/li&gt;
@@ -5208,8 +5366,8 @@ $$&lt;/div&gt;&lt;p&gt;
 其中 $\chi_g|_{\Gamma_D}=g_D$，再求 $\chi_0|_{\Gamma_D}=0$。&lt;/li&gt;
 &lt;/ol&gt;
 &lt;hr&gt;
-&lt;h2 id=&#34;52-neumann-边界条件&#34;&gt;5.2 Neumann 边界条件
-&lt;/h2&gt;&lt;p&gt;规定法向导数：
+&lt;h3 id=&#34;52-neumann-边界条件&#34;&gt;5.2 Neumann 边界条件
+&lt;/h3&gt;&lt;p&gt;规定法向导数：
 &lt;/p&gt;
 &lt;div&gt;$$
 \boxed{
@@ -5246,49 +5404,61 @@ $$&lt;/div&gt;&lt;p&gt;因此边界积分消失：
 = \int_\Omega V\cdot\nabla\phi.
 $$&lt;/div&gt;&lt;p&gt;
 也就是neuman边界条件是蕴含在V中的，直接用梯度场V限制，在离散求解中正常求解即可。&lt;/p&gt;
-&lt;h2 id=&#34;官方-poissonrecon-实现支持-freedirichletneumann-三种有限元边界类型当前重建程序默认使用-neumann其-pointweight0-对应原始非-screened-poissongithub4&#34;&gt;如果 $V$ 在计算域边界附近已经衰减到零，那么
-$
+&lt;p&gt;如果 $V$ 在计算域边界附近已经衰减到零，那么
+&lt;/p&gt;
+&lt;div&gt;$$
 V\cdot n\approx0,
-$
+$$&lt;/div&gt;&lt;p&gt;
 自然条件近似为齐次 Neumann：
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \partial_n\chi=0.
-$
-官方 PoissonRecon 实现支持 Free、Dirichlet、Neumann 三种有限元边界类型，当前重建程序默认使用 Neumann；其 &lt;code&gt;pointWeight=0&lt;/code&gt; 对应原始非 screened Poisson。([GitHub][4])
-&lt;/h2&gt;&lt;h2 id=&#34;53-neumann-问题的兼容条件&#34;&gt;5.3 Neumann 问题的兼容条件
-&lt;/h2&gt;&lt;h2 id=&#34;如果--的支撑完全位于计算域内部这一条件通常自动成立&#34;&gt;对
-$
+$$&lt;/div&gt;&lt;p&gt;
+官方 PoissonRecon 实现支持 Free、Dirichlet、Neumann 三种有限元边界类型，当前重建程序默认使用 Neumann；其 &lt;code&gt;pointWeight=0&lt;/code&gt; 对应原始非 screened Poisson。(&lt;a class=&#34;link&#34; href=&#34;https://github.com/mkazhdan/PoissonRecon&#34;  title=&#34;GitHub - mkazhdan/PoissonRecon: Poisson Surface Reconstruction · GitHub&#34;
+     target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;GitHub&lt;/a&gt;)&lt;/p&gt;
+&lt;hr&gt;
+&lt;h3 id=&#34;53-neumann-问题的兼容条件&#34;&gt;5.3 Neumann 问题的兼容条件
+&lt;/h3&gt;&lt;p&gt;对
+&lt;/p&gt;
+&lt;div&gt;$$
 \Delta\chi=\nabla\cdot V
-$
+$$&lt;/div&gt;&lt;p&gt;
 在整个 $\Omega$ 上积分：
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \int_\Omega\Delta\chi\,dx
 = \int_\Omega\nabla\cdot V\,dx.
-$
+$$&lt;/div&gt;&lt;p&gt;
 利用散度定理：
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \int_\Gamma\partial_n\chi\,dS
 = \int_\Gamma V\cdot n\,dS.
-$
+$$&lt;/div&gt;&lt;p&gt;
 所以一般 Neumann 数据必须满足
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \boxed{
 \int_\Gamma g_N\,dS
 = \int_\Gamma V\cdot n\,dS.
 }
-$
+$$&lt;/div&gt;&lt;p&gt;
 自然条件 $g_N=V\cdot n$ 自动满足这一要求。
 若强行设置齐次 Neumann：
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 g_N=0,
-$
+$$&lt;/div&gt;&lt;p&gt;
 就需要
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \int_\Gamma V\cdot n\,dS=0.
-$
-如果 $V$ 的支撑完全位于计算域内部，这一条件通常自动成立。
-&lt;/h2&gt;&lt;h1 id=&#34;六强形式和弱形式究竟有什么区别&#34;&gt;六、强形式和弱形式究竟有什么区别
-&lt;/h1&gt;&lt;table&gt;
+$$&lt;/div&gt;&lt;p&gt;
+如果 $V$ 的支撑完全位于计算域内部，这一条件通常自动成立。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;六强形式和弱形式究竟有什么区别&#34;&gt;六、强形式和弱形式究竟有什么区别
+&lt;/h2&gt;&lt;table&gt;
 	&lt;thead&gt;
 			&lt;tr&gt;
 					&lt;th&gt;项目&lt;/th&gt;
@@ -5329,26 +5499,30 @@ $
 			&lt;/tr&gt;
 	&lt;/tbody&gt;
 &lt;/table&gt;
-&lt;h2 id=&#34;61-强解一定是弱解&#34;&gt;6.1 强解一定是弱解
-&lt;/h2&gt;&lt;p&gt;如果 $\chi$ 足够光滑，并满足强形式和相应边界条件，那么通过分部积分可以证明它一定满足弱形式。&lt;/p&gt;
-&lt;h2 id=&#34;62-弱解不一定是经典强解&#34;&gt;6.2 弱解不一定是经典强解
-&lt;/h2&gt;&lt;p&gt;弱解可能只有分片一阶可微，二阶导数可能不存在于普通函数意义下。但在额外正则性条件成立时，弱解可以提升为强解。&lt;/p&gt;
-&lt;h2 id=&#34;63-有限元实际求的是弱解&#34;&gt;6.3 有限元实际求的是弱解
-&lt;/h2&gt;&lt;h2 id=&#34;是良好定义的所以代码应主要基于弱形式组装&#34;&gt;你的八叉树基函数可能是截断 B-spline、分片多项式或有限元基函数。它们通常只有有限阶连续性，不适合逐点计算
-$
+&lt;h3 id=&#34;61-强解一定是弱解&#34;&gt;6.1 强解一定是弱解
+&lt;/h3&gt;&lt;p&gt;如果 $\chi$ 足够光滑，并满足强形式和相应边界条件，那么通过分部积分可以证明它一定满足弱形式。&lt;/p&gt;
+&lt;h3 id=&#34;62-弱解不一定是经典强解&#34;&gt;6.2 弱解不一定是经典强解
+&lt;/h3&gt;&lt;p&gt;弱解可能只有分片一阶可微，二阶导数可能不存在于普通函数意义下。但在额外正则性条件成立时，弱解可以提升为强解。&lt;/p&gt;
+&lt;h3 id=&#34;63-有限元实际求的是弱解&#34;&gt;6.3 有限元实际求的是弱解
+&lt;/h3&gt;&lt;p&gt;你的八叉树基函数可能是截断 B-spline、分片多项式或有限元基函数。它们通常只有有限阶连续性，不适合逐点计算
+&lt;/p&gt;
+&lt;div&gt;$$
 \Delta\chi.
-$
+$$&lt;/div&gt;&lt;p&gt;
 但
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \nabla B_i
-$
+$$&lt;/div&gt;&lt;p&gt;
 以及积分
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \int\nabla B_i\cdot\nabla B_j
-$
-是良好定义的，所以代码应主要基于弱形式组装。
-&lt;/h2&gt;&lt;h1 id=&#34;七为什么只写-poisson-方程不能得到唯一解&#34;&gt;七、为什么只写 Poisson 方程不能得到唯一解
-&lt;/h1&gt;&lt;p&gt;你提出的疑问是：&lt;/p&gt;
+$$&lt;/div&gt;&lt;p&gt;
+是良好定义的，所以代码应主要基于弱形式组装。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;七为什么只写-poisson-方程不能得到唯一解&#34;&gt;七、为什么只写 Poisson 方程不能得到唯一解
+&lt;/h2&gt;&lt;p&gt;你提出的疑问是：&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;明明根据强形式或弱形式能够得到唯一的解 $x$，为什么还要限制边界条件？
 关键是：
@@ -5356,88 +5530,107 @@ $
 &lt;div&gt;$$
 \boxed{\text{只给内部 PDE，通常根本没有唯一解。}}
 $$&lt;/div&gt;&lt;/blockquote&gt;
-&lt;h2 id=&#34;71-一个最简单的一维例子&#34;&gt;7.1 一个最简单的一维例子
-&lt;/h2&gt;&lt;h2 id=&#34;中的常数--仍然任意&#34;&gt;考虑
-$
+&lt;h3 id=&#34;71-一个最简单的一维例子&#34;&gt;7.1 一个最简单的一维例子
+&lt;/h3&gt;&lt;p&gt;考虑
+&lt;/p&gt;
+&lt;div&gt;$$
 u&amp;#39;&amp;#39;(x)=0,\qquad x\in(0,1).
-$
+$$&lt;/div&gt;&lt;p&gt;
 所有
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 u(x)=ax&amp;#43;b
-$
+$$&lt;/div&gt;&lt;p&gt;
 都是解。
 仅凭内部方程无法确定 $a,b$。
 加入 Dirichlet 条件：
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 u(0)=0,\qquad u(1)=0,
-$
+$$&lt;/div&gt;&lt;p&gt;
 才得到唯一解
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 u=0.
-$
+$$&lt;/div&gt;&lt;p&gt;
 加入 Neumann 条件：
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 u&amp;#39;(0)=u&amp;#39;(1)=0,
-$
+$$&lt;/div&gt;&lt;p&gt;
 只能推出
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 a=0,
-$
+$$&lt;/div&gt;&lt;p&gt;
 但
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 u=b
-$
-中的常数 $b$ 仍然任意。
-&lt;/h2&gt;&lt;h2 id=&#34;72-三维中的情况更严重&#34;&gt;7.2 三维中的情况更严重
-&lt;/h2&gt;&lt;h2 id=&#34;所以仅有内部-poisson-方程时解并不是只差一个常数而是可以相差整个调和函数空间只有加入边界条件后才会把这些自由度限制掉&#34;&gt;假设 $\chi_1,\chi_2$ 都满足
-$
+$$&lt;/div&gt;&lt;p&gt;
+中的常数 $b$ 仍然任意。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h3 id=&#34;72-三维中的情况更严重&#34;&gt;7.2 三维中的情况更严重
+&lt;/h3&gt;&lt;p&gt;假设 $\chi_1,\chi_2$ 都满足
+&lt;/p&gt;
+&lt;div&gt;$$
 \Delta\chi=\nabla\cdot V.
-$
+$$&lt;/div&gt;&lt;p&gt;
 令
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 h=\chi_1-\chi_2,
-$
+$$&lt;/div&gt;&lt;p&gt;
 则
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \Delta h=0.
-$
+$$&lt;/div&gt;&lt;p&gt;
 也就是说，两个解可以相差任意调和函数。
-所以仅有内部 Poisson 方程时，解并不是只差一个常数，而是可以相差整个调和函数空间。只有加入边界条件后，才会把这些自由度限制掉。
-&lt;/h2&gt;&lt;h2 id=&#34;73-纯-neumann-为什么只差一个常数&#34;&gt;7.3 纯 Neumann 为什么只差一个常数
-&lt;/h2&gt;&lt;h2 id=&#34;或者指定输入点上的平均函数值&#34;&gt;如果两个解还满足相同 Neumann 条件，则
-$
+所以仅有内部 Poisson 方程时，解并不是只差一个常数，而是可以相差整个调和函数空间。只有加入边界条件后，才会把这些自由度限制掉。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h3 id=&#34;73-纯-neumann-为什么只差一个常数&#34;&gt;7.3 纯 Neumann 为什么只差一个常数
+&lt;/h3&gt;&lt;p&gt;如果两个解还满足相同 Neumann 条件，则
+&lt;/p&gt;
+&lt;div&gt;$$
 \Delta h=0,
 \qquad
 \partial_n h=0.
-$
+$$&lt;/div&gt;&lt;p&gt;
 有
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \int_\Omega|\nabla h|^2\,dx
 = -\int_\Omega h\Delta h\,dx
 &amp;#43;
 \int_\Gamma h\partial_nh\,dS
 =0.
-$
+$$&lt;/div&gt;&lt;p&gt;
 因此
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \nabla h=0,
-$
+$$&lt;/div&gt;&lt;p&gt;
 所以 $h$ 只能是常数。
 因此纯 Neumann Poisson 问题通常是：
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \boxed{\text{解存在时，只在加法常数意义下唯一。}}
-$
+$$&lt;/div&gt;&lt;p&gt;
 可以通过下列方式固定：
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \int_\Omega\chi\,dx=0,
-$
+$$&lt;/div&gt;&lt;p&gt;
 或者固定一个自由度：
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 x_k=0,
-$
-或者指定输入点上的平均函数值。
-&lt;/h2&gt;&lt;h2 id=&#34;74-线性系统解唯一不代表-pde-本身不需要边界条件&#34;&gt;7.4 &amp;ldquo;线性系统解唯一&amp;quot;不代表 PDE 本身不需要边界条件
-&lt;/h2&gt;&lt;p&gt;当你得到
+$$&lt;/div&gt;&lt;p&gt;
+或者指定输入点上的平均函数值。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h3 id=&#34;74-线性系统解唯一不代表-pde-本身不需要边界条件&#34;&gt;7.4 &amp;ldquo;线性系统解唯一&amp;quot;不代表 PDE 本身不需要边界条件
+&lt;/h3&gt;&lt;p&gt;当你得到
 &lt;/p&gt;
 &lt;div&gt;$$
 Ax=b
@@ -5464,8 +5657,8 @@ $$&lt;/div&gt;
 更准确地说，是&amp;quot;基函数空间、边界处理和 screening 共同定义的离散问题&amp;quot;具有唯一解。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;hr&gt;
-&lt;h1 id=&#34;八screened-poisson-重建&#34;&gt;八、Screened Poisson 重建
-&lt;/h1&gt;&lt;p&gt;传统 Poisson 只约束梯度：
+&lt;h2 id=&#34;八screened-poisson-重建&#34;&gt;八、Screened Poisson 重建
+&lt;/h2&gt;&lt;p&gt;传统 Poisson 只约束梯度：
 &lt;/p&gt;
 &lt;div&gt;$$
 \nabla\chi\approx V.
@@ -5500,12 +5693,15 @@ $$&lt;/div&gt;&lt;p&gt;
 &lt;li&gt;$\lambda$：screening 权重；&lt;/li&gt;
 &lt;li&gt;$\eta_s$：采样点权重或置信度；&lt;/li&gt;
 &lt;li&gt;$a_s$：目标函数值，通常为 $0.5$。
-Screened Poisson 的特征是 screening 项只定义在稀疏输入点上，而不是整个三维计算域中。该方法正是为了在 Poisson 梯度拟合之外显式加入点位置插值约束。([Department of Computer Science][5])&lt;/li&gt;
+Screened Poisson 的特征是 screening 项只定义在稀疏输入点上，而不是整个三维计算域中。该方法正是为了在 Poisson 梯度拟合之外显式加入点位置插值约束。(&lt;a class=&#34;link&#34; href=&#34;https://www.cs.jhu.edu/~misha/MyPapers/ToG13.pdf&#34;  title=&#34;Screened Poisson surface reconstruction&#34;
+     target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Department of Computer Science&lt;/a&gt;)&lt;/li&gt;
 &lt;/ul&gt;
 &lt;hr&gt;
-&lt;h2 id=&#34;81-screened-poisson-的弱形式&#34;&gt;8.1 Screened Poisson 的弱形式
-&lt;/h2&gt;&lt;h2 id=&#34;这是代码组装最应使用的形式&#34;&gt;对 $\chi$ 做变分：
-$
+&lt;h3 id=&#34;81-screened-poisson-的弱形式&#34;&gt;8.1 Screened Poisson 的弱形式
+&lt;/h3&gt;&lt;p&gt;对 $\chi$ 做变分：
+&lt;/p&gt;
+&lt;div&gt;$$
 \int_\Omega
 (\nabla\chi-V)\cdot\nabla\phi\,dx
 &amp;#43;
@@ -5513,9 +5709,10 @@ $
 \sum_s\eta_s
 (\chi(p_s)-a_s)\phi(p_s)
 =0.
-$
+$$&lt;/div&gt;&lt;p&gt;
 所以
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \boxed{
 \int_\Omega
 \nabla\chi\cdot\nabla\phi\,dx
@@ -5528,31 +5725,36 @@ V\cdot\nabla\phi\,dx
 \lambda\sum_s\eta_s
 a_s\phi(p_s).
 }
-$
-这是代码组装最应使用的形式。
-&lt;/h2&gt;&lt;h2 id=&#34;82-screened-poisson-的形式强方程&#34;&gt;8.2 Screened Poisson 的形式强方程
-&lt;/h2&gt;&lt;h2 id=&#34;严格地说在三维无限维--空间中任意点值不是连续泛函因此上述-dirac-强形式主要是一种形式表达实际代码中--位于连续的有限维-b-spline-空间-可以直接计算因此离散能量是完全明确的&#34;&gt;引入采样算子
-$
+$$&lt;/div&gt;&lt;p&gt;
+这是代码组装最应使用的形式。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h3 id=&#34;82-screened-poisson-的形式强方程&#34;&gt;8.2 Screened Poisson 的形式强方程
+&lt;/h3&gt;&lt;p&gt;引入采样算子
+&lt;/p&gt;
+&lt;div&gt;$$
 S\chi=
 \begin{bmatrix}
 \chi(p_1)\\
 \vdots\\
 \chi(p_N)
 \end{bmatrix},
-$
+$$&lt;/div&gt;&lt;p&gt;
 权重矩阵
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 W=\operatorname{diag}(\eta_1,\dots,\eta_N),
-$
+$$&lt;/div&gt;&lt;p&gt;
 则能量可写为
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 E(\chi)
-= \frac12|\nabla\chi-V|_{L^2}^2
+= \frac12\|\nabla\chi-V\|_{L^2}^2
 &amp;#43;
 \frac{\lambda}{2}|S\chi-a|_W^2.
-$
+$$&lt;/div&gt;&lt;p&gt;
 Euler–Lagrange 方程是
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \boxed{
 -\Delta\chi
 &amp;#43;
@@ -5561,9 +5763,10 @@ $
 &amp;#43;
 \lambda S^*Wa.
 }
-$
+$$&lt;/div&gt;&lt;p&gt;
 如果形式化地把点采样写成 Dirac 分布：
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \boxed{
 -\Delta\chi
 &amp;#43;
@@ -5574,15 +5777,17 @@ $
 \lambda\sum_s
 \eta_s a_s\delta_{p_s}.
 }
-$
+$$&lt;/div&gt;&lt;p&gt;
 这与经典的全域 screened Poisson
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 -\Delta\chi&amp;#43;\lambda\chi=f
-$
+$$&lt;/div&gt;&lt;p&gt;
 不同。Poisson 表面重建使用的是&lt;strong&gt;稀疏点 screening&lt;/strong&gt;。
-严格地说，在三维无限维 $H^1$ 空间中，任意点值不是连续泛函，因此上述 Dirac 强形式主要是一种形式表达。实际代码中 $\chi_h$ 位于连续的有限维 B-spline 空间，$\chi_h(p_s)$ 可以直接计算，因此离散能量是完全明确的。
-&lt;/h2&gt;&lt;h1 id=&#34;九离散后得到什么矩阵&#34;&gt;九、离散后得到什么矩阵
-&lt;/h1&gt;&lt;p&gt;设你已经构造出八叉树基函数
+严格地说，在三维无限维 $H^1$ 空间中，任意点值不是连续泛函，因此上述 Dirac 强形式主要是一种形式表达。实际代码中 $\chi_h$ 位于连续的有限维 B-spline 空间，$\chi_h(p_s)$ 可以直接计算，因此离散能量是完全明确的。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;九离散后得到什么矩阵&#34;&gt;九、离散后得到什么矩阵
+&lt;/h2&gt;&lt;p&gt;设你已经构造出八叉树基函数
 &lt;/p&gt;
 &lt;div&gt;$$
 \{B_j\}_{j=1}^{m},
@@ -5593,102 +5798,122 @@ $$&lt;/div&gt;&lt;p&gt;
 \chi_h(x)=\sum_{j=1}^{m}x_jB_j(x).
 $$&lt;/div&gt;&lt;p&gt;
 令测试函数取 $B_i$。&lt;/p&gt;
-&lt;h2 id=&#34;91-poisson-刚度矩阵&#34;&gt;9.1 Poisson 刚度矩阵
-&lt;/h2&gt;&lt;h2 id=&#34;其中--是表示常数函数的系数向量&#34;&gt;$
+&lt;h3 id=&#34;91-poisson-刚度矩阵&#34;&gt;9.1 Poisson 刚度矩阵
+&lt;/h3&gt;&lt;div&gt;$$
 \boxed{
 A_{ij}
 = \int_\Omega
 \nabla B_i\cdot\nabla B_j\,dx
 }
-$
+$$&lt;/div&gt;&lt;p&gt;
 右端项：
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \boxed{
 b_i
 = \int_\Omega
 V\cdot\nabla B_i\,dx.
 }
-$
+$$&lt;/div&gt;&lt;p&gt;
 于是非 screened 系统为
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \boxed{
 Ax=b.
 }
-$
+$$&lt;/div&gt;&lt;p&gt;
 其中 $A$ 是对称半正定矩阵。
 对于纯 Neumann 边界，如果基函数能够表示常数，则
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 A\mathbf c=0
-$
-其中 $\mathbf c$ 是表示常数函数的系数向量。
-&lt;/h2&gt;&lt;h2 id=&#34;92-screened-矩阵&#34;&gt;9.2 Screened 矩阵
-&lt;/h2&gt;&lt;h2 id=&#34;screened-poisson-的有限元离散会产生稀疏对称通常正定的线性系统并可利用八叉树层次结构进行多重网格求解普林斯顿图形组3&#34;&gt;定义
-$
+$$&lt;/div&gt;&lt;p&gt;
+其中 $\mathbf c$ 是表示常数函数的系数向量。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h3 id=&#34;92-screened-矩阵&#34;&gt;9.2 Screened 矩阵
+&lt;/h3&gt;&lt;p&gt;定义
+&lt;/p&gt;
+&lt;div&gt;$$
 C_{ij}
 = \sum_s
 \eta_s B_i(p_s)B_j(p_s),
-$
+$$&lt;/div&gt;&lt;p&gt;
 以及
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 d_i
 = \sum_s
 \eta_s a_sB_i(p_s).
-$
+$$&lt;/div&gt;&lt;p&gt;
 最终线性系统为
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \boxed{
 (A&amp;#43;\lambda C)x
 = b&amp;#43;\lambda d.
 }
-$
+$$&lt;/div&gt;&lt;p&gt;
 其中：
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 A_{ij}
 = \int\nabla B_i\cdot\nabla B_j,
-$
-$
+$$&lt;/div&gt;&lt;p&gt;
+&lt;/p&gt;
+&lt;div&gt;$$
 C_{ij}
 = \sum_s\eta_sB_i(p_s)B_j(p_s),
-$
-$
+$$&lt;/div&gt;&lt;p&gt;
+&lt;/p&gt;
+&lt;div&gt;$$
 b_i
 = \int V\cdot\nabla B_i,
-$
-$
+$$&lt;/div&gt;&lt;p&gt;
+&lt;/p&gt;
+&lt;div&gt;$$
 d_i
 = \sum_s\eta_s a_sB_i(p_s).
-$
-Screened Poisson 的有限元离散会产生稀疏、对称、通常正定的线性系统，并可利用八叉树层次结构进行多重网格求解。([普林斯顿图形组][3])
-&lt;/h2&gt;&lt;h1 id=&#34;十screening-为什么能消除常数零空间&#34;&gt;十、Screening 为什么能消除常数零空间
-&lt;/h1&gt;&lt;h2 id=&#34;screening-解决的是常数零空间和数据贴合问题边界条件仍决定函数在计算域边缘的行为&#34;&gt;对任意常数 $c$：
-$
+$$&lt;/div&gt;&lt;p&gt;
+Screened Poisson 的有限元离散会产生稀疏、对称、通常正定的线性系统，并可利用八叉树层次结构进行多重网格求解。(&lt;a class=&#34;link&#34; href=&#34;https://gfx.cs.princeton.edu/pubs/Kazhdan_2020_PSR/SGP20.pdf&#34;  title=&#34;Poisson Surface Reconstruction with Envelope Constraints&#34;
+     target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;普林斯顿图形组&lt;/a&gt;)&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;十screening-为什么能消除常数零空间&#34;&gt;十、Screening 为什么能消除常数零空间
+&lt;/h2&gt;&lt;p&gt;对任意常数 $c$：
+&lt;/p&gt;
+&lt;div&gt;$$
 \nabla(\chi&amp;#43;c)=\nabla\chi.
-$
+$$&lt;/div&gt;&lt;p&gt;
 所以非 screened 能量满足
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 E_0(\chi&amp;#43;c)=E_0(\chi).
-$
+$$&lt;/div&gt;&lt;p&gt;
 它无法确定函数的整体偏移。
 但 screened 项变为
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \sum_s
 (\chi(p_s)&amp;#43;c-a_s)^2,
-$
+$$&lt;/div&gt;&lt;p&gt;
 一般会随 $c$ 改变。
 因此，只要至少有有效采样约束，screening 就会惩罚常数模式，使
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 A&amp;#43;\lambda C
-$
+$$&lt;/div&gt;&lt;p&gt;
 从半正定变为正定。
 不过这不等于&amp;quot;screened Poisson 不需要边界条件&amp;rdquo;。
 原因是：当你把能量定义在整个 $H^1(\Omega)$ 中时，已经隐式采用了自然边界条件
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \partial_n\chi=V\cdot n.
-$
-screening 解决的是常数零空间和数据贴合问题；边界条件仍决定函数在计算域边缘的行为。
-&lt;/h2&gt;&lt;h1 id=&#34;十一dirichletneumann-对重建结果有什么实际影响&#34;&gt;十一、Dirichlet、Neumann 对重建结果有什么实际影响
-&lt;/h1&gt;&lt;h2 id=&#34;111-dirichlet&#34;&gt;11.1 Dirichlet
-&lt;/h2&gt;&lt;p&gt;例如
+$$&lt;/div&gt;&lt;p&gt;
+screening 解决的是常数零空间和数据贴合问题；边界条件仍决定函数在计算域边缘的行为。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;十一dirichletneumann-对重建结果有什么实际影响&#34;&gt;十一、Dirichlet、Neumann 对重建结果有什么实际影响
+&lt;/h2&gt;&lt;h3 id=&#34;111-dirichlet&#34;&gt;11.1 Dirichlet
+&lt;/h3&gt;&lt;p&gt;例如
 &lt;/p&gt;
 &lt;div&gt;$$
 \chi=0\quad\text{on }\partial\Omega.
@@ -5701,8 +5926,8 @@ $$&lt;/div&gt;&lt;p&gt;
 &lt;li&gt;对缺失区域具有较强形状约束。
 缺点是如果计算框太紧，零值边界会把等值面向内部拉，造成收缩。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2 id=&#34;112-neumann&#34;&gt;11.2 Neumann
-&lt;/h2&gt;&lt;p&gt;例如
+&lt;h3 id=&#34;112-neumann&#34;&gt;11.2 Neumann
+&lt;/h3&gt;&lt;p&gt;例如
 &lt;/p&gt;
 &lt;div&gt;$$
 \partial_n\chi=0.
@@ -5713,16 +5938,20 @@ $$&lt;/div&gt;&lt;p&gt;
 &lt;li&gt;边界值本身不被固定；&lt;/li&gt;
 &lt;li&gt;相对较少强迫物体收缩；&lt;/li&gt;
 &lt;li&gt;但可能使缺失区域的闭合位置不受控制。
-Envelope-constrained 重建实验表明，立方体上的 Dirichlet 条件能保证表面在立方体内部闭合，但不能精确控制闭合位置；Neumann 条件甚至不能保证重建一定在立方体内部闭合。使用更符合观测几何的 Dirichlet 包络可以更好地控制缺失区域。([普林斯顿图形组][3])&lt;/li&gt;
+Envelope-constrained 重建实验表明，立方体上的 Dirichlet 条件能保证表面在立方体内部闭合，但不能精确控制闭合位置；Neumann 条件甚至不能保证重建一定在立方体内部闭合。使用更符合观测几何的 Dirichlet 包络可以更好地控制缺失区域。(&lt;a class=&#34;link&#34; href=&#34;https://gfx.cs.princeton.edu/pubs/Kazhdan_2020_PSR/SGP20.pdf&#34;  title=&#34;Poisson Surface Reconstruction with Envelope Constraints&#34;
+     target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;普林斯顿图形组&lt;/a&gt;)&lt;/li&gt;
 &lt;/ul&gt;
 &lt;hr&gt;
-&lt;h1 id=&#34;十二关于-poissonrecon-中的-free-boundary&#34;&gt;十二、关于 PoissonRecon 中的 Free boundary
-&lt;/h1&gt;&lt;p&gt;官方代码列出了：&lt;/p&gt;
+&lt;h2 id=&#34;十二关于-poissonrecon-中的-free-boundary&#34;&gt;十二、关于 PoissonRecon 中的 Free boundary
+&lt;/h2&gt;&lt;p&gt;官方代码列出了：&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;code&gt;1&lt;/code&gt;: Free；&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;2&lt;/code&gt;: Dirichlet；&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;3&lt;/code&gt;: Neumann。
-([GitHub][4])
+(&lt;a class=&#34;link&#34; href=&#34;https://github.com/mkazhdan/PoissonRecon&#34;  title=&#34;GitHub - mkazhdan/PoissonRecon: Poisson Surface Reconstruction · GitHub&#34;
+     target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;GitHub&lt;/a&gt;)
 这里的 &lt;strong&gt;Free&lt;/strong&gt; 不建议简单理解成第三种经典 PDE 边界条件。更准确地说，它是有限元基函数在计算域边缘的一种构造策略：不专门要求基函数满足齐次 Dirichlet 或齐次 Neumann 条件。
 因此在你自己的代码中，需要区分：&lt;/li&gt;
 &lt;/ul&gt;
@@ -5733,16 +5962,16 @@ Envelope-constrained 重建实验表明，立方体上的 Dirichlet 条件能保
 特别是简单截断一个无限域 B-spline，并不自动等价于标准齐次 Dirichlet，也不一定等价于标准齐次 Neumann。&lt;/li&gt;
 &lt;/ol&gt;
 &lt;hr&gt;
-&lt;h1 id=&#34;十三与你当前八叉树代码的直接对应关系&#34;&gt;十三、与你当前八叉树代码的直接对应关系
-&lt;/h1&gt;&lt;p&gt;你现在已经有：&lt;/p&gt;
+&lt;h2 id=&#34;十三与你当前八叉树代码的直接对应关系&#34;&gt;十三、与你当前八叉树代码的直接对应关系
+&lt;/h2&gt;&lt;p&gt;你现在已经有：&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;八叉树基函数；&lt;/li&gt;
 &lt;li&gt;截断基；&lt;/li&gt;
 &lt;li&gt;face balance 2:1。
 下一步可以按照以下模块实现。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2 id=&#34;131-构造向量场&#34;&gt;13.1 构造向量场 $V$
-&lt;/h2&gt;&lt;p&gt;将每个法向样本 splat 到其附近基函数：
+&lt;h3 id=&#34;131-构造向量场&#34;&gt;13.1 构造向量场 $V$
+&lt;/h3&gt;&lt;p&gt;将每个法向样本 splat 到其附近基函数：
 &lt;/p&gt;
 &lt;div&gt;$$
 V(x)
@@ -5766,51 +5995,58 @@ $$&lt;/div&gt;&lt;p&gt;
 &lt;li&gt;八叉树层级尺度。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;hr&gt;
-&lt;h2 id=&#34;132-组装-poisson-项&#34;&gt;13.2 组装 Poisson 项
-&lt;/h2&gt;&lt;h2 id=&#34;&#34;&gt;对所有支撑相交的基函数对：
-$
+&lt;h3 id=&#34;132-组装-poisson-项&#34;&gt;13.2 组装 Poisson 项
+&lt;/h3&gt;&lt;p&gt;对所有支撑相交的基函数对：
+&lt;/p&gt;
+&lt;div&gt;$$
 A_{ij}
 = \int_\Omega
 \nabla B_i\cdot\nabla B_j\,dx.
-$
+$$&lt;/div&gt;&lt;p&gt;
 因为基函数紧支撑，只有支撑重叠时矩阵项非零。
 右端项：
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 b_i
 = \int_\Omega
 V\cdot\nabla B_i\,dx.
-$
+$$&lt;/div&gt;&lt;p&gt;
 如果 $V$ 也展开在基函数中：
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 V=\sum_k v_kB_k,
-$
+$$&lt;/div&gt;&lt;p&gt;
 则
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 b_i
 = \sum_k
 v_k\cdot
 \int_\Omega
 B_k\nabla B_i\,dx.
-$
-&lt;/h2&gt;&lt;h2 id=&#34;133-加入-screening&#34;&gt;13.3 加入 screening
-&lt;/h2&gt;&lt;h2 id=&#34;&#34;&gt;遍历每个输入点，只对包含该点的局部基函数组装：
-$
+$$&lt;/div&gt;&lt;hr&gt;
+&lt;h3 id=&#34;133-加入-screening&#34;&gt;13.3 加入 screening
+&lt;/h3&gt;&lt;p&gt;遍历每个输入点，只对包含该点的局部基函数组装：
+&lt;/p&gt;
+&lt;div&gt;$$
 C_{ij}
 \mathrel{&amp;#43;}=
 \eta_sB_i(p_s)B_j(p_s),
-$
-$
+$$&lt;/div&gt;&lt;p&gt;
+&lt;/p&gt;
+&lt;div&gt;$$
 d_i
 \mathrel{&amp;#43;}=
 \eta_sa_sB_i(p_s).
-$
+$$&lt;/div&gt;&lt;p&gt;
 然后求解：
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 (A&amp;#43;\lambda C)x=b&amp;#43;\lambda d.
-$
-&lt;/h2&gt;&lt;h2 id=&#34;134-处理边界&#34;&gt;13.4 处理边界
-&lt;/h2&gt;&lt;h3 id=&#34;齐次-dirichlet&#34;&gt;齐次 Dirichlet
-&lt;/h3&gt;&lt;p&gt;保证最终空间满足
+$$&lt;/div&gt;&lt;hr&gt;
+&lt;h3 id=&#34;134-处理边界&#34;&gt;13.4 处理边界
+&lt;/h3&gt;&lt;h4 id=&#34;齐次-dirichlet&#34;&gt;齐次 Dirichlet
+&lt;/h4&gt;&lt;p&gt;保证最终空间满足
 &lt;/p&gt;
 &lt;div&gt;$$
 B_i|_\Gamma=0.
@@ -5821,32 +6057,38 @@ $$&lt;/div&gt;&lt;p&gt;
 &lt;li&gt;重构边界基；&lt;/li&gt;
 &lt;li&gt;消元固定边界系数。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3 id=&#34;neumann&#34;&gt;Neumann
-&lt;/h3&gt;&lt;p&gt;标准弱形式中 Neumann 是自然条件，不一定需要直接固定边界自由度；但需要确保基函数构造、积分域和边界项与你采用的 Neumann 定义一致。&lt;/p&gt;
-&lt;h3 id=&#34;纯-neumann无-screening&#34;&gt;纯 Neumann、无 screening
-&lt;/h3&gt;&lt;h2 id=&#34;或固定一个自由度&#34;&gt;需要显式处理常数零空间：
-$
+&lt;h4 id=&#34;neumann&#34;&gt;Neumann
+&lt;/h4&gt;&lt;p&gt;标准弱形式中 Neumann 是自然条件，不一定需要直接固定边界自由度；但需要确保基函数构造、积分域和边界项与你采用的 Neumann 定义一致。&lt;/p&gt;
+&lt;h4 id=&#34;纯-neumann无-screening&#34;&gt;纯 Neumann、无 screening
+&lt;/h4&gt;&lt;p&gt;需要显式处理常数零空间：
+&lt;/p&gt;
+&lt;div&gt;$$
 \int_\Omega\chi=0,
-$
-或固定一个自由度。
-&lt;/h2&gt;&lt;h2 id=&#34;135-求解和提取&#34;&gt;13.5 求解和提取
-&lt;/h2&gt;&lt;h2 id=&#34;最后在叶节点网格上计算角点函数值并执行-marching-cubes同时处理不同八叉树深度之间的非一致面避免裂缝&#34;&gt;求得 $x$ 后：
-$
+$$&lt;/div&gt;&lt;p&gt;
+或固定一个自由度。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h3 id=&#34;135-求解和提取&#34;&gt;13.5 求解和提取
+&lt;/h3&gt;&lt;p&gt;求得 $x$ 后：
+&lt;/p&gt;
+&lt;div&gt;$$
 \chi_h(x)=\sum_jx_jB_j(x).
-$
+$$&lt;/div&gt;&lt;p&gt;
 非 screened 可取
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \gamma
 = \frac{\sum_s\eta_s\chi_h(p_s)}
 {\sum_s\eta_s}.
-$
+$$&lt;/div&gt;&lt;p&gt;
 Screened 且目标值为 $0.5$ 时通常取
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 \gamma=0.5.
-$
-最后在叶节点网格上计算角点函数值并执行 Marching Cubes，同时处理不同八叉树深度之间的非一致面，避免裂缝。
-&lt;/h2&gt;&lt;h1 id=&#34;十四最重要的逻辑链&#34;&gt;十四、最重要的逻辑链
-&lt;/h1&gt;&lt;p&gt;可以把整个理论压缩为：
+$$&lt;/div&gt;&lt;p&gt;
+最后在叶节点网格上计算角点函数值并执行 Marching Cubes，同时处理不同八叉树深度之间的非一致面，避免裂缝。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;十四最重要的逻辑链&#34;&gt;十四、最重要的逻辑链
+&lt;/h2&gt;&lt;p&gt;可以把整个理论压缩为：
 &lt;/p&gt;
 &lt;div&gt;$$
 \text{有向点云}
@@ -5930,34 +6172,15 @@ $$&lt;/div&gt;&lt;p&gt;
 \text{弱形式不是&amp;#34;没有边界条件&amp;#34;，而是边界条件被编码在函数空间和边界项中。}
 }
 $$&lt;/div&gt;
-而你看到的唯一离散解 $x$，也不是&amp;quot;Poisson 方程天然唯一&amp;quot;，而是因为边界空间、screening、基函数截断或零空间约束已经替你完成了唯一性限定。
-[1]: &lt;a class=&#34;link&#34; href=&#34;https://hhoppe.com/poissonrecon.pdf&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
-    &gt;https://hhoppe.com/poissonrecon.pdf&lt;/a&gt; &amp;ldquo;Poisson surface reconstruction&amp;rdquo;
-[2]: &lt;a class=&#34;link&#34; href=&#34;https://www.math.ntnu.no/emner/MA8502/2024h/lectures/html/chapter_01/weak_form_pdes.html&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
-    &gt;https://www.math.ntnu.no/emner/MA8502/2024h/lectures/html/chapter_01/weak_form_pdes.html&lt;/a&gt; &amp;ldquo;Weak formulation of partial differential equations — MA8502 - Numerical Solutions of Partial Differential Equations&amp;rdquo;
-[3]: &lt;a class=&#34;link&#34; href=&#34;https://gfx.cs.princeton.edu/pubs/Kazhdan_2020_PSR/SGP20.pdf&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
-    &gt;https://gfx.cs.princeton.edu/pubs/Kazhdan_2020_PSR/SGP20.pdf&lt;/a&gt; &amp;ldquo;Poisson Surface Reconstruction with Envelope Constraints&amp;rdquo;
-[4]: &lt;a class=&#34;link&#34; href=&#34;https://github.com/mkazhdan/PoissonRecon&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
-    &gt;https://github.com/mkazhdan/PoissonRecon&lt;/a&gt; &amp;ldquo;GitHub - mkazhdan/PoissonRecon: Poisson Surface Reconstruction · GitHub&amp;rdquo;
-[5]: &lt;a class=&#34;link&#34; href=&#34;https://www.cs.jhu.edu/~misha/MyPapers/ToG13.pdf&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
-    &gt;https://www.cs.jhu.edu/~misha/MyPapers/ToG13.pdf&lt;/a&gt; &amp;ldquo;Screened Poisson surface reconstruction&amp;rdquo;&lt;/li&gt;
+而你看到的唯一离散解 $x$，也不是&amp;quot;Poisson 方程天然唯一&amp;quot;，而是因为边界空间、screening、基函数截断或零空间约束已经替你完成了唯一性限定。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;hr&gt;
-&lt;p&gt;下面给出修复后的完整 Markdown 文本。已将所有行内公式统一为 $...$，所有独立公式块统一为独占一行的 &lt;/p&gt;
-&lt;div&gt;$$...$$&lt;/div&gt;&lt;p&gt;；修复了因 ===== 被渲染器误判为标题、因 \ 单反斜杠导致的环境换行失效、以及一些下标和括号损坏等问题，理论与表述保持原样。
-对，第一个问题可以直接回答：
+&lt;h2 id=&#34;八叉树上的边界约束颜色与采样密度&#34;&gt;八叉树上的边界约束、颜色与采样密度
+&lt;/h2&gt;&lt;h3 id=&#34;一dirichlet-情况下为什么不需要再固定&#34;&gt;一、Dirichlet 情况下为什么不需要再固定 $x_0=0$
+&lt;/h3&gt;&lt;p&gt;Poisson stiffness matrix 是：
 &lt;/p&gt;
 &lt;div&gt;$$
-\boxed{
-\text{如果 Dirichlet 条件已经正确施加，并且 } \Gamma_D \text{ 非空，则通常不需要再加 } x_0=0 \text{ 或 } \sum_i x_i=0。
-}
-$$&lt;/div&gt;&lt;p&gt;
-因为 Dirichlet 条件已经把常数零空间去掉了。
-一、Dirichlet 情况下为什么不需要再固定 $x_0=0$
-Poisson stiffness matrix 是：
-&lt;/p&gt;
-&lt;div&gt;$$
-A_{ij} = \int_\Omega \nabla B_i\cdot \nabla B_j,dx.
+A_{ij} = \int_\Omega \nabla B_i\cdot \nabla B_j\,dx.
 $$&lt;/div&gt;&lt;p&gt;
 它对应能量：
 &lt;/p&gt;
@@ -6004,8 +6227,8 @@ $$&lt;/div&gt;&lt;p&gt;
 从连续理论讲，这是 Poincaré inequality 的结果：
 &lt;/p&gt;
 &lt;div&gt;$$
-|\chi|_{L^2(\Omega)}
-\le C|\nabla\chi|_{L^2(\Omega)}
+\|\chi\|_{L^2(\Omega)}
+\le C\|\nabla\chi\|_{L^2(\Omega)}
 \quad
 \text{for }
 \chi\in H^1_0(\Omega).
@@ -6019,9 +6242,8 @@ x^TAx&amp;gt;0
 \quad
 \forall x\ne 0.
 }
-$$&lt;/div&gt;&lt;p&gt;
-1.1 什么时候还可能需要额外约束？
-一般不需要，但有几个例外。
+$$&lt;/div&gt;&lt;h4 id=&#34;11-什么时候还可能需要额外约束&#34;&gt;1.1 什么时候还可能需要额外约束？
+&lt;/h4&gt;&lt;p&gt;一般不需要，但有几个例外。
 情况 A：你实际上没有真正施加 Dirichlet
 比如你只是用了“不完整边界基函数”，但没有保证：
 &lt;/p&gt;
@@ -6043,9 +6265,9 @@ $$&lt;/div&gt;&lt;p&gt;
 &lt;div&gt;$$
 (A&amp;#43;\lambda C)x=b&amp;#43;\lambda d.
 $$&lt;/div&gt;&lt;p&gt;
-Dirichlet 已经使 $A$ 正定，screening 只是增强数据贴合，不是为了去零空间。
-1.2 工程建议
-如果你实现的是齐次 Dirichlet：
+Dirichlet 已经使 $A$ 正定，screening 只是增强数据贴合，不是为了去零空间。&lt;/p&gt;
+&lt;h4 id=&#34;12-工程建议&#34;&gt;1.2 工程建议
+&lt;/h4&gt;&lt;p&gt;如果你实现的是齐次 Dirichlet：
 &lt;/p&gt;
 &lt;div&gt;$$
 \chi=0
@@ -6062,9 +6284,9 @@ $$&lt;/div&gt;&lt;p&gt;
 x_0=0
 $$&lt;/div&gt;&lt;p&gt;
 除非 $x_0$ 本来就是一个边界 DOF，且它的值已经由 Dirichlet 固定。
-否则你会多加一个非物理约束，导致解被错误压低或偏移。
-二、颜色重建的本质
-Poisson 重建的几何部分求的是一个隐式函数：
+否则你会多加一个非物理约束，导致解被错误压低或偏移。&lt;/p&gt;
+&lt;h3 id=&#34;二颜色重建的本质&#34;&gt;二、颜色重建的本质
+&lt;/h3&gt;&lt;p&gt;Poisson 重建的几何部分求的是一个隐式函数：
 &lt;/p&gt;
 &lt;div&gt;$$
 \chi:\Omega\to\mathbb R.
@@ -6079,8 +6301,8 @@ $$&lt;/div&gt;&lt;p&gt;
 &lt;div&gt;$$
 C(x)=
 \begin{bmatrix}
-R(x)\
-G(x)\
+R(x)\\
+G(x)\\
 B(x)
 \end{bmatrix}.
 $$&lt;/div&gt;&lt;p&gt;
@@ -6096,9 +6318,9 @@ $$&lt;/div&gt;&lt;p&gt;
 \text{在同一个八叉树函数空间里，再求一个或多个标量场。}
 }
 $$&lt;/div&gt;&lt;p&gt;
-RGB 三个通道只是三个独立的标量场。
-三、最常见的颜色场模型：Screened harmonic interpolation
-输入有：
+RGB 三个通道只是三个独立的标量场。&lt;/p&gt;
+&lt;h3 id=&#34;三最常见的颜色场模型screened-harmonic-interpolation&#34;&gt;三、最常见的颜色场模型：Screened harmonic interpolation
+&lt;/h3&gt;&lt;p&gt;输入有：
 &lt;/p&gt;
 &lt;div&gt;$$
 (p_s,n_s,c_s),
@@ -6156,14 +6378,14 @@ E(u)
 \omega_s
 (u(p_s)-a_s)^2.
 $$&lt;/div&gt;&lt;p&gt;
-其中 $u$ 是 R/G/B 任意一个通道，$a_s$ 是对应通道值。
-3.1 弱形式
-取测试函数 $\phi$，一阶变分得到：
+其中 $u$ 是 R/G/B 任意一个通道，$a_s$ 是对应通道值。&lt;/p&gt;
+&lt;h4 id=&#34;31-弱形式&#34;&gt;3.1 弱形式
+&lt;/h4&gt;&lt;p&gt;取测试函数 $\phi$，一阶变分得到：
 &lt;/p&gt;
 &lt;div&gt;$$
 \alpha
 \int_\Omega
-\nabla u\cdot\nabla\phi,dx
+\nabla u\cdot\nabla\phi\,dx
 &amp;#43;
 \lambda
 \sum_s
@@ -6201,9 +6423,9 @@ $$&lt;/div&gt;&lt;p&gt;
 \text{几何有 } V,\quad \text{颜色通常没有 } V。
 }
 $$&lt;/div&gt;&lt;p&gt;
-颜色只是一个平滑插值问题。
-3.2 离散矩阵
-设颜色场展开为：
+颜色只是一个平滑插值问题。&lt;/p&gt;
+&lt;h4 id=&#34;32-离散矩阵&#34;&gt;3.2 离散矩阵
+&lt;/h4&gt;&lt;p&gt;设颜色场展开为：
 &lt;/p&gt;
 &lt;div&gt;$$
 u_h(x)
@@ -6222,7 +6444,7 @@ $$&lt;/div&gt;&lt;p&gt;
 &lt;div&gt;$$
 A_{ij}
 = \int_\Omega
-\nabla B_i\cdot\nabla B_j,dx,
+\nabla B_i\cdot\nabla B_j\,dx,
 $$&lt;/div&gt;&lt;p&gt;
 &lt;/p&gt;
 &lt;div&gt;$$
@@ -6252,9 +6474,9 @@ $$&lt;/div&gt;&lt;p&gt;
 所以工程上可以：
 组装一次矩阵；
 分解或预条件一次；
-解三个 RHS。
-四、颜色场的另一种更简单方法：normalized splatting
-如果你不想解一个 PDE，也可以直接用八叉树基函数做核回归。
+解三个 RHS。&lt;/p&gt;
+&lt;h3 id=&#34;四颜色场的另一种更简单方法normalized-splatting&#34;&gt;四、颜色场的另一种更简单方法：normalized splatting
+&lt;/h3&gt;&lt;p&gt;如果你不想解一个 PDE，也可以直接用八叉树基函数做核回归。
 定义密度场：
 &lt;/p&gt;
 &lt;div&gt;$$
@@ -6311,9 +6533,9 @@ $$&lt;/div&gt;&lt;p&gt;
 缺点是：
 平滑性不如 PDE 解；
 点稀疏处不稳定；
-颜色噪声会直接反映到结果上。
-五、颜色重建中最容易忽略的问题：颜色在表面上，不在体积里
-颜色本质上是定义在表面上的属性：
+颜色噪声会直接反映到结果上。&lt;/p&gt;
+&lt;h3 id=&#34;五颜色重建中最容易忽略的问题颜色在表面上不在体积里&#34;&gt;五、颜色重建中最容易忽略的问题：颜色在表面上，不在体积里
+&lt;/h3&gt;&lt;p&gt;颜色本质上是定义在表面上的属性：
 &lt;/p&gt;
 &lt;div&gt;$$
 c:S\to\mathbb R^3.
@@ -6330,9 +6552,9 @@ $$&lt;/div&gt;&lt;p&gt;
 近距离平行薄片；
 物体内外两侧；
 手指之间的缝隙。
-因为体积 Laplacian 平滑的是三维空间距离，而不是表面测地距离。
-5.1 更稳妥的做法：表面颜色重建
-先重建几何，得到网格 $S_h$，再在网格上求颜色：
+因为体积 Laplacian 平滑的是三维空间距离，而不是表面测地距离。&lt;/p&gt;
+&lt;h4 id=&#34;51-更稳妥的做法表面颜色重建&#34;&gt;5.1 更稳妥的做法：表面颜色重建
+&lt;/h4&gt;&lt;p&gt;先重建几何，得到网格 $S_h$，再在网格上求颜色：
 &lt;/p&gt;
 &lt;div&gt;$$
 u:S_h\to\mathbb R.
@@ -6363,9 +6585,9 @@ $$&lt;/div&gt;&lt;p&gt;
 更适合最终 vertex color；
 不容易跨薄结构串色；
 可以沿表面平滑，而不是穿过体积平滑。
-缺点是需要先有网格，再做属性重建。
-六、颜色重建的三种实用路线
-路线 A：体积 screened interpolation
+缺点是需要先有网格，再做属性重建。&lt;/p&gt;
+&lt;h3 id=&#34;六颜色重建的三种实用路线&#34;&gt;六、颜色重建的三种实用路线
+&lt;/h3&gt;&lt;p&gt;路线 A：体积 screened interpolation
 适合：
 你已经有八叉树 FEM 框架；
 想和 PoissonRecon 风格一致；
@@ -6397,16 +6619,15 @@ $$&lt;/div&gt;&lt;p&gt;
 &lt;/p&gt;
 &lt;div&gt;$$
 (\alpha L&amp;#43;\lambda C_S)y=\lambda d_S.
-$$&lt;/div&gt;&lt;p&gt;
-七、density field 到底是什么
-Poisson reconstruction 里经常说的 density 其实不是单一概念，至少有三种：
-7.1 采样密度 sampling density
-这是点云在表面上的点密度：
+$$&lt;/div&gt;&lt;h3 id=&#34;七density-field-到底是什么&#34;&gt;七、density field 到底是什么
+&lt;/h3&gt;&lt;p&gt;Poisson reconstruction 里经常说的 density 其实不是单一概念，至少有三种：&lt;/p&gt;
+&lt;h4 id=&#34;71-采样密度-sampling-density&#34;&gt;7.1 采样密度 sampling density
+&lt;/h4&gt;&lt;p&gt;在曲面上取点 $p$ 的一个小邻域 $U_p$。用落入邻域的样本数除以邻域的表面积，可估计 $p$ 处的采样密度：
 &lt;/p&gt;
 &lt;div&gt;$$
 \rho_{\text{sample}}(p)
 \approx
-\frac{#{p_s\text{ near }p}}{\text{local surface area}}.
+\frac{\#\{s:p_s\in U_p\}}{\operatorname{area}(U_p)}.
 $$&lt;/div&gt;&lt;p&gt;
 它用于估计每个点代表的面积：
 &lt;/p&gt;
@@ -6433,9 +6654,9 @@ a_s n_s K_s(x-p_s).
 }
 $$&lt;/div&gt;&lt;p&gt;
 其中 $a_s$ 是面积权重。
-这个权重非常重要，因为如果某个区域采样特别密，直接相加会让该区域在 Poisson 方程里被过度强调。
-7.2 支持密度 / confidence density
-这是 SurfaceTrimmer 常用的 density。
+这个权重非常重要，因为如果某个区域采样特别密，直接相加会让该区域在 Poisson 方程里被过度强调。&lt;/p&gt;
+&lt;h4 id=&#34;72-支持密度--confidence-density&#34;&gt;7.2 支持密度 / confidence density
+&lt;/h4&gt;&lt;p&gt;这是 SurfaceTrimmer 常用的 density。
 它表示：
 输出表面某个位置附近有多少输入点支持。
 定义可以是：
@@ -6454,9 +6675,9 @@ $x$：空间位置或输出网格顶点位置。
 构造 $V$ 时常用 $a_s\approx1/\rho_{\text{sample}}$；
 trimming 时常用 $\rho_{\text{conf}}$ 本身。
 一个是“面积补偿”，一个是“置信度判断”。
-不要把它们混成同一个量。
-7.3 screening 权重
-Screened Poisson 中的数据项：
+不要把它们混成同一个量。&lt;/p&gt;
+&lt;h4 id=&#34;73-screening-权重&#34;&gt;7.3 screening 权重
+&lt;/h4&gt;&lt;p&gt;Screened Poisson 中的数据项：
 &lt;/p&gt;
 &lt;div&gt;$$
 \lambda\sum_s\eta_s(\chi(p_s)-a_s)^2.
@@ -6475,9 +6696,9 @@ screening；
 颜色重建；
 trimming；
 八叉树 refinement。
-但它们的语义不完全一样。
-八、八叉树上的 density field 怎么构造
-设你有八叉树基函数：
+但它们的语义不完全一样。&lt;/p&gt;
+&lt;h3 id=&#34;八八叉树上的-density-field-怎么构造&#34;&gt;八、八叉树上的 density field 怎么构造
+&lt;/h3&gt;&lt;p&gt;设你有八叉树基函数：
 &lt;/p&gt;
 &lt;div&gt;$$
 {B_j}.
@@ -6502,9 +6723,9 @@ $$&lt;/div&gt;&lt;p&gt;
 D(x)=\sum_jD_jB_j(x).
 }
 $$&lt;/div&gt;&lt;p&gt;
-这就是一个八叉树上的平滑 density field。
-8.1 如果要 normalized density
-有时候还会同时累积权重：
+这就是一个八叉树上的平滑 density field。&lt;/p&gt;
+&lt;h4 id=&#34;81-如果要-normalized-density&#34;&gt;8.1 如果要 normalized density
+&lt;/h4&gt;&lt;p&gt;有时候还会同时累积权重：
 &lt;/p&gt;
 &lt;div&gt;$$
 W_j
@@ -6518,9 +6739,9 @@ D_j
 = \frac{\sum_s q_sB_j(p_s)}
 {\sum_s B_j(p_s)&amp;#43;\varepsilon}.
 $$&lt;/div&gt;&lt;p&gt;
-但用于 SurfaceTrimmer 时，通常更希望 density 反映“有多少点支持”，因此不一定要归一化到平均值。
-8.2 多分辨率 density
-八叉树上常见做法不是只在一个分辨率上 splat，而是在与点所在深度相关的尺度上 splat。
+但用于 SurfaceTrimmer 时，通常更希望 density 反映“有多少点支持”，因此不一定要归一化到平均值。&lt;/p&gt;
+&lt;h4 id=&#34;82-多分辨率-density&#34;&gt;8.2 多分辨率 density
+&lt;/h4&gt;&lt;p&gt;八叉树上常见做法不是只在一个分辨率上 splat，而是在与点所在深度相关的尺度上 splat。
 如果点 $p_s$ 位于深度 $d_s$，对应 cell size 为：
 &lt;/p&gt;
 &lt;div&gt;$$
@@ -6532,9 +6753,9 @@ $$&lt;/div&gt;&lt;p&gt;
 K_s(x)=h_s^{-2}K\left(\frac{x-p_s}{h_s}\right)
 $$&lt;/div&gt;&lt;p&gt;
 如果你估计的是表面采样密度，尺度归一化更接近 $h_s^{-2}$，因为点分布在二维表面上，而不是三维体积里。
-如果你只是需要一个相对 confidence，那么常数因子可以省略，只要阈值和它一致即可。
-九、density 如何参与 adaptive octree refinement
-常见策略是：
+如果你只是需要一个相对 confidence，那么常数因子可以省略，只要阈值和它一致即可。&lt;/p&gt;
+&lt;h3 id=&#34;九density-如何参与-adaptive-octree-refinement&#34;&gt;九、density 如何参与 adaptive octree refinement
+&lt;/h3&gt;&lt;p&gt;常见策略是：
 &lt;/p&gt;
 &lt;div&gt;$$
 \text{refine cell } c
@@ -6575,9 +6796,9 @@ $$&lt;/div&gt;&lt;p&gt;
 {\sum_{p_s\in c}1}
 \right|.
 $$&lt;/div&gt;&lt;p&gt;
-如果一个 cell 里的法向高度一致，这个值接近 0；如果法向变化很大，它会变大。
-十、SurfaceTrimmer 的本质
-Poisson reconstruction 通常会得到一个封闭等值面：
+如果一个 cell 里的法向高度一致，这个值接近 0；如果法向变化很大，它会变大。&lt;/p&gt;
+&lt;h3 id=&#34;十surfacetrimmer-的本质&#34;&gt;十、SurfaceTrimmer 的本质
+&lt;/h3&gt;&lt;p&gt;Poisson reconstruction 通常会得到一个封闭等值面：
 &lt;/p&gt;
 &lt;div&gt;$$
 S_h={x:\chi_h(x)=\gamma}.
@@ -6605,9 +6826,8 @@ $$&lt;/div&gt;&lt;p&gt;
 \quad\text{and}\quad
 D(x)\ge \tau.
 }
-$$&lt;/div&gt;&lt;p&gt;
-十一、SurfaceTrimmer 的输入通常是什么
-SurfaceTrimmer 不一定直接读八叉树。通常它拿到的是已经提取出的 mesh：
+$$&lt;/div&gt;&lt;h3 id=&#34;十一surfacetrimmer-的输入通常是什么&#34;&gt;十一、SurfaceTrimmer 的输入通常是什么
+&lt;/h3&gt;&lt;p&gt;SurfaceTrimmer 不一定直接读八叉树。通常它拿到的是已经提取出的 mesh：
 &lt;/p&gt;
 &lt;div&gt;$$
 M=(V,F).
@@ -6623,9 +6843,9 @@ normal；
 color；
 还可以输出：
 density/confidence value。
-SurfaceTrimmer 就用这个 per-vertex scalar 做裁剪。
-十二、SurfaceTrimmer 的三角形裁剪算法
-给定阈值：
+SurfaceTrimmer 就用这个 per-vertex scalar 做裁剪。&lt;/p&gt;
+&lt;h3 id=&#34;十二surfacetrimmer-的三角形裁剪算法&#34;&gt;十二、SurfaceTrimmer 的三角形裁剪算法
+&lt;/h3&gt;&lt;p&gt;给定阈值：
 &lt;/p&gt;
 &lt;div&gt;$$
 \tau.
@@ -6646,9 +6866,9 @@ $$&lt;/div&gt;&lt;p&gt;
 &lt;div&gt;$$
 s_i&amp;lt;0
 $$&lt;/div&gt;&lt;p&gt;
-说明顶点低密度。
-12.1 一个三角形的分类
-三角形有三个顶点：
+说明顶点低密度。&lt;/p&gt;
+&lt;h4 id=&#34;121-一个三角形的分类&#34;&gt;12.1 一个三角形的分类
+&lt;/h4&gt;&lt;p&gt;三角形有三个顶点：
 &lt;/p&gt;
 &lt;div&gt;$$
 v_0,v_1,v_2.
@@ -6737,9 +6957,8 @@ $$&lt;/div&gt;&lt;p&gt;
 &lt;/p&gt;
 &lt;div&gt;$$
 (v_0,q_{12},q_{02}).
-$$&lt;/div&gt;&lt;p&gt;
-12.2 其他属性也一起插值
-如果顶点有：
+$$&lt;/div&gt;&lt;h4 id=&#34;122-其他属性也一起插值&#34;&gt;12.2 其他属性也一起插值
+&lt;/h4&gt;&lt;p&gt;如果顶点有：
 normal；
 color；
 density；
@@ -6758,9 +6977,8 @@ normal 插值后需要 normalize：
 n_q
 = \frac{(1-t)n_i&amp;#43;tn_j}
 {|(1-t)n_i&amp;#43;tn_j|}.
-$$&lt;/div&gt;&lt;p&gt;
-十三、SurfaceTrimmer 本质上不是重新 Poisson 求解
-这一点很重要。
+$$&lt;/div&gt;&lt;h3 id=&#34;十三surfacetrimmer-本质上不是重新-poisson-求解&#34;&gt;十三、SurfaceTrimmer 本质上不是重新 Poisson 求解
+&lt;/h3&gt;&lt;p&gt;这一点很重要。
 SurfaceTrimmer 通常不是重新求：
 &lt;/p&gt;
 &lt;div&gt;$$
@@ -6778,9 +6996,9 @@ $$&lt;/div&gt;&lt;p&gt;
 删除低置信度补洞区域；
 从封闭 Poisson 结果中恢复开放扫描表面；
 移除 extrapolated caps；
-保留真实扫描覆盖区域。
-十四、density 阈值怎么选
-假设 density 值为 $D(v)$。
+保留真实扫描覆盖区域。&lt;/p&gt;
+&lt;h3 id=&#34;十四density-阈值怎么选&#34;&gt;十四、density 阈值怎么选
+&lt;/h3&gt;&lt;p&gt;假设 density 值为 $D(v)$。
 常见方法：
 方法 1：手动阈值
 选择：
@@ -6804,22 +7022,19 @@ $$&lt;/div&gt;&lt;p&gt;
 先用较低阈值裁剪，然后：
 删除小连通分量；
 删除面积过小的三角形区域；
-保留最大连通块。
-十五、density 与 color 的统一离散框架
-你可以把所有东西都写成同一个八叉树 FEM 框架：
-15.1 几何隐式函数
-&lt;/p&gt;
-&lt;div&gt;$$
+保留最大连通块。&lt;/p&gt;
+&lt;h3 id=&#34;十五density-与-color-的统一离散框架&#34;&gt;十五、density 与 color 的统一离散框架
+&lt;/h3&gt;&lt;p&gt;你可以把所有东西都写成同一个八叉树 FEM 框架：&lt;/p&gt;
+&lt;h4 id=&#34;151-几何隐式函数&#34;&gt;15.1 几何隐式函数
+&lt;/h4&gt;&lt;div&gt;$$
 \chi_h(x)=\sum_jx_jB_j(x).
 $$&lt;/div&gt;&lt;p&gt;
 解：
 &lt;/p&gt;
 &lt;div&gt;$$
 (A&amp;#43;\lambda C)x=b&amp;#43;\lambda d.
-$$&lt;/div&gt;&lt;p&gt;
-15.2 density field
-&lt;/p&gt;
-&lt;div&gt;$$
+$$&lt;/div&gt;&lt;h4 id=&#34;152-density-field&#34;&gt;15.2 density field
+&lt;/h4&gt;&lt;div&gt;$$
 D_h(x)=\sum_j\rho_jB_j(x).
 $$&lt;/div&gt;&lt;p&gt;
 累积：
@@ -6829,10 +7044,9 @@ $$&lt;/div&gt;&lt;p&gt;
 \mathrel{&amp;#43;}=
 q_sB_j(p_s).
 $$&lt;/div&gt;&lt;p&gt;
-通常不需要解 PDE。
-15.3 color numerator field
-&lt;/p&gt;
-&lt;div&gt;$$
+通常不需要解 PDE。&lt;/p&gt;
+&lt;h4 id=&#34;153-color-numerator-field&#34;&gt;15.3 color numerator field
+&lt;/h4&gt;&lt;div&gt;$$
 Q_h(x)=\sum_jq_jB_j(x),
 $$&lt;/div&gt;&lt;p&gt;
 &lt;/p&gt;
@@ -6846,9 +7060,9 @@ $$&lt;/div&gt;&lt;p&gt;
 &lt;div&gt;$$
 C_h(x)=\frac{Q_h(x)}{D_h(x)&amp;#43;\varepsilon}.
 $$&lt;/div&gt;&lt;p&gt;
-这是 splatting 版本。
-15.4 color PDE version
-也可以解：
+这是 splatting 版本。&lt;/p&gt;
+&lt;h4 id=&#34;154-color-pde-version&#34;&gt;15.4 color PDE version
+&lt;/h4&gt;&lt;p&gt;也可以解：
 &lt;/p&gt;
 &lt;div&gt;$$
 (\alpha A&amp;#43;\lambda C)y=\lambda d.
@@ -6865,9 +7079,8 @@ $$&lt;/div&gt;&lt;p&gt;
 d_i
 = \sum_s
 \omega_sa_sB_i(p_s).
-$$&lt;/div&gt;&lt;p&gt;
-十六、你写代码时可以这样组织
-Step 1：建树
+$$&lt;/div&gt;&lt;h3 id=&#34;十六你写代码时可以这样组织&#34;&gt;十六、你写代码时可以这样组织
+&lt;/h3&gt;&lt;p&gt;Step 1：建树
 根据点云位置、法向变化、密度建 adaptive octree。
 Step 2：构造 basis
 每个 octree node / grid node 对应一个基函数 $B_j$。
@@ -6902,7 +7115,7 @@ $$&lt;/div&gt;&lt;p&gt;
 &lt;/p&gt;
 &lt;div&gt;$$
 b_i
-= \int_\Omega V\cdot\nabla B_i,dx.
+= \int_\Omega V\cdot\nabla B_i\,dx.
 $$&lt;/div&gt;&lt;p&gt;
 实际可以直接 splat：
 &lt;/p&gt;
@@ -6917,7 +7130,7 @@ $$&lt;/div&gt;&lt;p&gt;
 b_i
 = \sum_{\text{cells }c}
 \int_c
-V\cdot\nabla B_i,dx.
+V\cdot\nabla B_i\,dx.
 $$&lt;/div&gt;&lt;p&gt;
 Step 5：screening
 &lt;/p&gt;
@@ -6998,17 +7211,17 @@ Step 10：Surface trimming
 D(v)\ge\tau
 $$&lt;/div&gt;&lt;p&gt;
 的区域。
-对跨阈值三角形做线性裁剪。
-十七、一个关键实现建议
-如果你的目标是尽快做出稳定版本，我建议顺序是：
+对跨阈值三角形做线性裁剪。&lt;/p&gt;
+&lt;h3 id=&#34;十七一个关键实现建议&#34;&gt;十七、一个关键实现建议
+&lt;/h3&gt;&lt;p&gt;如果你的目标是尽快做出稳定版本，我建议顺序是：
 先实现 geometry screened Poisson；
 再实现 density splatting；
 用 density 做 SurfaceTrimmer；
 最后实现颜色 normalized splatting；
 如果颜色噪声明显，再上颜色 PDE solve。
-也就是说，不建议一开始就把颜色也做成 PDE，因为 geometry 和 trimming 更核心。
-十八、最重要的总结
-Dirichlet：
+也就是说，不建议一开始就把颜色也做成 PDE，因为 geometry 和 trimming 更核心。&lt;/p&gt;
+&lt;h3 id=&#34;十八最重要的总结&#34;&gt;十八、最重要的总结
+&lt;/h3&gt;&lt;p&gt;Dirichlet：
 &lt;/p&gt;
 &lt;div&gt;$$
 \boxed{
@@ -7116,7 +7329,8 @@ $$&lt;/div&gt;</description>
 		data-flex-basis=&#34;384px&#34;
 	
 &gt;&lt;/p&gt;
-&lt;p&gt;对于多边形出现退化的情况，也就是   &lt;img src=&#34;../p/%E5%AF%B9%E4%BA%8E%E5%A4%9A%E8%BE%B9%E5%BD%A2%E4%B8%B4%E7%95%8C%E8%A7%92%E5%BA%A6%E7%9A%84%E5%88%A4%E6%96%AD/Untitled.png&#34;
+&lt;p&gt;下图给出边界折回时的一种退化情形。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;../p/%E5%AF%B9%E4%BA%8E%E5%A4%9A%E8%BE%B9%E5%BD%A2%E4%B8%B4%E7%95%8C%E8%A7%92%E5%BA%A6%E7%9A%84%E5%88%A4%E6%96%AD/Untitled.png&#34;
 	width=&#34;1152&#34;
 	height=&#34;720&#34;
 	srcset=&#34;../p/%E5%AF%B9%E4%BA%8E%E5%A4%9A%E8%BE%B9%E5%BD%A2%E4%B8%B4%E7%95%8C%E8%A7%92%E5%BA%A6%E7%9A%84%E5%88%A4%E6%96%AD/Untitled_hu_7f299fd68e22f17c.png 480w, ../p/%E5%AF%B9%E4%BA%8E%E5%A4%9A%E8%BE%B9%E5%BD%A2%E4%B8%B4%E7%95%8C%E8%A7%92%E5%BA%A6%E7%9A%84%E5%88%A4%E6%96%AD/Untitled_hu_df41341038796c02.png 1024w&#34;
@@ -7130,12 +7344,12 @@ $$&lt;/div&gt;</description>
 		data-flex-basis=&#34;384px&#34;
 	
 &gt;&lt;/p&gt;
-&lt;p&gt;也就是出现折叠的情况，上面折叠顶点的内角，一个是凸的0度，一个是凹的2pi。但是在计算中，由于无法确定方向，自然无法确定凸凹。
-此外在旋转指标定理中，这个折叠点的旋转角度是pi,但是方向（正负）无法确定。&lt;/p&gt;
+&lt;p&gt;从折叠的两侧趋近，内角的极限分别为 $0$ 和 $2\pi$。但是在计算中，由于无法确定方向，自然无法确定凸凹。
+此外在旋转指标定理中，折叠点的转角绝对值为 $\pi$，符号仍待确定。&lt;/p&gt;
 &lt;p&gt;而且还可能出现 多个这种临界情况。&lt;/p&gt;
-&lt;p&gt;这里我们先解决定向问题。对于这种不能确定$ pi $方向的情况，我们可以在计算旋转指标定理时，删除所有临界点（注意是删除，不是忽略），然后即可计算，最终结果是2pi * n,n是方向。&lt;/p&gt;
+&lt;p&gt;这里我们先解决定向问题。对于这种不能确定转角符号的情况，我们可以在计算旋转指标定理时，删除所有临界点（注意是删除，不是忽略），然后即可计算，闭合边界的有向转角之和为 $2\pi n$，其中 $n$ 为切向的旋转指标。&lt;/p&gt;
 &lt;p&gt;但此时只能解决定向问题，每个临界点方向仍未确定。&lt;/p&gt;
-&lt;p&gt;为了确定每个临界点的方向，我们只需要把所有其他临界点删除，此时只剩下一个临界点，由于所有的点旋转角度乘以方向之和是2pi*n, 这样就确定这个临界点的方向，其他临界点类似。&lt;/p&gt;
+&lt;p&gt;为了确定每个临界点的方向，我们只需要把所有其他临界点删除，此时只剩下一个临界点，由于各顶点的有向转角之和应为 $2\pi n$, 这样就确定这个临界点的方向，其他临界点类似。&lt;/p&gt;
 &lt;p&gt;确定好了方向，自然顶点的内角的凸凹也就确定了。&lt;/p&gt;
 &lt;p&gt;注意是删除临界点，而不是忽略临界点，因为删除意味者改变拓扑结构，
 忽略(continue)只是不让这个临界点参与计算&lt;/p&gt;
@@ -7237,25 +7451,29 @@ $$&lt;/div&gt;</description>
         <pubDate>Sat, 07 Mar 2026 11:31:27 +0800</pubDate>
         
         <guid>https://wujilingfeng.github.io/p/%E7%89%A9%E7%AB%9E%E5%A4%A9%E6%8B%A9/</guid>
-        <description>&lt;img src="https://wujilingfeng.github.io/p/%E7%89%A9%E7%AB%9E%E5%A4%A9%E6%8B%A9/liangu.jpg" alt="Featured image of post 物竞天择" /&gt;&lt;p&gt;在遗传算法（GA）中，使用混沌系统替代伪随机数生成器（PRNG）确实能通过其&lt;strong&gt;遍历性（Ergodicity）&lt;strong&gt;和&lt;/strong&gt;非重复性&lt;/strong&gt;提高全局搜索能力，避免早熟收    敛。&lt;/p&gt;
-&lt;p&gt;针对你提到的“计算耗时”和“分布概率无法调节”这两个痛点，我建议放弃传统的 Logistic 或 Tent 映射，转而采用以下两种方案：&lt;/p&gt;
+        <description>&lt;img src="https://wujilingfeng.github.io/p/%E7%89%A9%E7%AB%9E%E5%A4%A9%E6%8B%A9/liangu.jpg" alt="Featured image of post 物竞天择" /&gt;&lt;p&gt;在遗传算法（GA）中，使用混沌系统替代伪随机数生成器（PRNG）可以作为探索种群多样性的一种实验方法。有限精度下序列可能进入周期，搜索效果需要通过实验检验。&lt;/p&gt;
+&lt;p&gt;针对你提到的“计算耗时”和“分布概率无法调节”这两个痛点，我建议放弃传统的 Logistic 或 Tent 映射，转而采用以下几种方案：&lt;/p&gt;
 &lt;hr&gt;
 &lt;h3 id=&#34;方案一分段线性混沌映射-pwlcm--概率映射函数&#34;&gt;方案一：分段线性混沌映射 (PWLCM) + 概率映射函数
 &lt;/h3&gt;&lt;p&gt;&lt;strong&gt;优点：&lt;/strong&gt; 极速计算（仅需比较和加减除），且分布比 Logistic 更均匀。&lt;/p&gt;
-&lt;p&gt;PWLCM 的公式如下：
-$x_{n&amp;#43;1} = \begin{cases} x_n / p &amp;amp; 0 \le x_n &amp;lt; p \\ (x_n - p) / (0.5 - p) &amp;amp; p \le x_n &amp;lt; 0.5 \\ f(1 - x_n, p) &amp;amp; 0.5 \le x_n &amp;lt; 1 \end{cases}$&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;(注：  $p$ 是控制参数，通常取 0.3-0.7)&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;取 $0&amp;lt;p&amp;lt;1/2$，令 $v=\min(x_n,1-x_n)$。一种对称的分段线性映射为&lt;/p&gt;
+&lt;div&gt;$$
+x_{n&amp;#43;1}=
+\begin{cases}
+v/p,&amp;amp;0\le v&amp;lt;p,\\
+(v-p)/(1/2-p),&amp;amp;p\le v\le 1/2.
+\end{cases}
+$$&lt;/div&gt;&lt;p&gt;例如，取 $p=0.4$。折叠坐标 $v$ 也明确给出了 $x_n=1/2$ 处的取值。&lt;/p&gt;
 &lt;h4 id=&#34;如何调节概率分布&#34;&gt;如何调节概率分布？
-&lt;/h4&gt;&lt;p&gt;混沌系统生成的通常是均匀分布。如果你想让概率集中在 &lt;strong&gt;0.3 附近&lt;/strong&gt;，不应该去修改混沌函数本身（这会破坏混沌特性），而应该对生成的混沌值 $x$ 进行&lt;strong&gt;变换（Warping）&lt;/strong&gt;。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;推荐方法：Beta 分布映射 (Power Transform)&lt;/strong&gt;
-如果你想要在 $x=0.3$ 附近概率最高，可以使用一个简单的多项式来“挤压”数值空间：&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;生成混沌值 $u \in [0, 1]$。&lt;/li&gt;
-&lt;li&gt;使用偏移变换：$y = u^a$。&lt;/li&gt;
-&lt;li&gt;或者使用更精准的&lt;strong&gt;三角形映射&lt;/strong&gt;或&lt;strong&gt;S型曲线&lt;/strong&gt;：
-$y = 0.3 &amp;#43; (u - 0.5) \cdot |u - 0.5|^k$
-（当 $k &amp;gt; 0$ 时，数值会向 0.3 或中心靠拢，调节 $k$ 即可控制集中程度）。&lt;/li&gt;
-&lt;/ol&gt;
+&lt;/h4&gt;&lt;p&gt;以下假设输入 $u$ 在 $[0,1]$ 上近似均匀。如果你想让概率集中在 &lt;strong&gt;0.3 附近&lt;/strong&gt;，不应该去修改混沌函数本身（这会破坏混沌特性），而应该对生成的混沌值 $x$ 进行&lt;strong&gt;变换（Warping）&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;用幂变换调节集中程度。&lt;/strong&gt; 取目标位置 $m=0.3$ 和指数 $a&amp;gt;1$，分别缩放中点两侧的距离：&lt;/p&gt;
+&lt;div&gt;$$
+y=
+\begin{cases}
+m-m(1-2u)^a, &amp;amp; 0\le u\le 1/2,\\
+m&amp;#43;(1-m)(2u-1)^a, &amp;amp; 1/2&amp;lt;u\le1.
+\end{cases}
+$$&lt;/div&gt;&lt;p&gt;该映射把 $0,1/2,1$ 分别映到 $0,m,1$。增大 $a$ 会让更多样本集中在 $m$ 附近。&lt;/p&gt;
 &lt;hr&gt;
 &lt;h3 id=&#34;方案二正弦功率映射-sinusoidal-pow-map&#34;&gt;方案二：正弦功率映射 (Sinusoidal-Pow Map)
 &lt;/h3&gt;&lt;p&gt;如果你嫌 PWLCM 逻辑分支多，可以使用改进的复合混沌：
@@ -7264,19 +7482,11 @@ $x_{n&amp;#43;1} = \sin(\pi \cdot r \cdot (x_n^k &amp;#43; \text{offset}))$
 &lt;p&gt;但为了性能，&lt;strong&gt;最工业级的做法&lt;/strong&gt;是：
 &lt;strong&gt;“混沌序列 + 查表法/形状函数”&lt;/strong&gt;&lt;/p&gt;
 &lt;hr&gt;
-&lt;h3 id=&#34;方案三极致性能线性同余混沌-lcg-like-chaos--偏置函数&#34;&gt;方案三：极致性能——线性同余混沌 (LCG-like Chaos) + 偏置函数
+&lt;h3 id=&#34;方案三xorshift-随机数与分布变换&#34;&gt;方案三：Xorshift 随机数与分布变换
 &lt;/h3&gt;&lt;p&gt;这是目前很多高性能遗传算法的选择：&lt;/p&gt;
 &lt;ol&gt;
-&lt;li&gt;&lt;strong&gt;快速混沌源：&lt;/strong&gt; 使用 &lt;strong&gt;Xorshift&lt;/strong&gt; 算法（比 Logistic 快 100 倍）产生一个基础随机位流。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;分布塑造（Shaping）：&lt;/strong&gt;
-你想让 0.3 附近概率高，这在数学上对应&lt;strong&gt;概率密度函数 (PDF)&lt;/strong&gt; 的调节。最快的方法是使用&lt;strong&gt;三个随机数求平均/加权&lt;/strong&gt;。
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;想让分布靠近 0.3：&lt;/strong&gt;
-令 $u1, u2, u3$ 为混沌函数生成的 [0, 1] 之间的值。
-$MutationValue = (u1 \cdot 0.1 &amp;#43; u2 \cdot 0.2 &amp;#43; u3 \cdot 0.6)$
-通过调整系数，你可以极其快速地改变“重心”。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;生成随机数。&lt;/strong&gt; 使用 Xorshift 产生伪随机位流，再将输出映射到 $[0,1]$。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;调节分布。&lt;/strong&gt; 若希望样本集中于 $0.3$ 附近，可对上述输入使用前面的分段幂变换。若将多个近似独立的均匀样本取加权平均，且非负权重之和为 1，均值仍是 $0.5$；调整权重只会改变离散程度。&lt;/li&gt;
 &lt;/ol&gt;
 &lt;hr&gt;
 &lt;h3 id=&#34;核心建议不要直接把混沌值当变异步长&#34;&gt;核心建议：不要直接把混沌值当变异步长
@@ -7288,32 +7498,26 @@ $MutationValue = (u1 \cdot 0.1 &amp;#43; u2 \cdot 0.2 &amp;#43; u3 \cdot 0.6)$
 &lt;p&gt;&lt;strong&gt;一个能手动调节 0.3 概率分布的简单代码逻辑 (C++/Python 伪代码)：&lt;/strong&gt;&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#abb2bf;background-color:#282c34;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;
 &lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#abb2bf;background-color:#282c34;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f&#34;&gt; 1
-&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f&#34;&gt; 2
-&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f&#34;&gt; 3
-&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f&#34;&gt; 4
-&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f&#34;&gt; 5
-&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f&#34;&gt; 6
-&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f&#34;&gt; 7
-&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f&#34;&gt; 8
-&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f&#34;&gt; 9
-&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f&#34;&gt;10
-&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f&#34;&gt;11
-&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f&#34;&gt;12
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#abb2bf;background-color:#282c34;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f&#34;&gt;1
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f&#34;&gt;2
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f&#34;&gt;3
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f&#34;&gt;4
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f&#34;&gt;5
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f&#34;&gt;6
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f&#34;&gt;7
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f&#34;&gt;8
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f&#34;&gt;9
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#abb2bf;background-color:#282c34;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#7f848e&#34;&gt;# 1. 产生基础混沌值 (PWLCM)&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#c678dd&#34;&gt;def&lt;/span&gt; &lt;span style=&#34;color:#61afef;font-weight:bold&#34;&gt;get_chaos&lt;/span&gt;():
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#7f848e&#34;&gt;# 极简实现，p=0.4&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#c678dd&#34;&gt;if&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;x&lt;/span&gt; &lt;span style=&#34;color:#56b6c2&#34;&gt;&amp;lt;&lt;/span&gt; &lt;span style=&#34;color:#d19a66&#34;&gt;0.4&lt;/span&gt;: &lt;span style=&#34;color:#e06c75&#34;&gt;x&lt;/span&gt; &lt;span style=&#34;color:#56b6c2&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;x&lt;/span&gt; &lt;span style=&#34;color:#56b6c2&#34;&gt;/&lt;/span&gt; &lt;span style=&#34;color:#d19a66&#34;&gt;0.4&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#c678dd&#34;&gt;else&lt;/span&gt;: &lt;span style=&#34;color:#e06c75&#34;&gt;x&lt;/span&gt; &lt;span style=&#34;color:#56b6c2&#34;&gt;=&lt;/span&gt; (&lt;span style=&#34;color:#d19a66&#34;&gt;1&lt;/span&gt;&lt;span style=&#34;color:#56b6c2&#34;&gt;-&lt;/span&gt;&lt;span style=&#34;color:#e06c75&#34;&gt;x&lt;/span&gt;) &lt;span style=&#34;color:#56b6c2&#34;&gt;/&lt;/span&gt; (&lt;span style=&#34;color:#d19a66&#34;&gt;1&lt;/span&gt;&lt;span style=&#34;color:#56b6c2&#34;&gt;-&lt;/span&gt;&lt;span style=&#34;color:#d19a66&#34;&gt;0.4&lt;/span&gt;)
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#c678dd&#34;&gt;return&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;x&lt;/span&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#abb2bf;background-color:#282c34;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#c678dd&#34;&gt;def&lt;/span&gt; &lt;span style=&#34;color:#61afef;font-weight:bold&#34;&gt;get_chaos&lt;/span&gt;(&lt;span style=&#34;color:#e06c75&#34;&gt;x&lt;/span&gt;, &lt;span style=&#34;color:#e06c75&#34;&gt;p&lt;/span&gt;&lt;span style=&#34;color:#56b6c2&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#d19a66&#34;&gt;0.4&lt;/span&gt;):
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#e06c75&#34;&gt;v&lt;/span&gt; &lt;span style=&#34;color:#56b6c2&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#e5c07b&#34;&gt;min&lt;/span&gt;(&lt;span style=&#34;color:#e06c75&#34;&gt;x&lt;/span&gt;, &lt;span style=&#34;color:#d19a66&#34;&gt;1&lt;/span&gt; &lt;span style=&#34;color:#56b6c2&#34;&gt;-&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;x&lt;/span&gt;)
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#c678dd&#34;&gt;return&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;v&lt;/span&gt; &lt;span style=&#34;color:#56b6c2&#34;&gt;/&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;p&lt;/span&gt; &lt;span style=&#34;color:#c678dd&#34;&gt;if&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;v&lt;/span&gt; &lt;span style=&#34;color:#56b6c2&#34;&gt;&amp;lt;&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;p&lt;/span&gt; &lt;span style=&#34;color:#c678dd&#34;&gt;else&lt;/span&gt; (&lt;span style=&#34;color:#e06c75&#34;&gt;v&lt;/span&gt; &lt;span style=&#34;color:#56b6c2&#34;&gt;-&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;p&lt;/span&gt;) &lt;span style=&#34;color:#56b6c2&#34;&gt;/&lt;/span&gt; (&lt;span style=&#34;color:#d19a66&#34;&gt;0.5&lt;/span&gt; &lt;span style=&#34;color:#56b6c2&#34;&gt;-&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;p&lt;/span&gt;)
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#7f848e&#34;&gt;# 2. 概率分布调节 (关键！)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#c678dd&#34;&gt;def&lt;/span&gt; &lt;span style=&#34;color:#61afef;font-weight:bold&#34;&gt;shape_distribution&lt;/span&gt;(&lt;span style=&#34;color:#e06c75&#34;&gt;u&lt;/span&gt;, &lt;span style=&#34;color:#e06c75&#34;&gt;target&lt;/span&gt;&lt;span style=&#34;color:#56b6c2&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#d19a66&#34;&gt;0.3&lt;/span&gt;, &lt;span style=&#34;color:#e06c75&#34;&gt;strength&lt;/span&gt;&lt;span style=&#34;color:#56b6c2&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#d19a66&#34;&gt;2.0&lt;/span&gt;):
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#7f848e&#34;&gt;# 使用简单的偏向函数：y = u^strength&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#7f848e&#34;&gt;# 如果想让概率集中在 target 附近，可以使用：&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#c678dd&#34;&gt;return&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;target&lt;/span&gt; &lt;span style=&#34;color:#56b6c2&#34;&gt;+&lt;/span&gt; (&lt;span style=&#34;color:#e06c75&#34;&gt;u&lt;/span&gt; &lt;span style=&#34;color:#56b6c2&#34;&gt;-&lt;/span&gt; &lt;span style=&#34;color:#d19a66&#34;&gt;0.5&lt;/span&gt;) &lt;span style=&#34;color:#56b6c2&#34;&gt;*&lt;/span&gt; (&lt;span style=&#34;color:#e5c07b&#34;&gt;abs&lt;/span&gt;(&lt;span style=&#34;color:#e06c75&#34;&gt;u&lt;/span&gt; &lt;span style=&#34;color:#56b6c2&#34;&gt;-&lt;/span&gt; &lt;span style=&#34;color:#d19a66&#34;&gt;0.5&lt;/span&gt;) &lt;span style=&#34;color:#56b6c2&#34;&gt;**&lt;/span&gt; (&lt;span style=&#34;color:#d19a66&#34;&gt;1&lt;/span&gt;&lt;span style=&#34;color:#56b6c2&#34;&gt;/&lt;/span&gt;&lt;span style=&#34;color:#e06c75&#34;&gt;strength&lt;/span&gt;))
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#c678dd&#34;&gt;if&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;u&lt;/span&gt; &lt;span style=&#34;color:#56b6c2&#34;&gt;&amp;lt;=&lt;/span&gt; &lt;span style=&#34;color:#d19a66&#34;&gt;0.5&lt;/span&gt;:
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        &lt;span style=&#34;color:#c678dd&#34;&gt;return&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;target&lt;/span&gt; &lt;span style=&#34;color:#56b6c2&#34;&gt;*&lt;/span&gt; (&lt;span style=&#34;color:#d19a66&#34;&gt;1&lt;/span&gt; &lt;span style=&#34;color:#56b6c2&#34;&gt;-&lt;/span&gt; (&lt;span style=&#34;color:#d19a66&#34;&gt;1&lt;/span&gt; &lt;span style=&#34;color:#56b6c2&#34;&gt;-&lt;/span&gt; &lt;span style=&#34;color:#d19a66&#34;&gt;2&lt;/span&gt; &lt;span style=&#34;color:#56b6c2&#34;&gt;*&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;u&lt;/span&gt;) &lt;span style=&#34;color:#56b6c2&#34;&gt;**&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;strength&lt;/span&gt;)
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#c678dd&#34;&gt;return&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;target&lt;/span&gt; &lt;span style=&#34;color:#56b6c2&#34;&gt;+&lt;/span&gt; (&lt;span style=&#34;color:#d19a66&#34;&gt;1&lt;/span&gt; &lt;span style=&#34;color:#56b6c2&#34;&gt;-&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;target&lt;/span&gt;) &lt;span style=&#34;color:#56b6c2&#34;&gt;*&lt;/span&gt; (&lt;span style=&#34;color:#d19a66&#34;&gt;2&lt;/span&gt; &lt;span style=&#34;color:#56b6c2&#34;&gt;*&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;u&lt;/span&gt; &lt;span style=&#34;color:#56b6c2&#34;&gt;-&lt;/span&gt; &lt;span style=&#34;color:#d19a66&#34;&gt;1&lt;/span&gt;) &lt;span style=&#34;color:#56b6c2&#34;&gt;**&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;strength&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;h3 id=&#34;总结建议&#34;&gt;总结建议
@@ -7321,8 +7525,8 @@ $MutationValue = (u1 \cdot 0.1 &amp;#43; u2 \cdot 0.2 &amp;#43; u3 \cdot 0.6)$
 &lt;li&gt;&lt;strong&gt;性能：&lt;/strong&gt; 放弃 Logistic，改用 &lt;strong&gt;PWLCM&lt;/strong&gt; 或 &lt;strong&gt;Xorshift&lt;/strong&gt;。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;分布控制：&lt;/strong&gt; 不要修改混沌方程，而是对输出值 $x$ 做一次 &lt;strong&gt;幂函数变换&lt;/strong&gt; 或 &lt;strong&gt;分段线性插值&lt;/strong&gt;。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;针对 0.3 的需求：&lt;/strong&gt;
-使用映射：$f(x) = x^k$。如果 $k &amp;gt; 1$，分布偏向 0；如果 $k &amp;lt; 1$，分布偏向 1。
-或者最简单的：$Result = (Chaos1 &amp;#43; Chaos2 &amp;#43; 0.3) / 3$，根据大数定律，结果会迅速向 0.3 附近的中间值靠拢，且计算量极小。&lt;/li&gt;
+若要将样本集中在 $0.3$ 附近，可取分段幂变换的目标值 $m=0.3$。单纯使用 $u^k$ 会把均匀样本偏向端点，不能指定区间内部的峰值。
+也可以从一批样本画出直方图，直接检查目标位置附近的实际集中程度。&lt;/li&gt;
 &lt;/ol&gt;
 &lt;p&gt;你目前的计算耗时大，大概率是因为在循环中频繁调用了 &lt;code&gt;sin&lt;/code&gt;, &lt;code&gt;log&lt;/code&gt; 等超越函数，改用&lt;strong&gt;移位运算&lt;/strong&gt;或&lt;strong&gt;简单的乘除法&lt;/strong&gt;构成的混沌系统，速度会提升几个数量级。&lt;/p&gt;
 &lt;h3 id=&#34;一种完备模型&#34;&gt;一种完备模型
@@ -7358,21 +7562,25 @@ $MutationValue = (u1 \cdot 0.1 &amp;#43; u2 \cdot 0.2 &amp;#43; u3 \cdot 0.6)$
         
         <guid>https://wujilingfeng.github.io/p/%E5%B8%A6%E7%BA%A6%E6%9D%9F%E7%9A%84%E5%87%B8%E4%BC%98%E5%8C%96/</guid>
         <description>&lt;img src="https://wujilingfeng.github.io/p/%E5%B8%A6%E7%BA%A6%E6%9D%9F%E7%9A%84%E5%87%B8%E4%BC%98%E5%8C%96/wanxia.png" alt="Featured image of post 带约束的凸优化" /&gt;&lt;h4 id=&#34;带不等式约束的梯度下降法&#34;&gt;带不等式约束的梯度下降法
-&lt;/h4&gt;&lt;p&gt;$\min_{x}f\left(x\right)$ $st.Ax\le b$&lt;/p&gt;
-&lt;p&gt;现假设$x_0$是满足不等式约束的点，按照梯度下降法它的梯度是$df\left(x_0\right)$,步长是$\alpha$。&lt;/p&gt;
-&lt;p&gt;检查$x_1=x&amp;#43;\alpha d f\left(x_0\right)$时，$Ax_1\le b$是否成立，如果不满足减小$\alpha$，令$\alpha_1$是0与$\alpha$之间 满足不等式约束的最大值。&lt;/p&gt;
-&lt;p&gt;那么此时$x_1=x&amp;#43;\alpha_1 df\left(x_0\right)$, 对于某些不等式约束刚好满足等式，找到那些满足等式需求的约束$A_{block}x_1= b_{block}$,  此时梯度方向对这些约束形成的空间进行投影，得到$\overline{df\left(x_0\right)}$, (也所谓投影也就是$A_{block} df\left(x_0\right)=A_{block}A^T_{block}\lambda$,且$\overline{df\left(x_0\right)}=A^T_{block}\lambda$) .&lt;/p&gt;
-&lt;p&gt;此时再令 $\alpha_2= \alpha -\alpha_1,x2=x_1&amp;#43;\alpha_2 \overline{d f \left(x_0\right)}$&lt;/p&gt;
-&lt;p&gt;检查$x_2$是否满足约束$Ax_2\le b$,  如果不满足，缩小$\alpha_2$, 取0和$\alpha_2$之间满足不等式约束的最大值，记为$\alpha_3$,此时$x_3=x_2&amp;#43;\alpha_3 \overline{df\left(x_0\right)}$ 就是一次梯度下降法的完整过程。继续下一次梯度下降。&lt;/p&gt;
-&lt;h4 id=&#34;带不等式和等式约束的梯度下降法&#34;&gt;带不等式和等式约束的梯度下降法
-&lt;/h4&gt;&lt;ul&gt;
-&lt;li&gt;
-&lt;p&gt;方法一，把等式消除，也就是利用等式消除变量个数，也就是用自由变量代替里面其他变量&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;方法二，对于上面的的带不等式约束的算法里面的$df\left(x_0\right)$和$\overline{df\left(x_0\right)}$也同时做等式空间投影即可。&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
+&lt;/h4&gt;&lt;p&gt;考虑可微凸函数 $f$ 的最小化问题：&lt;/p&gt;
+&lt;div&gt;$$
+\min_x f(x) \qquad \text{满足 } Ax\le b.
+$$&lt;/div&gt;&lt;p&gt;从可行点 $x_0$ 出发，记负梯度为 $g=-\nabla f(x_0)$。在可行域内部可以沿 $g$ 试探一步；在边界上，方向还须满足所有紧约束的一阶条件。设 $a_i^T$ 为 $A$ 的第 $i$ 行，$I=\{i:a_i^Tx_0=b_i\}$。将 $g$ 投影到可行方向锥，即求&lt;/p&gt;
+&lt;div&gt;$$
+\min_d \tfrac12\|d-g\|^2
+\qquad \text{满足 }a_i^T d\le0\quad(i\in I).
+$$&lt;/div&gt;&lt;p&gt;若沿某个面移动，记投影后仍取等号的行为 $A_W$。投影方向与所去掉的法向分量分别满足&lt;/p&gt;
+&lt;div&gt;$$
+d=g-A_W^T\lambda,\qquad A_Wd=0,\qquad
+A_W A_W^T\lambda=A_Wg.
+$$&lt;/div&gt;&lt;p&gt;不等式行的乘子须非负，其余紧约束仍须满足 $a_i^Td\le0$。这样，允许向可行域内部移动的约束可以释放。若 $d=0$，则当前点已满足一阶最优条件；对凸目标，这也是全局最优条件。&lt;/p&gt;
+&lt;p&gt;给定试探步长 $\alpha&amp;gt;0$，每个满足 $a_i^Td&amp;gt;0$ 的约束给出一个步长上界。为保持可行，应取&lt;/p&gt;
+&lt;div&gt;$$
+0&amp;lt;t\le \min\!\left(\alpha,
+\min_{i:\,a_i^T d&amp;gt;0}\frac{b_i-a_i^T x_0}{a_i^T d}\right).
+$$&lt;/div&gt;&lt;p&gt;若内层集合为空，就只用 $\alpha$ 作为上界。在此范围内用线搜索选择使目标下降的步长，更新 $x_1=x_0&amp;#43;td$，再重新计算梯度与紧约束。&lt;/p&gt;
+&lt;h4 id=&#34;同时有等式约束时&#34;&gt;同时有等式约束时
+&lt;/h4&gt;&lt;p&gt;若还要求 $Ex=h$，可用自由变量参数化该仿射空间，消去等式约束。也可从满足等式的点出发，在上述方向投影中同时加入 $Ed=0$。这样每次更新都会保持 $Ex=h$。&lt;/p&gt;
 </description>
         </item>
         <item>
@@ -7382,16 +7590,17 @@ $MutationValue = (u1 \cdot 0.1 &amp;#43; u2 \cdot 0.2 &amp;#43; u3 \cdot 0.6)$
         
         <guid>https://wujilingfeng.github.io/p/%E4%B8%8D%E7%AD%89%E5%BC%8F%E7%BA%A6%E6%9D%9F/</guid>
         <description>&lt;img src="https://wujilingfeng.github.io/p/%E4%B8%8D%E7%AD%89%E5%BC%8F%E7%BA%A6%E6%9D%9F/jiuwei.png" alt="Featured image of post 不等式约束" /&gt;&lt;h4 id=&#34;如何求解不等式约束是否有解&#34;&gt;如何求解不等式约束是否有解
-&lt;/h4&gt;&lt;p&gt;有如下不等式约束n个$a_ix&amp;gt; \left(=\right)b_i$,(每个既可以是&amp;gt;，也可以是$\ge$),想要知道它是否有解。&lt;/p&gt;
-&lt;p&gt;把上述不等式约束写为$Ax&amp;gt;\left(=\right)B$,则令$\lambda_i \ge 0,i\in 0..(n-1)$ , $A^T\lambda=0$,  $\max_{\lambda} B^T\lambda$&lt;/p&gt;
-&lt;p&gt;则不等式是否有解等价于 $0&amp;gt;\left(=\right) \max_{\lambda} B^T\lambda $是否恒成立。&lt;/p&gt;
-&lt;p&gt;如果$\max_{\lambda} B^T\lambda$ 是大于0的数，则无解。&lt;/p&gt;
-&lt;p&gt;如果 $\max_{\lambda} B^T\lambda$等于0，则看是否是$&amp;gt;$还是$\ge$, 前者无解，后者有解。至于到底是$&amp;gt;$ 还是$\ge$,那就要看那些$\lambda_i&amp;gt;0$的不等式了，如果那些$\lambda_i&amp;gt;0$的不等式有一个是$&amp;gt;$，那么判断的就是$0&amp;gt; \max_{\lambda} B^T\lambda$,否则就是$0 \ge \max_{\lambda} B^T\lambda$&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;设第 $i$ 行的系数为 $a_i^T$，右端为 $b_i$。允许部分约束为 $a_i^Tx&amp;gt;b_i$，其余为 $a_i^Tx\ge b_i$。记严格约束的下标集合为 $S$。&lt;/p&gt;
+&lt;p&gt;考察满足 $\lambda\ge0$ 且 $A^T\lambda=0$ 的乘子。若原系统有解，把各行乘以 $\lambda_i$ 后求和，必有 $b^T\lambda\le0$。若某个严格约束的乘子为正，还必须有 $b^T\lambda&amp;lt;0$。反过来，线性不等式的择一定理保证，只要系统无解，就存在违反上述条件的乘子。因此以下两种情况都能证明无解：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;$b^T\lambda&amp;gt;0$；&lt;/li&gt;
+&lt;li&gt;$b^T\lambda=0$ 且 $\sum_{i\in S}\lambda_i&amp;gt;0$。&lt;/li&gt;
+&lt;/ul&gt;
 &lt;h4 id=&#34;具体算法&#34;&gt;具体算法
-&lt;/h4&gt;&lt;p&gt;只需要把$A^T\lambda =0$ 求解为$\lambda=A_b\lambda_{re}&amp;#43;b$, 其中$\lambda_{re}$是自由变量，然后代入$\max_{\lambda} B^T\lambda$,即可。&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;非零乘子可按比例归一化为 $\sum_i\lambda_i=1$。在这个条件及 $\lambda\ge0,\ A^T\lambda=0$ 下，先最大化 $b^T\lambda$。若乘子集合为空或最大值小于零，原系统有解；若最大值大于零，原系统无解。若最大值为零，再在达到零的乘子中最大化 $\sum_{i\in S}\lambda_i$。第二次的最大值为正时无解，为零时有解。&lt;/p&gt;
 &lt;h4 id=&#34;不等式减少变量的手段&#34;&gt;不等式减少变量的手段
 &lt;/h4&gt;&lt;p&gt;假设齐次不等式约束中有一个齐次的不等式约束$a_ix &amp;gt;0$ ,那么可以直接令$a_ix=1$,因为这是言而易见，如果存在解，那么这个等式约束也是成立的。所以根据这个等式可以减少一个变量。如果是$a_ix\ge 0$,那么就可以分类讨论，分别令$a_ix=0$和$a_ix=1$,即可完成减少变量。&lt;/p&gt;
-&lt;p&gt;任何非齐次不等式约束都可以通过坐标变换转化为齐次不等式，，如$Ax&amp;#43;b&amp;gt;0$ ,那么存在$A^`y&amp;gt;0$ 。&lt;/p&gt;
+&lt;p&gt;非齐次系统也可以用增广变量齐次化。例如，令 $y=(z,t)$ 并要求 $t&amp;gt;0$，则 $Ax&amp;#43;b&amp;gt;0$ 等价于存在 $y$ 使 $Az&amp;#43;bt&amp;gt;0$。从后一个系统的解可取回 $x=z/t$。&lt;/p&gt;
 </description>
         </item>
         <item>
@@ -7400,19 +7609,17 @@ $MutationValue = (u1 \cdot 0.1 &amp;#43; u2 \cdot 0.2 &amp;#43; u3 \cdot 0.6)$
         <pubDate>Thu, 29 Jan 2026 09:25:51 +0800</pubDate>
         
         <guid>https://wujilingfeng.github.io/p/%E5%90%91%E9%87%8F%E6%95%B0/</guid>
-        <description>&lt;img src="https://wujilingfeng.github.io/p/%E5%90%91%E9%87%8F%E6%95%B0/yangtai.png" alt="Featured image of post 向量数" /&gt;&lt;p&gt;下面介绍一种向量进制的数据表示方式。比如N向量数，设集合为$B$是自然数的集合，那么N向量空间设为$C=B .. \times B$,也就是C中元素表示为$\left(t_0.. t_{N-1}\right) \in C$,  那么M深度的N向量数表示$D={s_0..s_m}$  其中$s_l\in C$，&lt;/p&gt;
-&lt;p&gt;。&lt;/p&gt;
-&lt;p&gt;对于任意的M深度N向量数$d\in D,d=s_0..s_m$都有$0..0s_0..s_m$,其中0表示$\left(0,0,0 \right)$, 和d都不相等，因为表示的深度不一样。&lt;/p&gt;
-&lt;p&gt;现在定义进制的等价关系，对于给定的正整数P。&lt;/p&gt;
-&lt;p&gt;对于 $d\in D,d=s_0..s_m$，都有$d=s_0..\alpha_i\left(s_{l&amp;#43;1}\right)\beta_i\left(s_l\right)..s_m$, 其中$\alpha_i$表示对向量的第i个分量加1，$\beta_i$表示对向量的第i个分量减P。&lt;/p&gt;
-&lt;p&gt;满足上面定义的等价关系叫M深度N向量P进制数。&lt;/p&gt;
+        <description>&lt;img src="https://wujilingfeng.github.io/p/%E5%90%91%E9%87%8F%E6%95%B0/yangtai.png" alt="Featured image of post 向量数" /&gt;&lt;p&gt;设 $N\ge1$，每一位都是一个 $N$ 维向量。取数字分量属于非负整数集 $B=\{0,1,2,\ldots\}$，则一位数字的取值空间为 $C=B^N$。深度为 $M$ 的表示是一个有序序列 $(s_{M-1},\ldots,s_0)\in C^M$，其中 $s_0$ 是最低位。添加一个前导零向量会增加序列的深度。&lt;/p&gt;
+&lt;p&gt;给定基数 $P\ge2$，可以对每个分量独立进位。若 $s_l$ 的第 $i$ 个分量至少为 $P$，则在这一分量上从第 $l$ 位减去 $P$，同时在第 $l&amp;#43;1$ 位加一。这保持向量值 $\sum_{l=0}^{M-1} P^l s_l$ 不变。各分量都落在 $\{0,\ldots,P-1\}$ 时，就得到了通常的 $P$ 进制数字。&lt;/p&gt;
 &lt;p&gt;八叉树的节点和根节点的关系（或者路径）都可以用3向量2进制数表示，它的邻接关系也一目了然（通过在每个向量的x,y,z位置加减，就能得到该x,y,z方向的邻接元素）。&lt;/p&gt;
 &lt;p&gt;在zig语言中直接用&lt;code&gt;ArrayList([3]u1)&lt;/code&gt;表示。&lt;/p&gt;
 &lt;p&gt;这样我完全不用像传统方式表示八叉树，也就是有parent和children指针，我完全可以申请一块内存即可,&lt;code&gt;const Oc_Node=struct{ArrayList([3]u1),isize};constr Octree=struct{octree:ArrayList(Oc_Node),octree_prop:ArrayList(T)}&lt;/code&gt;,其中usize是指向Octree_Prop的索引，如果没有属性值，置为-1。&lt;/p&gt;
 &lt;p&gt;一般为了提高效率，节省内存，令&lt;code&gt;const Oc_Node=struct{[M][3]u1,isize}&lt;/code&gt;;&lt;/p&gt;
 &lt;p&gt;如果要计算M深度N向量的id，可以按照P进制进行排列计算数值，但是该数值对于同一层深度的向量数具有唯一性，不同深度时id可能重复，因为上述表示法对于$0s$和$s$不具有唯一性。&lt;/p&gt;
-&lt;p&gt;如果想让M深度N向量数在不同深度都有唯一id表示，可以在上述表示法基础上加上,$TotalNodes(M-1) = 1 &amp;#43; P^N &amp;#43; (P^N)^2 &amp;#43; ... &amp;#43; (P^N)^(M-1)$&lt;/p&gt;
-&lt;h4 id=&#34;小数进制分数进制&#34;&gt;小数进制（分数进制）
+&lt;p&gt;若要区分不同深度，可在层内编号上加上较浅各层的节点总数。根的深度记为 0，则深度 $M$ 的偏移量为&lt;/p&gt;
+&lt;div&gt;$$
+\operatorname{offset}(M)=\sum_{j=0}^{M-1}(P^N)^j.
+$$&lt;/div&gt;&lt;h4 id=&#34;小数进制分数进制&#34;&gt;小数进制（分数进制）
 &lt;/h4&gt;&lt;p&gt;对于小数来说，它不仅满足进制的性质（低位满数向前进一），而且还满足其后加多少0都相等。&lt;/p&gt;
 &lt;p&gt;小数的进制形式是$1,\frac{1}{10},\frac{1}{10^2}...$,&lt;/p&gt;
 &lt;p&gt;八叉树体素的每个方向都是二叉树，每个xyz方向的位置是$\frac{1}{2}$进制的.,也就是八叉树节点的坐标值是1 ,(1/2)&amp;hellip; (1/2^depth)&lt;/p&gt;
@@ -7424,13 +7631,16 @@ $MutationValue = (u1 \cdot 0.1 &amp;#43; u2 \cdot 0.2 &amp;#43; u3 \cdot 0.6)$
         <pubDate>Sat, 24 Jan 2026 11:45:01 +0800</pubDate>
         
         <guid>https://wujilingfeng.github.io/p/b%E6%A0%B7%E6%9D%A1%E6%9B%B2%E7%BA%BF/</guid>
-        <description>&lt;img src="https://wujilingfeng.github.io/p/b%E6%A0%B7%E6%9D%A1%E6%9B%B2%E7%BA%BF/wuyun.png" alt="Featured image of post B样条曲线" /&gt;&lt;p&gt;在可信度增加的实数函数模型中，有这样的计算公式$\frac{e^{px}-1}{e^{p}-1}$, 它把[0,1]映射为[0,1],且随p的正负变化凹凸变化。如果想改为[-1,1]到[-1,1]的映射，直接作变量变换即可。&lt;/p&gt;
-&lt;p&gt;b样条曲线的卷积连续形式推导（下面的$B_0$ 默认都是定义在初始区间的）:&lt;/p&gt;
-&lt;p&gt;$ B_0\left(x\right)=1 ,0\le x \le 1 $&lt;/p&gt;
-&lt;p&gt;$B_d(x)=\int B_{d-1}\left(y\right)B_0\left(x-y\right)dy=\int_{x-1}^{x}B_{d-1}\left(y\right)B_0\left(x-y\right)dy$&lt;/p&gt;
-&lt;p&gt;$B_d\left(x\right)=\int_{x-1}^{x}B_{d-1}\left(y\right)dy=\int_{x-1}^{0}B_{d-1}\left(y\right)dy &amp;#43; \int_{0}^{x}B_{d-1}\left(y\right)dy$&lt;/p&gt;
-&lt;p&gt;$=\int_{x}^{1}B_{d-1}^{i&amp;#43;1}\left(y\right)dy &amp;#43; \int_{0}^{x}B_{d-1}^{i}\left(y\right)dy$&lt;/p&gt;
-&lt;p&gt;b样条曲线不同阶的基函数递推公式：&lt;/p&gt;
+        <description>&lt;img src="https://wujilingfeng.github.io/p/b%E6%A0%B7%E6%9D%A1%E6%9B%B2%E7%BA%BF/wuyun.png" alt="Featured image of post B样条曲线" /&gt;&lt;p&gt;对 $p\ne0$，函数 $(e^{px}-1)/(e^p-1)$ 将 $[0,1]$ 映到 $[0,1]$。$p$ 的符号决定曲线的凹凸性，$p\to0$ 时则趋于恒等映射。若要把定义域和值域都改为 $[-1,1]$，可分别对输入和输出做仿射变换。&lt;/p&gt;
+&lt;p&gt;先从等距节点上的卷积出发。令 $B_0(x)=1$（$0\le x&amp;lt;1$），在其余位置取零。把 $B_{d-1}$ 与 $B_0$ 卷积，得到次数为 $d$ 的基数 B 样条：&lt;/p&gt;
+&lt;div&gt;$$
+B_d(x)=\int_{\mathbb R}B_{d-1}(y)B_0(x-y)\,dy
+      =\int_{x-1}^{x}B_{d-1}(y)\,dy.
+$$&lt;/div&gt;&lt;p&gt;若 $x=i&amp;#43;t$，其中 $i$ 为整数且 $0\le t&amp;lt;1$，则积分区间跨过节点 $i$。记 $B_{d-1}^{(j)}(u)=B_{d-1}(j&amp;#43;u)$ 为第 $j$ 段的局部表示，便有&lt;/p&gt;
+&lt;div&gt;$$
+B_d(i&amp;#43;t)=\int_t^1 B_{d-1}^{(i-1)}(u)\,du
+        &amp;#43;\int_0^t B_{d-1}^{(i)}(u)\,du.
+$$&lt;/div&gt;&lt;p&gt;b样条曲线不同阶的基函数递推公式：&lt;/p&gt;
 &lt;p&gt;&lt;img src=&#34;../p/b%E6%A0%B7%E6%9D%A1%E6%9B%B2%E7%BA%BF/b.png&#34;
 	width=&#34;869&#34;
 	height=&#34;458&#34;
@@ -7453,28 +7663,28 @@ $MutationValue = (u1 \cdot 0.1 &amp;#43; u2 \cdot 0.2 &amp;#43; u3 \cdot 0.6)$
 &lt;ul&gt;
 &lt;li&gt;局部支撑：改动一个控制点只影响曲线的局部一段。&lt;/li&gt;
 &lt;li&gt;低次分段：即使控制点很多，每一段仍然是低次多项式，易于计算和数值稳定。&lt;/li&gt;
-&lt;li&gt;良好的几何性质：凸包性、变差缩减性、C^k−p−1 连续性（p 为节点重复度）等。&lt;/li&gt;
+&lt;li&gt;良好的几何性质：凸包性、变差缩减性、节点处的连续性等。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li&gt;它是贝塞尔曲线的推广，也是 NURBS（非均匀有理 B 样条）的基础。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2 id=&#34;三基本概念&#34;&gt;三、基本概念
+&lt;h2 id=&#34;二基本概念&#34;&gt;二、基本概念
 &lt;/h2&gt;&lt;h3 id=&#34;1-样条spline&#34;&gt;1. 样条（spline）
 &lt;/h3&gt;&lt;ul&gt;
 &lt;li&gt;历史上：样条是一根弹性木条，被一组“压块”固定后自然弯曲，用来通过给定点绘制光滑曲线。&lt;/li&gt;
-&lt;li&gt;数学上：样条是分段定义的多项式函数，在分段连接处满足一定的连续性（比如 C^2）。&lt;/li&gt;
+&lt;li&gt;数学上：样条是分段定义的多项式函数，在分段连接处满足一定的连续性（比如  $C^2$）。&lt;/li&gt;
 &lt;li&gt;B 样条的 “B” 代表 “basis”（基）：B 样条基函数就是构造这类分段多项式曲线的一组“基础函数”。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 id=&#34;2-控制点与控制多边形&#34;&gt;2. 控制点与控制多边形
 &lt;/h3&gt;&lt;ul&gt;
-&lt;li&gt;给定 n+1 个控制点 P_0, P_1, …, P_n（在二维/三维空间中的点），把它们依次连接形成的折线称为“控制多边形”。&lt;/li&gt;
+&lt;li&gt;给定 n+1 个控制点 $P_0,P_1,\ldots,P_n$（在二维/三维空间中的点），把它们依次连接形成的折线称为“控制多边形”。&lt;/li&gt;
 &lt;li&gt;B 样条曲线一般不经过这些控制点（除非特殊设置节点重复等），但会被它们“吸引”和约束：曲线大致沿着控制多边形的形状。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 id=&#34;3-节点knot与节点向量&#34;&gt;3. 节点（knot）与节点向量
 &lt;/h3&gt;&lt;ul&gt;
 &lt;li&gt;在参数轴上给定一串非递减的数：
-T = {t_0, t_1, …, t_m},   t_i ≤ t_{i+1}&lt;/li&gt;
-&lt;li&gt;每个 t_i 叫做一个节点（knot），T 叫做节点向量（knot vector）。&lt;/li&gt;
+$T=(t_0,t_1,\ldots,t_m)$，其中 $t_i\le t_{i&amp;#43;1}$。&lt;/li&gt;
+&lt;li&gt;每个 $t_i$ 叫做一个节点（knot），T 叫做节点向量（knot vector）。&lt;/li&gt;
 &lt;li&gt;常见分类：
 &lt;ul&gt;
 &lt;li&gt;均匀（uniform）：节点间距相等，如 {0,1,2,3,4,5}。&lt;/li&gt;
@@ -7482,7 +7692,7 @@ T = {t_0, t_1, …, t_m},   t_i ≤ t_{i+1}&lt;/li&gt;
 &lt;li&gt;准均匀（quasi‑uniform）：内部均匀，首尾重复一定次数。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
-&lt;li&gt;节点重复度（multiplicity）：某个节点连续出现的次数。重数会影响曲线在该点的连续性：一般地，在重复度为 p 的节点处，曲线连续性降为 C^{k-p-1}（k 为阶数）。&lt;/li&gt;
+&lt;li&gt;节点重复度（multiplicity）：某个节点连续出现的次数。重数会影响曲线在该点的连续性：一般地，在重数为 $r&amp;lt;k$ 的内部节点处，$k$ 阶曲线至少具有 $C^{k-r-1}$ 连续性。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 id=&#34;4-阶数order与次数degree&#34;&gt;4. 阶数（order）与次数（degree）
 &lt;/h3&gt;&lt;ul&gt;
@@ -7495,53 +7705,59 @@ T = {t_0, t_1, …, t_m},   t_i ≤ t_{i+1}&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2 id=&#34;四b-样条基函数de-boorcox-递推&#34;&gt;四、B 样条基函数（de Boor–Cox 递推）
+&lt;h2 id=&#34;三b-样条基函数de-boorcox-递推&#34;&gt;三、B 样条基函数（de Boor–Cox 递推）
 &lt;/h2&gt;&lt;h3 id=&#34;1-节点向量长度与控制点数关系&#34;&gt;1. 节点向量长度与控制点数关系
 &lt;/h3&gt;&lt;ul&gt;
-&lt;li&gt;若有 n+1 个控制点 P_0…P_n，基函数为 k 阶（p = k−1 次），则节点向量长度至少为 m+1 = n + k + 1（常取正好 n+k+1 个节点）。&lt;/li&gt;
-&lt;li&gt;参数 t 的定义域：t ∈ [t_{k−1}, t_{n+1}]（两端多余节点主要用于支撑基函数）。&lt;/li&gt;
+&lt;li&gt;若有 $n&amp;#43;1$ 个控制点 $P_0,\ldots,P_n$，基函数为 $k$ 阶（次数 $p=k-1$），则节点向量有 $m&amp;#43;1=n&amp;#43;k&amp;#43;1$ 项。&lt;/li&gt;
+&lt;li&gt;参数 t 的定义域：$t\in[t_{k-1},t_{n&amp;#43;1}]$（两端多余节点主要用于支撑基函数）。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 id=&#34;2-1-阶p0基函数阶梯函数&#34;&gt;2. 1 阶（p=0）基函数：阶梯函数
 &lt;/h3&gt;&lt;p&gt;定义：&lt;/p&gt;
-&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;N_{i,1}(t) = 
-    1,   t_i ≤ t &amp;lt; t_{i+1}
-    0,   其他
-&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;特点：只在区间 [t_i, t_{i+1}) 上为 1，其它地方为 0。也称为“特征函数”或“箱函数”。&lt;/p&gt;
+&lt;div&gt;$$
+N_{i,1}(t)=
+\begin{cases}
+1, &amp;amp; t_i\le t&amp;lt;t_{i&amp;#43;1},\\
+0, &amp;amp; \text{其他}.
+\end{cases}
+$$&lt;/div&gt;&lt;p&gt;特点：只在区间 $[t_i,t_{i&amp;#43;1})$ 上为 1，其它地方为 0。也称为“特征函数”或“箱函数”。&lt;/p&gt;
 &lt;h3 id=&#34;3-k-阶pk1基函数递推公式de-boorcox&#34;&gt;3. k 阶（p=k−1）基函数递推公式（de Boor–Cox）
 &lt;/h3&gt;&lt;p&gt;递推定义：&lt;/p&gt;
-&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;N_{i,k}(t) = (t - t_i)/(t_{i+k-1} - t_i) * N_{i,k-1}(t)
-           + (t_{i+k} - t)/(t_{i+k} - t_{i+1}) * N_{i+1,k-1}(t)
-&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;约定：当分母为 0 时，对应项取 0。
+&lt;div&gt;$$
+\begin{aligned}
+N_{i,k}(t)={}&amp;amp;\frac{t-t_i}{t_{i&amp;#43;k-1}-t_i}N_{i,k-1}(t)\\
+             &amp;amp;&amp;#43;\frac{t_{i&amp;#43;k}-t}{t_{i&amp;#43;k}-t_{i&amp;#43;1}}N_{i&amp;#43;1,k-1}(t).
+\end{aligned}
+$$&lt;/div&gt;&lt;p&gt;约定：当分母为 0 时，对应项取 0。
 这个公式通过低阶基函数构造高阶基函数，是整个 B 样条理论的核心。&lt;/p&gt;
 &lt;h3 id=&#34;4-基函数的关键性质&#34;&gt;4. 基函数的关键性质
 &lt;/h3&gt;&lt;ul&gt;
 &lt;li&gt;局部支集（local support）：
 &lt;ul&gt;
-&lt;li&gt;N_{i,k}(t) &amp;gt; 0 当且仅当 t ∈ (t_i, t_{i+k})；&lt;/li&gt;
-&lt;li&gt;在此区间外，N_{i,k}(t) = 0。&lt;/li&gt;
+&lt;li&gt;基函数的支集包含在 $[t_i,t_{i&amp;#43;k}]$ 内；&lt;/li&gt;
+&lt;li&gt;在此区间外，$N_{i,k}(t)=0$。&lt;/li&gt;
 &lt;li&gt;这意味着每个基函数只在最多 k 个节点区间上非零。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li&gt;正性（positivity）：
 &lt;ul&gt;
-&lt;li&gt;在支集内部，N_{i,k}(t) &amp;gt; 0。&lt;/li&gt;
+&lt;li&gt;在支集内部，$N_{i,k}(t)&amp;gt;0$。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li&gt;单位分解（partition of unity）：
 &lt;ul&gt;
-&lt;li&gt;在定义域内，∑&lt;em&gt;i N&lt;/em&gt;{i,k}(t) = 1；&lt;/li&gt;
+&lt;li&gt;在定义域内，$\sum_i N_{i,k}(t)=1$；&lt;/li&gt;
 &lt;li&gt;保证曲线的仿射不变性。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li&gt;递推结构：
 &lt;ul&gt;
-&lt;li&gt;高阶基函数是两个低阶基函数的线性插值组合。&lt;/li&gt;
+&lt;li&gt;高阶基函数是两个相邻低阶基函数的加权和。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li&gt;连续性：
 &lt;ul&gt;
-&lt;li&gt;在重复度为 p 的节点处，N_{i,k}(t) 具有 C^{k-p-1} 连续性；&lt;/li&gt;
-&lt;li&gt;若节点不重复，则内部节点处 C^{k-1} 光滑。&lt;/li&gt;
+&lt;li&gt;在重数为 $r&amp;lt;k$ 的内部节点处，基函数至少具有 $C^{k-r-1}$ 连续性；&lt;/li&gt;
+&lt;li&gt;对于 $k\ge 2$，单重内部节点处至少具有 $C^{k-2}$ 连续性。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li&gt;紧支与最小支撑：
@@ -7550,23 +7766,25 @@ T = {t_0, t_1, …, t_m},   t_i ≤ t_{i+1}&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2 id=&#34;五b-样条曲线的数学定义&#34;&gt;五、B 样条曲线的数学定义
+&lt;h2 id=&#34;四b-样条曲线的数学定义&#34;&gt;四、B 样条曲线的数学定义
 &lt;/h2&gt;&lt;h3 id=&#34;1-曲线表达式&#34;&gt;1. 曲线表达式
-&lt;/h3&gt;&lt;p&gt;给定控制点 P_0,…,P_n，k 阶 B 样条基函数 N_{i,k}(t)，则 B 样条曲线定义为：&lt;/p&gt;
-&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;p(t) = ∑_{i=0}^n P_i * N_{i,k}(t),   t ∈ [t_{k-1}, t_{n+1}]
-&lt;/code&gt;&lt;/pre&gt;&lt;ul&gt;
-&lt;li&gt;每个 N_{i,k}(t) 是一个“权重函数”，决定 P_i 在不同参数 t 处对曲线的贡献。&lt;/li&gt;
+&lt;/h3&gt;&lt;p&gt;给定控制点 $P_0,\ldots,P_n$，k 阶 B 样条基函数 $N_{i,k}(t)$，则 B 样条曲线定义为：&lt;/p&gt;
+&lt;div&gt;$$
+\mathbf p(t)=\sum_{i=0}^n P_i N_{i,k}(t),
+\qquad t_{k-1}\le t\le t_{n&amp;#43;1}.
+$$&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;每个 $N_{i,k}(t)$ 是一个“权重函数”，决定 $P_i$ 在不同参数 t 处对曲线的贡献。&lt;/li&gt;
 &lt;li&gt;与贝塞尔曲线对比：贝塞尔是全局伯恩斯坦基，一个点影响整个曲线；B 样条是局部基，一个点只影响局部。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 id=&#34;2-几何解释&#34;&gt;2. 几何解释
 &lt;/h3&gt;&lt;ul&gt;
-&lt;li&gt;对任意固定 t，N_{i,k}(t) ≥ 0 且和为 1，因此 p(t) 是控制点 P_i 的加权平均（凸组合）。&lt;/li&gt;
+&lt;li&gt;对任意固定 t，$N_{i,k}(t)\ge0$ 且和为 1，因此 p(t) 是控制点 $P_i$ 的加权平均（凸组合）。&lt;/li&gt;
 &lt;li&gt;曲线整体位于控制多边形的“凸包”（所有控制点的凸包）的内部；更精确地说，每一段曲线位于相关的 k 个控制点的局部凸包内（局部凸包性质）。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2 id=&#34;六b-样条曲线的重要性质&#34;&gt;六、B 样条曲线的重要性质
+&lt;h2 id=&#34;五b-样条曲线的重要性质&#34;&gt;五、B 样条曲线的重要性质
 &lt;/h2&gt;&lt;h3 id=&#34;1-局部控制local-control&#34;&gt;1. 局部控制（local control）
 &lt;/h3&gt;&lt;ul&gt;
-&lt;li&gt;由于 N_{i,k}(t) 的局部支集，改动 P_i 只会改变曲线在区间 (t_i, t_{i+k}) 上的部分，其他部分保持不变。&lt;/li&gt;
+&lt;li&gt;由于 $N_{i,k}(t)$ 的局部支集，改动 $P_i$ 只会改变曲线在区间 $[t_i,t_{i&amp;#43;k}]$ 上的部分，其他部分保持不变。&lt;/li&gt;
 &lt;li&gt;这使得 B 样条非常适合交互式建模和局部形状调整。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 id=&#34;2-凸包性convex-hull-property&#34;&gt;2. 凸包性（convex hull property）
@@ -7585,10 +7803,10 @@ T = {t_0, t_1, …, t_m},   t_i ≤ t_{i+1}&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 id=&#34;4-连续性smoothness&#34;&gt;4. 连续性（smoothness）
 &lt;/h3&gt;&lt;ul&gt;
-&lt;li&gt;在无重节点的区间内部，曲线是 C^∞ 的多项式；&lt;/li&gt;
-&lt;li&gt;在节点 t_j 处，若其重复度为 p_j，则曲线在该点连续性为：
+&lt;li&gt;在无重节点的区间内部，曲线是 $C^\infty$ 的多项式；&lt;/li&gt;
+&lt;li&gt;在节点 $t_j$ 处，若内部节点的重数为 $r_j&amp;lt;k$，则该点保证的连续性为：
 &lt;ul&gt;
-&lt;li&gt;C^{k-p_j-1}（例如三次 B 样条 k=4：若节点重复 1 次，则 C^2；若重复 2 次，则 C^1）。&lt;/li&gt;
+&lt;li&gt;$C^{k-r_j-1}$（例如三次 B 样条 k=4：若节点重复 1 次，则 $C^2$；若重复 2 次，则 $C^1$）。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li&gt;通过调整节点重复度，可以在光滑性和插值需求之间折中（例如端点插值）。&lt;/li&gt;
@@ -7596,56 +7814,69 @@ T = {t_0, t_1, …, t_m},   t_i ≤ t_{i+1}&lt;/li&gt;
 &lt;h3 id=&#34;5-仿射不变性affine-invariance&#34;&gt;5. 仿射不变性（affine invariance）
 &lt;/h3&gt;&lt;ul&gt;
 &lt;li&gt;对控制点做任意仿射变换（平移、旋转、缩放、剪切等），等效于对整条曲线做相同的变换；&lt;/li&gt;
-&lt;li&gt;源于 ∑ N_{i,k}(t) = 1 的单位分解性质。&lt;/li&gt;
+&lt;li&gt;源于 $\sum_i N_{i,k}(t)=1$ 的单位分解性质。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 id=&#34;6-可微性导数公式&#34;&gt;6. 可微性（导数公式）
 &lt;/h3&gt;&lt;ul&gt;
 &lt;li&gt;对 p(t) 求导，可得到由低一阶 B 样条基函数表示的导数曲线；&lt;/li&gt;
 &lt;/ul&gt;
-&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;p&amp;#39;(t) = (k-1) * ∑_{i} (P_{i+1} - P_i)/(t_{i+k} - t_{i+1}) * N_{i+1,k-1}(t)
-&lt;/code&gt;&lt;/pre&gt;&lt;ul&gt;
+&lt;div&gt;$$
+\mathbf p&amp;#39;(t)=(k-1)\sum_{i=0}^{n-1}
+\frac{P_{i&amp;#43;1}-P_i}{t_{i&amp;#43;k}-t_{i&amp;#43;1}}N_{i&amp;#43;1,k-1}(t).
+$$&lt;/div&gt;&lt;ul&gt;
 &lt;li&gt;这意味着 B 样条曲线的导数仍然是 B 样条曲线（控制点为差分向量）。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 id=&#34;7-端点插值能力通过节点重复&#34;&gt;7. 端点插值能力（通过节点重复）
 &lt;/h3&gt;&lt;ul&gt;
-&lt;li&gt;若让首尾节点重复度为 k（例如 t_0 = … = t_{k−1}，t_{n+1} = … = t_{n+k}），则曲线：
+&lt;li&gt;若让首尾节点重复度为 k（例如 $t_0=\cdots=t_{k-1}$，$t_{n&amp;#43;1}=\cdots=t_{n&amp;#43;k}$），则曲线：
 &lt;ul&gt;
-&lt;li&gt;在首端点 P_0 和末端点 P_n 处插值（通过这两个点）；&lt;/li&gt;
+&lt;li&gt;在首端点 $P_0$ 和末端点 $P_n$ 处插值（通过这两个点）；&lt;/li&gt;
 &lt;li&gt;在端点处的切线也由相邻控制点确定（类似贝塞尔端点行为）。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2 id=&#34;七de-boor-算法计算-b-样条曲线上的点&#34;&gt;七、de Boor 算法：计算 B 样条曲线上的点
+&lt;h2 id=&#34;六de-boor-算法计算-b-样条曲线上的点&#34;&gt;六、de Boor 算法：计算 B 样条曲线上的点
 &lt;/h2&gt;&lt;p&gt;de Boor 算法是 B 样条曲线求值的“核心算法”，类似于贝塞尔曲线的 de Casteljau 算法。它是一个递归的线性插值过程，稳定且易于实现。&lt;/p&gt;
 &lt;h3 id=&#34;1-基本思想&#34;&gt;1. 基本思想
 &lt;/h3&gt;&lt;ul&gt;
-&lt;li&gt;给定参数 t，找到 t 所在的节点区间 [t_j, t_{j+1})；&lt;/li&gt;
-&lt;li&gt;找到受该区间影响的 k 个控制点（例如 P_{j−k+1}, …, P_j）；&lt;/li&gt;
+&lt;li&gt;给定参数 t，找到 t 所在的节点区间 $[t_j,t_{j&amp;#43;1})$；&lt;/li&gt;
+&lt;li&gt;找到受该区间影响的 k 个控制点（例如 $P_{j-k&amp;#43;1},\ldots,P_j$）；&lt;/li&gt;
 &lt;li&gt;通过 k−1 轮线性插值，递归构造中间点，最后得到 p(t)。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 id=&#34;2-算法步骤简略版&#34;&gt;2. 算法步骤（简略版）
 &lt;/h3&gt;&lt;ul&gt;
 &lt;li&gt;输入：
 &lt;ul&gt;
-&lt;li&gt;节点向量 T = {t_0,…,t_m}；&lt;/li&gt;
-&lt;li&gt;控制点 P_0,…,P_n；&lt;/li&gt;
+&lt;li&gt;节点向量 $T=(t_0,\ldots,t_m)$；&lt;/li&gt;
+&lt;li&gt;控制点 $P_0,\ldots,P_n$；&lt;/li&gt;
 &lt;li&gt;阶数 k（次数 p = k−1）；&lt;/li&gt;
-&lt;li&gt;参数 t ∈ [t_{k−1}, t_{n+1}]。&lt;/li&gt;
+&lt;li&gt;参数 $t\in[t_{k-1},t_{n&amp;#43;1}]$。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li&gt;步骤：
 &lt;ol&gt;
-&lt;li&gt;找到节点区间索引 j，使得 t_j ≤ t &amp;lt; t_{j+1}；&lt;/li&gt;
-&lt;li&gt;取出相关控制点 d_{i,0} = P_{j−k+i+1}，i = 0,…,k−1；&lt;/li&gt;
-&lt;li&gt;对 r = 1,…,k−1，i = k−1−r,…,0，计算：
-α_{i,r} = (t - t_{j−k+i+r+1}) / (t_{j+i+1} - t_{j−k+i+r+1})&lt;br&gt;
-d_{i,r} = (1 − α_{i,r}) * d_{i,r−1} + α_{i,r} * d_{i+1,r−1}&lt;/li&gt;
-&lt;li&gt;最终 p(t) = d_{0,k−1}。&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;对 $t&amp;lt;t_{n&amp;#43;1}$，取满足 $t_j\le t&amp;lt;t_{j&amp;#43;1}$ 的区间索引 $j$；右端点按左极限求值。&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;用该区间的控制点初始化 $d_{i,0}=P_{j-k&amp;#43;i&amp;#43;1}$，其中 $0\le i&amp;lt;k$。&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;对 $r=1,\ldots,k-1$，用上一轮的值计算 $0\le i&amp;lt;k-r$ 的中间点：&lt;/p&gt;
+&lt;div&gt;$$
+     \begin{aligned}
+     \alpha_{i,r}&amp;amp;=\frac{t-t_{j-k&amp;#43;i&amp;#43;r&amp;#43;1}}{t_{j&amp;#43;i&amp;#43;1}-t_{j-k&amp;#43;i&amp;#43;r&amp;#43;1}},\\
+     d_{i,r}&amp;amp;=(1-\alpha_{i,r})d_{i,r-1}&amp;#43;\alpha_{i,r}d_{i&amp;#43;1,r-1}.
+     \end{aligned}
+     $$&lt;/div&gt;&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;取最后的点 $\mathbf p(t)=d_{0,k-1}$。&lt;/p&gt;
+&lt;/li&gt;
 &lt;/ol&gt;
 &lt;/li&gt;
 &lt;li&gt;特点：每一步都是线性插值，数值稳定；可直接推广到计算导数（差分构造）。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2 id=&#34;八节点插入升阶与细分略述&#34;&gt;八、节点插入、升阶与细分（略述）
+&lt;h2 id=&#34;七节点插入升阶与细分略述&#34;&gt;七、节点插入、升阶与细分（略述）
 &lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;节点插入（knot insertion）：
 &lt;ul&gt;
@@ -7661,11 +7892,11 @@ d_{i,r} = (1 − α_{i,r}) * d_{i,r−1} + α_{i,r} * d_{i+1,r−1}&lt;/li&gt;
 &lt;/li&gt;
 &lt;li&gt;这些操作在建模系统中用于局部编辑和拼接 B 样条曲线或曲面。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2 id=&#34;九均匀非均匀有理-b-样条nurbs&#34;&gt;九、均匀、非均匀、有理 B 样条（NURBS）
+&lt;h2 id=&#34;八均匀非均匀有理-b-样条nurbs&#34;&gt;八、均匀、非均匀、有理 B 样条（NURBS）
 &lt;/h2&gt;&lt;h3 id=&#34;1-均匀-b-样条uniform-bspline&#34;&gt;1. 均匀 B 样条（uniform B‑spline）
 &lt;/h3&gt;&lt;ul&gt;
 &lt;li&gt;节点均匀分布，如 {0,1,2,3,…}；&lt;/li&gt;
-&lt;li&gt;基函数平移等价，N_{i,k}(t) = N_{0,k}(t − i)；&lt;/li&gt;
+&lt;li&gt;基函数平移等价，$N_{i,k}(t)=N_{0,k}(t-i)$；&lt;/li&gt;
 &lt;li&gt;计算简单，适合规则曲线（如闭合周期曲线），但对不规则数据拟合不够灵活。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 id=&#34;2-非均匀-b-样条nonuniform-bspline&#34;&gt;2. 非均匀 B 样条（non‑uniform B‑spline）
@@ -7675,15 +7906,17 @@ d_{i,r} = (1 − α_{i,r}) * d_{i,r−1} + α_{i,r} * d_{i+1,r−1}&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 id=&#34;3-有理-b-样条--nurbs&#34;&gt;3. 有理 B 样条 / NURBS
 &lt;/h3&gt;&lt;ul&gt;
-&lt;li&gt;NURBS：Non‑Uniform Rational B‑Spline，非均匀有理 B 样条，是 B 样条的有理推广，给每个控制点附加一个权重 w_i：&lt;/li&gt;
+&lt;li&gt;NURBS：Non‑Uniform Rational B‑Spline，非均匀有理 B 样条，是 B 样条的有理推广，给每个控制点附加一个权重 $w_i$：&lt;/li&gt;
 &lt;/ul&gt;
-&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;R(t) = ∑_{i=0}^n w_i P_i N_{i,k}(t) / ∑_{i=0}^n w_i N_{i,k}(t)
-&lt;/code&gt;&lt;/pre&gt;&lt;ul&gt;
-&lt;li&gt;当所有 w_i 相等时，退化为普通 B 样条。&lt;/li&gt;
+&lt;div&gt;$$
+R(t)=\frac{\sum_{i=0}^n w_i P_i N_{i,k}(t)}
+               {\sum_{i=0}^n w_i N_{i,k}(t)}.
+$$&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;当所有 $w_i$ 相等时，退化为普通 B 样条。&lt;/li&gt;
 &lt;li&gt;优点：能精确表示圆锥曲线、圆、球等解析几何对象（普通多项式 B 样条做不到）。&lt;/li&gt;
 &lt;li&gt;性质：继承 B 样条的所有几何性质（局部性、凸包性等），并具有投影不变性。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2 id=&#34;十b-样条曲线-vs-贝塞尔曲线简略对比&#34;&gt;十、B 样条曲线 vs 贝塞尔曲线：简略对比
+&lt;h2 id=&#34;九b-样条曲线-vs-贝塞尔曲线简略对比&#34;&gt;九、B 样条曲线 vs 贝塞尔曲线：简略对比
 &lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;基函数：
 &lt;ul&gt;
@@ -7704,14 +7937,14 @@ d_{i,r} = (1 − α_{i,r}) * d_{i,r−1} + α_{i,r} * d_{i+1,r−1}&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2 id=&#34;十一应用场景&#34;&gt;十一、应用场景
+&lt;h2 id=&#34;十应用场景&#34;&gt;十、应用场景
 &lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;CAD/CAM：船体、汽车、飞机外形等自由曲线曲面建模；&lt;/li&gt;
 &lt;li&gt;计算机图形学：动画曲线、路径设计、几何建模；&lt;/li&gt;
 &lt;li&gt;数值分析：数据拟合、插值与平滑、有限元等；&lt;/li&gt;
 &lt;li&gt;机器人/运动规划：轨迹生成、平滑路径等。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2 id=&#34;十二总结与学习建议&#34;&gt;十二、总结与学习建议
+&lt;h2 id=&#34;十一总结与学习建议&#34;&gt;十一、总结与学习建议
 &lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;理论上，B 样条的核心就是“一组具有局部支集、分段多项式的基函数” + “de Boor–Cox 递推公式” + “控制点线性组合”。&lt;/li&gt;
 &lt;li&gt;实践上，要真正掌握，建议：
@@ -7726,33 +7959,36 @@ d_{i,r} = (1 − α_{i,r}) * d_{i,r−1} + α_{i,r} * d_{i+1,r−1}&lt;/li&gt;
 &lt;p&gt;在信号处理和数学中，&lt;strong&gt;门函数&lt;/strong&gt;（通常也称为矩形函数）是构建各种复杂信号的基础。为了给出最通用且严谨的公式，我们先定义基础门函数，然后再推导二次和三次卷积。&lt;/p&gt;
 &lt;h3 id=&#34;1-基础门函数定义&#34;&gt;1. 基础门函数定义
 &lt;/h3&gt;&lt;p&gt;假设门函数的高度为 $A$，宽度为 $T$，且关于原点对称，其公式为 $g_1(t)$：
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 g_1(t) = A \cdot \text{rect}\left(\frac{t}{T}\right) = 
 \begin{cases} 
 A, &amp;amp; |t| \le \frac{T}{2} \\ 
 0, &amp;amp; \text{其他} 
 \end{cases}
-$&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;(注：如果你使用的是单位门函数，只需在后续公式中令 $A=1, T=1$ 即可)&lt;/em&gt;&lt;/p&gt;
+$$&lt;/div&gt;&lt;p&gt;&lt;em&gt;(注：如果你使用的是单位门函数，只需在后续公式中令 $A=1, T=1$ 即可)&lt;/em&gt;&lt;/p&gt;
 &lt;hr&gt;
 &lt;h3 id=&#34;2-门函数的二次卷积&#34;&gt;2. 门函数的二次卷积 $g_2(t)$
 &lt;/h3&gt;&lt;p&gt;门函数与自身卷积一次，会得到一个&lt;strong&gt;三角形函数&lt;/strong&gt;。其底边宽度会翻倍变成 $2T$，峰值为原来面积 $A \times T$ 乘以 $A$，即 $A^2 T$。
-$
+&lt;/p&gt;
+&lt;div&gt;$$
 g_2(t) = g_1(t) * g_1(t) = 
 \begin{cases} 
 A^2 (t &amp;#43; T), &amp;amp; -T \le t \le 0 \\ 
 A^2 (-t &amp;#43; T), &amp;amp; 0 &amp;lt; t \le T \\ 
 0, &amp;amp; \text{其他} 
 \end{cases}
-$
-&lt;strong&gt;用标准三角形函数表示为：&lt;/strong&gt;
-$ g_2(t) = A^2 T \cdot \Lambda\left(\frac{t}{T}\right) $
-&lt;em&gt;(其中 $\Lambda(x) = \max(1 - |x|, 0)$ 是标准三角形函数)&lt;/em&gt;&lt;/p&gt;
+$$&lt;/div&gt;&lt;p&gt;
+&lt;strong&gt;用标准三角形函数表示为：&lt;/strong&gt;&lt;/p&gt;
+&lt;div&gt;$$
+g_2(t) = A^2 T \cdot \Lambda\left(\frac{t}{T}\right)
+$$&lt;/div&gt;&lt;p&gt;&lt;em&gt;(其中 $\Lambda(x) = \max(1 - |x|, 0)$ 是标准三角形函数)&lt;/em&gt;&lt;/p&gt;
 &lt;hr&gt;
 &lt;h3 id=&#34;3-门函数的三次卷积&#34;&gt;3. 门函数的三次卷积 $g_3(t)$
-&lt;/h3&gt;&lt;p&gt;门函数与自身卷积两次（即三角形函数再与门函数卷积），会得到一个&lt;strong&gt;分段二次函数&lt;/strong&gt;（二次样条曲线）。这是图像处理中“三次卷积插值”的核心基底函数。
-其底边宽度变为 $3T$（从 $-1.5T$ 到 $1.5T$），峰值为 $g_2$ 的峰值面积乘以 $A$，即 $\frac{3}{4} A^3 T^2$。
-$
+&lt;/h3&gt;&lt;p&gt;门函数与自身卷积两次（即三角形函数再与门函数卷积），会得到一个&lt;strong&gt;分段二次函数&lt;/strong&gt;（二次样条曲线）。它是二次基数 B 样条的平移和缩放。
+其底边宽度变为 $3T$（从 $-1.5T$ 到 $1.5T$），将 $t=0$ 代入下式可得峰值 $\frac{3}{4} A^3 T^2$。
+&lt;/p&gt;
+&lt;div&gt;$$
 g_3(t) = g_2(t) * g_1(t) = 
 \begin{cases} 
 A^3 \left( \frac{1}{2}t^2 &amp;#43; \frac{3}{2}Tt &amp;#43; \frac{9}{8}T^2 \right), &amp;amp; -\frac{3T}{2} \le t \le -\frac{T}{2} \\ 
@@ -7760,16 +7996,18 @@ A^3 \left( -t^2 &amp;#43; \frac{3}{4}T^2 \right), &amp;amp; -\frac{T}{2} &amp;lt
 A^3 \left( \frac{1}{2}t^2 - \frac{3}{2}Tt &amp;#43; \frac{9}{8}T^2 \right), &amp;amp; \frac{T}{2} &amp;lt; t \le \frac{3T}{2} \\ 
 0, &amp;amp; \text{其他} 
 \end{cases}
-$&lt;/p&gt;
-&lt;hr&gt;
+$$&lt;/div&gt;&lt;hr&gt;
 &lt;h3 id=&#34;-补充如果你需要的是单位门函数-&#34;&gt;💡 补充：如果你需要的是“单位门函数” ($A=1, T=1$)
-&lt;/h3&gt;&lt;p&gt;很多教材直接使用宽度为2（从-1到1）的单位门函数 $rect(t)$，此时公式会大大简化：
-&lt;strong&gt;一次（原函数）：&lt;/strong&gt;
-$ g_1(t) = \begin{cases} 1, &amp;amp; |t| \le 1 \\ 0, &amp;amp; \text{其他} \end{cases} $
-&lt;strong&gt;二次卷积：&lt;/strong&gt;
-$ g_2(t) = \begin{cases} t &amp;#43; 1, &amp;amp; -1 \le t \le 0 \\ -t &amp;#43; 1, &amp;amp; 0 &amp;lt; t \le 1 \\ 0, &amp;amp; \text{其他} \end{cases} $
-&lt;strong&gt;三次卷积：&lt;/strong&gt;
-$
+&lt;/h3&gt;&lt;p&gt;取 $A=T=1$ 后，门函数的支集为 $[-1/2,1/2]$。将这两个参数代入上面的通式，得到以下三个函数。
+&lt;strong&gt;一次（原函数）：&lt;/strong&gt;&lt;/p&gt;
+&lt;div&gt;$$
+g_1(t) = \begin{cases} 1, &amp;amp; |t| \le \tfrac12 \\ 0, &amp;amp; \text{其他} \end{cases}
+$$&lt;/div&gt;&lt;p&gt;&lt;strong&gt;二次卷积：&lt;/strong&gt;&lt;/p&gt;
+&lt;div&gt;$$
+g_2(t) = \begin{cases} t &amp;#43; 1, &amp;amp; -1 \le t \le 0 \\ -t &amp;#43; 1, &amp;amp; 0 &amp;lt; t \le 1 \\ 0, &amp;amp; \text{其他} \end{cases}
+$$&lt;/div&gt;&lt;p&gt;&lt;strong&gt;三次卷积：&lt;/strong&gt;
+&lt;/p&gt;
+&lt;div&gt;$$
 g_3(t) = 
 \begin{cases} 
 \frac{1}{2}t^2 &amp;#43; \frac{3}{2}t &amp;#43; \frac{9}{8}, &amp;amp; -\frac{3}{2} \le t \le -\frac{1}{2} \\ 
@@ -7777,12 +8015,11 @@ g_3(t) =
 \frac{1}{2}t^2 - \frac{3}{2}t &amp;#43; \frac{9}{8}, &amp;amp; \frac{1}{2} &amp;lt; t \le \frac{3}{2} \\ 
 0, &amp;amp; \text{其他} 
 \end{cases}
-$&lt;/p&gt;
-&lt;h3 id=&#34;-规律与性质总结&#34;&gt;🔍 规律与性质总结
+$$&lt;/div&gt;&lt;h3 id=&#34;-规律与性质总结&#34;&gt;🔍 规律与性质总结
 &lt;/h3&gt;&lt;ol&gt;
-&lt;li&gt;&lt;strong&gt;平滑性递增&lt;/strong&gt;：门函数（0阶导数连续） $\rightarrow$ 二次卷积（1阶导数连续，呈三角尖峰） $\rightarrow$ 三次卷积（2阶导数连续，呈光滑钟形）。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;平滑性递增&lt;/strong&gt;：门函数在支集端点跳跃。两个门函数卷积得到连续的分段一次函数；三个门函数卷积得到一阶导数连续的分段二次函数。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;支撑区间&lt;/strong&gt;：每次卷积，非零区间的宽度都会增加一个原门函数的宽度 $T$。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;逼近高斯函数&lt;/strong&gt;：根据中心极限定理，如果无限次地将门函数与自身卷积，其波形最终会趋近于完美的&lt;strong&gt;高斯函数（正态分布曲线）&lt;/strong&gt;。三次卷积已经是高斯函数的一个相当不错的近似。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;逼近高斯函数&lt;/strong&gt;：将门函数的面积归一化后，多次卷积对应多个独立均匀随机变量之和的密度。按标准差缩放后，其分布趋于标准正态分布。&lt;/li&gt;
 &lt;/ol&gt;
 </description>
         </item>
@@ -7795,131 +8032,143 @@ $&lt;/p&gt;
         <description>&lt;img src="https://wujilingfeng.github.io/p/%E5%BE%AE%E5%88%86%E5%87%A0%E4%BD%95/image.png" alt="Featured image of post 微分几何" /&gt;&lt;p&gt;微分几何笔记&lt;/p&gt;
 &lt;h3 id=&#34;经典微分几何&#34;&gt;经典微分几何
 &lt;/h3&gt;&lt;h4 id=&#34;定理1&#34;&gt;定理1
-&lt;/h4&gt;&lt;p&gt;参数t是弧长参数s，的充分必要条件是$\|r^{&amp;#39;} \left(t\right)\|=1$&lt;/p&gt;
-&lt;p&gt;proof: $\|r^{&amp;#39;} \left(t\right)\|dt=ds$
-本文以下未加说明，参数全部是弧长参数&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;对正则曲线 $r(t)$，弧长满足 $ds=\|r&amp;#39;(t)\|\,dt$。因此，若 $\|r&amp;#39;(t)\|=1$，参数 $t$ 与正向弧长只差一个常数。下文未加说明时均以弧长 $s$ 为参数。&lt;/p&gt;
 &lt;h4 id=&#34;有向正则曲线&#34;&gt;有向正则曲线
-&lt;/h4&gt;&lt;ul&gt;
-&lt;li&gt;
-&lt;p&gt;$t\left(u\right)$三次可微&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;$t^{‘}$不为0&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
+&lt;/h4&gt;&lt;p&gt;取三次连续可微的曲线 $r$，并要求 $r&amp;#39;(t)\ne0$。&lt;/p&gt;
 &lt;h4 id=&#34;曲线的主法向量&#34;&gt;曲线的主法向量
-&lt;/h4&gt;&lt;p&gt;$r^{``}\left(s\right)$是曲线的主法向量，模长为曲率k(s是弧长)&lt;/p&gt;
-&lt;h4 id=&#34;frenet标架场和挠率&#34;&gt;frenet标架场和挠率
-&lt;/h4&gt;&lt;p&gt;记$r^{‘}=\alpha,r^{“}=k\beta,\gamma=\alpha\times\beta$,则$\alpha,\beta,\gamma$是frenet标架场，$\|\gamma^{‘}\|=\tau$为挠率&lt;/p&gt;
-&lt;h4 id=&#34;frenet矩阵&#34;&gt;frenet矩阵
-&lt;/h4&gt;&lt;div&gt;$$\left(\begin{matrix}\
-\alpha^{&amp;#39;}\\\\
-\beta^{&amp;#39;}\\\\
-\gamma^{‘}
+&lt;/h4&gt;&lt;p&gt;沿弧长参数有 $\kappa(s)=\|r&amp;#39;&amp;#39;(s)\|$。在 $\kappa&amp;gt;0$ 的区间上，单位主法向量为 $\beta=r&amp;#39;&amp;#39;/\kappa$。&lt;/p&gt;
+&lt;h4 id=&#34;frenet-标架与挠率&#34;&gt;Frenet 标架与挠率
+&lt;/h4&gt;&lt;p&gt;记 $\alpha=r&amp;#39;$ 为单位切向量，$\gamma=\alpha\times\beta$ 为副法向量。标架 $(\alpha,\beta,\gamma)$ 的有符号挠率由 $\gamma&amp;#39;=-\tau\beta$ 确定，因此 $\|\gamma&amp;#39;\|=|\tau|$。&lt;/p&gt;
+&lt;h4 id=&#34;frenet-矩阵&#34;&gt;Frenet 矩阵
+&lt;/h4&gt;&lt;div&gt;$$
+\left(\begin{matrix}
+\alpha&amp;#39;\\
+\beta&amp;#39;\\
+\gamma&amp;#39;
 \end{matrix}\right)=\left(\begin{matrix}
-0&amp;amp;k&amp;amp;0\\\\
--k&amp;amp;0&amp;amp;\tau\\\\
+0&amp;amp;\kappa&amp;amp;0\\
+-\kappa&amp;amp;0&amp;amp;\tau\\
 0&amp;amp;-\tau&amp;amp;0
 \end{matrix}\right)\left(\begin{matrix}
-\alpha\\\\
-\beta\\\\
+\alpha\\
+\beta\\
 \gamma
-\end{matrix}\right)$$&lt;/div&gt;&lt;p&gt;
-其实对于正交坐标架他的微分矩阵都是反对称的&lt;/p&gt;
-&lt;p&gt;有如下命题:&lt;/p&gt;
-&lt;p&gt;$A^TA=I,dA^TA&amp;#43;A^TdA=0,A=I,dA&amp;#43;dA^T=0$ **&lt;/p&gt;
+\end{matrix}\right)
+$$&lt;/div&gt;&lt;p&gt;正交标架的微分矩阵是反对称矩阵。事实上，由 $A^TA=I$ 得 $(dA)^TA&amp;#43;A^T dA=0$，所以 $A^T dA$ 反对称。&lt;/p&gt;
 &lt;h4 id=&#34;曲线基本定理&#34;&gt;曲线基本定理
-&lt;/h4&gt;&lt;p&gt;在3维空间中给定矩阵F，坐标架$\alpha,\beta,\gamma$（不一定正交，不一定单位模长）
-&lt;/p&gt;
-&lt;div&gt;$$d\left(\begin{matrix}
-\alpha\\\\
-\beta\\\\
+&lt;/h4&gt;&lt;p&gt;给定曲率 $\kappa(s)&amp;gt;0$ 与挠率 $\tau(s)$，将上面的 Frenet 系数矩阵记为 $F(s)$。标架满足&lt;/p&gt;
+&lt;div&gt;$$
+d\left(\begin{matrix}
+\alpha\\
+\beta\\
 \gamma
 \end{matrix}\right)=F\left(\begin{matrix}
-\alpha\\\\
-\beta\\\\
+\alpha\\
+\beta\\
 \gamma
-\end{matrix}\right)ds$$&lt;/div&gt;&lt;p&gt;
-这是线性常微分方程，给定初始$\alpha^0,\beta^0 \gamma^0$.则曲线唯一确定（相差一个刚体变换）。&lt;/p&gt;
+\end{matrix}\right)ds
+$$&lt;/div&gt;&lt;p&gt;给定初始正交标架，线性常微分方程唯一确定整个标架。再对 $r&amp;#39;=\alpha$ 积分，便得到曲线。改变初始点和初始定向标架，只会给曲线施加平移和旋转。&lt;/p&gt;
 &lt;h4 id=&#34;隐函数定理&#34;&gt;隐函数定理
-&lt;/h4&gt;&lt;p&gt;对于方程组$0=y_i\left(x_j...\right),n \le i&amp;gt;0 ,m \le j&amp;gt;0,m&amp;gt;n$,若有,$\frac{\partial \left(y_1,y_2..y_n\right)}{\partial \left(x_1,..x_n\right)}$满秩，那么$x_1,..x_n$可以表示成$x_{n&amp;#43;1}...x_m$的函数&lt;/p&gt;
-&lt;p&gt;*proof *:&lt;/p&gt;
-&lt;p&gt;$\frac{\partial y}{\partial x}dx=0$,得到$\frac{\partial \left(y_1,y_2..y_n\right)}{\partial \left(x_1,..x_n\right)}\left(dx_1..\right)=-\frac{\partial \left(y_1,y_2..y_n\right)}{\partial \left(x_{n&amp;#43;1},..x_m\right)}\left(dx_{n&amp;#43;1}...\right)$,&lt;/p&gt;
-&lt;p&gt;左边存在逆矩阵，乘到右边，再积分即得证。&lt;/p&gt;
-&lt;h4 id=&#34;正则曲面&#34;&gt;正则曲面
+&lt;/h4&gt;&lt;p&gt;设 $F(u,v)=0$ 是 $n$ 个连续可微的方程，其中 $u\in\mathbb R^n$、$v\in\mathbb R^{m-n}$。若在解 $(u_0,v_0)$ 处，关于 $u$ 的雅可比矩阵 $D_uF$ 可逆，则在该点附近存在唯一的可微函数 $u=g(v)$ 且 $g(v_0)=u_0$。对恒等式 $F(g(v),v)=0$ 求导，可得&lt;/p&gt;
+&lt;div&gt;$$
+Dg(v)=-[D_uF(g(v),v)]^{-1}D_vF(g(v),v).
+$$&lt;/div&gt;&lt;h4 id=&#34;正则曲面&#34;&gt;正则曲面
 &lt;/h4&gt;&lt;p&gt;曲面$r\left(u,v\right)$的$r_{u}$和$r_{v}$线性无关&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
 &lt;h4 id=&#34;曲面的第一基本形式&#34;&gt;曲面的第一基本形式
-&lt;/h4&gt;&lt;p&gt;曲面的度量张量称为第一基本形式&lt;/p&gt;
-&lt;div&gt;$$\left(\begin{matrix}
-E&amp;amp;F\\\\
+&lt;/h4&gt;&lt;p&gt;第一基本形式在局部坐标下的矩阵为&lt;/p&gt;
+&lt;div&gt;$$
+\left(\begin{matrix}
+E&amp;amp;F\\
 F&amp;amp;G
-\end{matrix}\right)$$&lt;/div&gt;&lt;p&gt;或者$ds^2=Edu^2&amp;#43;2Fdudv&amp;#43;Gdv^2$
-度量g还有重要的写法是
-&lt;/p&gt;
-&lt;div&gt;$$A=\left(\begin{matrix}
-\sqrt{E}&amp;amp;\frac{F}{\sqrt{E}}\\\\
+\end{matrix}\right)
+$$&lt;/div&gt;&lt;p&gt;对应的线元为 $ds^2=E\,du^2&amp;#43;2F\,du\,dv&amp;#43;G\,dv^2$。度量矩阵 $g$ 也可分解为&lt;/p&gt;
+&lt;div&gt;$$
+A=\left(\begin{matrix}
+\sqrt{E}&amp;amp;\frac{F}{\sqrt{E}}\\
 0&amp;amp;\sqrt{G-\frac{F^2}{E}}
-\end{matrix}\right),g=A^TA$$&lt;/div&gt;&lt;p&gt;
-用来求平均曲率和gauss曲率。&lt;/p&gt;
+\end{matrix}\right),g=A^TA
+$$&lt;/div&gt;&lt;p&gt;结合第二基本形式，可以求出平均曲率和高斯曲率。&lt;/p&gt;
 &lt;h4 id=&#34;曲面上正交参数的存在性不是等温坐标系&#34;&gt;曲面上正交参数的存在性（不是等温坐标系）&lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt;
 &lt;/h4&gt;&lt;h4 id=&#34;曲面的第二基本形式&#34;&gt;曲面的第二基本形式
-&lt;/h4&gt;&lt;p&gt;设n为曲面点p处的法向量($du\wedge dv$),那么$&amp;lt;d^2 r,n&amp;gt;$为第二基本形式，因为$&amp;lt;dr,n&amp;gt;=0$,所以$&amp;lt;d^2 r,n&amp;gt;=-&amp;lt;dr, dn &amp;gt;$&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;设 $n$ 为曲面的单位法向量。第二基本形式为 $\langle d^2r,n\rangle$。由 $\langle dr,n\rangle=0$ 求导，可得 $\langle d^2r,n\rangle=-\langle dr,dn\rangle$。&lt;/p&gt;
 &lt;h4 id=&#34;曲面上曲线的法曲率&#34;&gt;曲面上曲线的法曲率
-&lt;/h4&gt;&lt;p&gt;$&amp;lt;d^2 r\left(s\right),n&amp;gt;$称为曲线的法曲率，s为弧长参数.&lt;/p&gt;
-&lt;p&gt;经过化简的到&lt;/p&gt;
-&lt;div&gt;$$\frac{Ldu^2&amp;#43;2Mdudv&amp;#43;Ndv^2}{ds^2}=\frac{Ldu^2&amp;#43;2Mdudv&amp;#43;Ndv^2}{Edu^2&amp;#43;2Fdudv&amp;#43;Gdv^2}$$&lt;/div&gt;&lt;p&gt;由式子知道法曲率只跟切向量(du,dv)相关，所以我们可以考虑由法截面截取的曲线的法曲率。&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;设 $s$ 为曲线上按弧长取的参数，$n$ 为曲面的单位法向量。曲线的有符号法曲率为 $\kappa_n=\langle r&amp;#39;&amp;#39;(s),n\rangle$。&lt;/p&gt;
+&lt;p&gt;将第一、第二基本形式代入，得到&lt;/p&gt;
+&lt;div&gt;$$
+\frac{Ldu^2&amp;#43;2Mdudv&amp;#43;Ndv^2}{ds^2}=\frac{Ldu^2&amp;#43;2Mdudv&amp;#43;Ndv^2}{Edu^2&amp;#43;2Fdudv&amp;#43;Gdv^2}
+$$&lt;/div&gt;&lt;p&gt;由式子知道法曲率只跟切向量(du,dv)相关，所以我们可以考虑由法截面截取的曲线的法曲率。&lt;/p&gt;
 &lt;h4 id=&#34;主曲率和主方向&#34;&gt;主曲率和主方向
 &lt;/h4&gt;&lt;p&gt;每点的法曲率的最大值和最小值称为该点的两个主曲率，两个方向称为该点的主方向。&lt;/p&gt;
 &lt;h4 id=&#34;平均曲率和gauss曲率&#34;&gt;平均曲率和gauss曲率
-&lt;/h4&gt;&lt;p&gt;两个主曲率之和是平均曲率，两个主曲率之积是gauss曲率。gauss曲率在黎曼流形上的推广是截面曲率。&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;记主曲率为 $k_1,k_2$。采用平均值的约定，平均曲率为 $H=(k_1&amp;#43;k_2)/2$，高斯曲率为 $K=k_1 k_2$。gauss曲率在黎曼流形上的推广是截面曲率。&lt;/p&gt;
 &lt;h4 id=&#34;曲面上自然标架场和微分&#34;&gt;曲面上自然标架场和微分
-&lt;/h4&gt;&lt;p&gt;曲面上的自然标架場是$\{ r_1,r_2,n  \}$,记第一基本形式的张量为$g_{\alpha \beta}$，它的逆是$g^{\alpha \beta}$,第二基本形式张量为$b_{\alpha \beta}$,它的逆是$b^{\alpha \beta}$,&lt;/p&gt;
-&lt;p&gt;如果命$b_{\alpha}^{\gamma}=b_{\alpha t}g^{t \gamma}$为指标的上升,以后指标的上升与下降都是这样的关系。&lt;/p&gt;
-&lt;p&gt;那么自然标架的微分
-&lt;/p&gt;
-&lt;div&gt;$$\frac{\partial r_{\alpha}}{\partial u^{\beta}}= b_{\alpha \beta}n&amp;#43;r_{\gamma}\Gamma^{\gamma}_{\alpha \beta}$$&lt;/div&gt;&lt;p&gt;和&lt;/p&gt;
-&lt;div&gt;$$\frac{\partial n}{\partial u^{\beta}}=-b_{\beta}^{\gamma}r_{\gamma}$$&lt;/div&gt;&lt;p&gt;计&lt;/p&gt;
-&lt;div&gt;$$\Gamma^{\gamma}_{\alpha \beta}=g^{\gamma i}\Gamma _{i\alpha \beta}$$&lt;/div&gt;&lt;p&gt;（指标的上升）,&lt;/p&gt;
-&lt;div&gt;$$\Gamma _{\gamma \alpha \beta}=\frac{1}{2}\left(\frac{\partial g _{\alpha \gamma}}{\partial u^{\beta}}&amp;#43;\frac{\partial g _{ \gamma \beta}}{\partial u^{\alpha}}-\frac{\partial g _{\alpha \beta}}{\partial u^{\gamma}}\right)$$&lt;/div&gt;&lt;div&gt;$$\Gamma^{\gamma}_{\alpha \beta}=g^{\gamma i}\Gamma _{i\alpha \beta}=\frac{1}{2}g^{\gamma i}\left(\frac{\partial g _{\alpha \gamma}}{\partial u^{\beta}}&amp;#43;\frac{\partial g _{ \gamma \beta}}{\partial u^{\alpha}}-\frac{\partial g _{\alpha \beta}}{\partial u^{\gamma}}\right)$$&lt;/div&gt;&lt;p&gt;
-由上知自然标架的christoffel符号是內蕴的
+&lt;/h4&gt;&lt;p&gt;曲面的自然标架为 $(r_1,r_2,n)$。记第一、第二基本形式的系数为 $g_{\alpha\beta}$ 和 $b_{\alpha\beta}$。逆度量 $g^{\alpha\beta}$ 用于升指标，例如 $b_\alpha{}^\gamma=b_{\alpha t}g^{t\gamma}$。下文对重复出现的一上一下指标求和。&lt;/p&gt;
+&lt;p&gt;那么自然标架的微分&lt;/p&gt;
+&lt;div&gt;$$
+\frac{\partial r_{\alpha}}{\partial u^{\beta}}= b_{\alpha \beta}n&amp;#43;r_{\gamma}\Gamma^{\gamma}_{\alpha \beta}
+$$&lt;/div&gt;&lt;p&gt;单位法向量的导数为&lt;/p&gt;
+&lt;div&gt;$$
+\frac{\partial n}{\partial u^{\beta}}=-b_{\beta}^{\gamma}r_{\gamma}
+$$&lt;/div&gt;&lt;p&gt;升起第一个指标可得&lt;/p&gt;
+&lt;div&gt;$$
+\Gamma^{\gamma}_{\alpha \beta}=g^{\gamma i}\Gamma _{i\alpha \beta}
+$$&lt;/div&gt;&lt;p&gt;（指标的上升）,&lt;/p&gt;
+&lt;div&gt;$$
+\Gamma _{\gamma \alpha \beta}=\frac{1}{2}\left(\frac{\partial g _{\alpha \gamma}}{\partial u^{\beta}}&amp;#43;\frac{\partial g _{ \gamma \beta}}{\partial u^{\alpha}}-\frac{\partial g _{\alpha \beta}}{\partial u^{\gamma}}\right)
+$$&lt;/div&gt;&lt;div&gt;$$
+\Gamma^{\gamma}_{\alpha \beta}=g^{\gamma i}\Gamma _{i\alpha \beta}=\frac{1}{2}g^{\gamma i}\left(\frac{\partial g _{\alpha i}}{\partial u^{\beta}}&amp;#43;\frac{\partial g _{i\beta}}{\partial u^{\alpha}}-\frac{\partial g _{\alpha \beta}}{\partial u^{i}}\right)
+$$&lt;/div&gt;&lt;p&gt;由上知自然标架的christoffel符号是內蕴的
 证明见微分几何初步(陈维桓)P.128&lt;/p&gt;
 &lt;h4 id=&#34;曲面唯一性定理&#34;&gt;曲面唯一性定理
 &lt;/h4&gt;&lt;p&gt;（在刚体变换意义下）在$E^3$中，第一基本形式和第二基本形式决定了唯一一个曲面&lt;/p&gt;
 &lt;p&gt;自然标架场的微分方程组是&lt;/p&gt;
-&lt;div&gt;$$d\left(\begin{matrix}
-r _{1}\\\\
-r _{2}\\\\
+&lt;div&gt;$$
+d\left(\begin{matrix}
+r _{1}\\
+r _{2}\\
 n
-\end{matrix}\right)=\left(\begin{matrix}\left(\Gamma^{\gamma} _{1 \beta}r _{\gamma}&amp;#43;b _{1 \beta}n\right)d\beta\\\\
-\left(\Gamma^{\gamma} _{2 \beta}r _{\gamma}&amp;#43;b _{2 \beta}n\right)d\beta\\\\
-\left(-b^{\gamma} _{\beta}r _{\gamma}\right)d\beta
-\end{matrix}\right)$$&lt;/div&gt;&lt;p&gt;
-这是个偏微分方程组，如果给定第一基本量，和第二基本量，再给定初始条件，和&lt;/p&gt;
-&lt;div&gt;$$dd\left(\begin{matrix}
-r _{1}\\\\
-r _{2}\\\\
+\end{matrix}\right)=\left(\begin{matrix}\left(\Gamma^{\gamma} _{1 \beta}r _{\gamma}&amp;#43;b _{1 \beta}n\right)du^\beta\\
+\left(\Gamma^{\gamma} _{2 \beta}r _{\gamma}&amp;#43;b _{2 \beta}n\right)du^\beta\\
+\left(-b^{\gamma} _{\beta}r _{\gamma}\right)du^\beta
+\end{matrix}\right)
+$$&lt;/div&gt;&lt;p&gt;如果这个标架方程有解，其各分量都必须满足&lt;/p&gt;
+&lt;div&gt;$$
+d^2\left(\begin{matrix}
+r _{1}\\
+r _{2}\\
 n
-\end{matrix}\right)=0$$&lt;/div&gt;&lt;p&gt;,(dd是二次外微分，化简得到Gauss-Codazzi方程)，那么存在唯一的自然标架場是方程的解。&lt;/p&gt;
+\end{matrix}\right)=0
+$$&lt;/div&gt;&lt;p&gt;其中 $d^2=0$ 是外微分的性质。把标架方程代入这一恒等式，即可导出 Gauss–Codazzi 相容条件。&lt;/p&gt;
 &lt;h4 id=&#34;gauss-codazzi方程&#34;&gt;Gauss-Codazzi方程
-&lt;/h4&gt;&lt;p&gt;记$R^{\delta} _{\alpha\beta\gamma}=\frac{\partial \Gamma^{\delta} _{\alpha\gamma}}{\partial u^{\beta}}-\frac{\partial \Gamma^{\delta} _{\alpha\gamma}}{\partial u^{\beta}}&amp;#43;\Gamma^{\eta} _{\alpha\beta}\Gamma^{\delta} _{\eta\beta}-\Gamma^{\eta} _{\alpha\gamma}\Gamma^{\delta} _{\eta\beta}$,同理$R _{\delta\alpha\beta\gamma}=g _{\delta\eta}R^{\eta} _{\alpha\beta\gamma}$
-那么$R^{\delta} _{\alpha\beta\gamma}=b _{\alpha\beta}b _{\gamma}^{\delta}-b _{\alpha\gamma}b _{\beta}^{\delta}$或者$R _{\delta\alpha\beta\gamma}=-\left(b _{\delta\beta}b _{\alpha\gamma}-b _{\delta\gamma}b _{\alpha\beta}\right)$称为gauss方程，
-$\frac{\partial b _{\alpha\beta}}{\partial u^{\gamma}}-\frac{\partial b _{\alpha\gamma}}{\partial u^{\beta}}=b _{\beta\delta}\Gamma^{\delta} _{\alpha\gamma}-b _{\gamma\delta}\Gamma^{\delta} _{\alpha\beta}$称为Codazzi方程.曲面方程的存在的充分必要条件是满足Gauss-codazzi方程。&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;记 $\partial_\beta=\partial/\partial u^\beta$，采用 $R(r_\beta,r_\gamma)r_\alpha=R^\delta{}_{\alpha\beta\gamma}r_\delta$ 及 $R(X,Y)=[\nabla_X,\nabla_Y]-\nabla_{[X,Y]}$ 的符号约定。曲率张量与第二基本形式满足 Gauss 方程：&lt;/p&gt;
+&lt;div&gt;$$
+\begin{aligned}
+R^\delta{}_{\alpha\beta\gamma}
+ &amp;amp;=\partial_\beta\Gamma^\delta_{\alpha\gamma}
+   -\partial_\gamma\Gamma^\delta_{\alpha\beta}
+   &amp;#43;\Gamma^\eta_{\alpha\gamma}\Gamma^\delta_{\eta\beta}
+   -\Gamma^\eta_{\alpha\beta}\Gamma^\delta_{\eta\gamma}\\
+ &amp;amp;=b_{\alpha\gamma} b_\beta{}^\delta-b_{\alpha\beta} b_\gamma{}^\delta.
+\end{aligned}
+$$&lt;/div&gt;&lt;p&gt;Codazzi 方程为 $\nabla_\gamma b_{\alpha\beta}=\nabla_\beta b_{\alpha\gamma}$。这两组方程是第一、第二基本形式局部实现为欧氏三维空间中曲面的相容条件。&lt;/p&gt;
 &lt;h4 id=&#34;gauss-theorem&#34;&gt;gauss theorem
 &lt;/h4&gt;&lt;p&gt;求$\frac{Ldu^2&amp;#43;2Mdudv&amp;#43;Ndv^2}{Edu^2&amp;#43;2Fdudv&amp;#43;Gdv^2}$,的最大值和最小值之积是$\frac{|b|}{|g|}=|b||g^{-1}|$,因为$R _{\delta\alpha\beta\gamma}=g _{\delta\eta}R^{\eta} _{\alpha\beta\gamma}$，可以看出gauss曲率的值是等矩不变量。&lt;sup id=&#34;fnref:3&#34;&gt;&lt;a href=&#34;#fn:3&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
 &lt;h4 id=&#34;测地曲率测地挠率&#34;&gt;测地曲率，测地挠率
 &lt;/h4&gt;&lt;p&gt;在曲面S上有曲线$u^{\alpha}\left(s\right)$,在曲线上取正交正规坐标架&lt;/p&gt;
 &lt;p&gt;$e _{i}$,其中$e _{1}=\frac{dr\left(s\right)}{ds}$,$e _{2}=n\times e _{1}$,$e _{3}=n$,&lt;/p&gt;
 &lt;p&gt;对坐标架微分得到&lt;/p&gt;
-&lt;div&gt;$$d\left(\begin{matrix}\
-e _{1}\left(s\right)\\\\
-e _{2}\left(s\right)\\\\
+&lt;div&gt;$$
+d\left(\begin{matrix}
+e _{1}\left(s\right)\\
+e _{2}\left(s\right)\\
 e _{3}\left(s\right)
-\end{matrix}\right)=M\left(\begin{matrix}\
-e _{1}\left(s\right)\\\\
-e _{2}\left(s\right)\\\\
+\end{matrix}\right)=M\left(\begin{matrix}
+e _{1}\left(s\right)\\
+e _{2}\left(s\right)\\
 e _{3}\left(s\right)
-\end{matrix}\right)ds$$&lt;/div&gt;&lt;p&gt;,由上知M是反对称矩阵，那么$M _{12}$称为测地曲率，$M _{23}$称为测地挠率，$M _{13}$是曲线的法曲率.&lt;/p&gt;
-&lt;p&gt;$M _{12}=\left(n\times e _1\right)*e^{`} _1=\left(n,e _1,e^{&amp;#39;} _1\right)$,其中三个量都是保长不变量，所以测地曲率是保长不变量。&lt;/p&gt;
+\end{matrix}\right)ds
+$$&lt;/div&gt;&lt;p&gt;这里 $M$ 是反对称矩阵，其中 $M _{12}$称为测地曲率，$M _{23}$称为测地挠率，$M _{13}$是曲线的法曲率.&lt;/p&gt;
+&lt;p&gt;$M _{12}=\left(n\times e _1\right)\cdot e&amp;#39;_1=\left(n,e _1,e&amp;#39;_1\right)$,其中三个量都是保长不变量，所以测地曲率是保长不变量。&lt;/p&gt;
 &lt;h4 id=&#34;测地线&#34;&gt;测地线
 &lt;/h4&gt;&lt;p&gt;曲面上测地曲率等于0的曲线&lt;/p&gt;
 &lt;h4 id=&#34;曲面上向量场的平行移动&#34;&gt;曲面上向量场的平行移动
@@ -7934,9 +8183,9 @@ e _{3}\left(s\right)
 &lt;/h3&gt;&lt;h4 id=&#34;definition流形的凸性&#34;&gt;Definition（流形的凸性）
 &lt;/h4&gt;&lt;p&gt;可定向流形流形的方向是单射。（准确的说可定向流形有一个类似gauss映射的推广函数，它是单射）&lt;/p&gt;
 &lt;h4 id=&#34;梯度算子&#34;&gt;梯度算子
-&lt;/h4&gt;&lt;p&gt;梯度算子并不是微分算子，它是$C^{\infty}\left(M\right)\to TM$即光滑函数到切空间的映射。&lt;/p&gt;
-&lt;p&gt;他有两个作用，第一个就是定义所说的可以通过度量张量来表示$X\left(f\right)$,&lt;/p&gt;
-&lt;p&gt;第二个作用是梯度算子的结果是所有$|X|_g=1,X\in TM$,使得$X\left(f\right)$最大的切方向。&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;给定黎曼度量 $g$，梯度算子将光滑函数 $f$ 映为向量场 $\operatorname{grad}f$。&lt;/p&gt;
+&lt;p&gt;它由 $g(\operatorname{grad} f,X)=df(X)=X(f)$ 唯一确定。&lt;/p&gt;
+&lt;p&gt;在梯度非零的点，将梯度归一化便得到方向导数最大的单位切向量。&lt;/p&gt;
 &lt;h4 id=&#34;ricci-flow&#34;&gt;Ricci flow
 &lt;/h4&gt;&lt;p&gt;给一个黎曼流形M,配有黎曼度量$g _{0}$.&lt;/p&gt;
 &lt;p&gt;假设度量矩阵g是关于t的函数，且这个函数由常微分方程组$\frac{dg _{ij}}{dt}=-2 R _{ij}$，初始条件$g\left(0\right)=g _0$确定。$R _{ij}$是Ricci tensor.那么$g\left(t\right)$是Ricci flow&lt;/p&gt;
@@ -7946,7 +8195,8 @@ e _{3}\left(s\right)
 &lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://blog.csdn.net/weixin_30415801/article/details/96829679&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;这里&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;laplace算子在流形上的推广为拉普拉斯-贝尔特拉米算子,在微分形式上的推广是拉普拉斯–德拉姆算子。&lt;/p&gt;
-&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;[https://baike.baidu.com/item/%E6%8B%89%E6%99%AE%E6%8B%89%E6%96%AF-%E8%B4%9D%E5%B0%94%E7%89%B9%E6%8B%89%E7%B1%B3%E7%AE%97%E5%AD%90/19136598?fr=aladdin]%28https://baike.baidu.com/item/%e6%8b%89%e6%99%ae%e6%8b%89%e6%96%af-%e8%b4%9d%e5%b0%94%e7%89%b9%e6%8b%89%e7%b1%b3%e7%ae%97%e5%ad%90/19136598?fr=aladdin%29&#34; &gt;拉普拉斯-贝尔特拉米算子&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://baike.baidu.com/item/%e6%8b%89%e6%99%ae%e6%8b%89%e6%96%af-%e8%b4%9d%e5%b0%94%e7%89%b9%e6%8b%89%e7%b1%b3%e7%ae%97%e5%ad%90/19136598&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;拉普拉斯–贝尔特拉米算子&lt;/a&gt;&lt;/p&gt;
 &lt;h4 id=&#34;stokes公式&#34;&gt;Stokes公式
 &lt;/h4&gt;&lt;p&gt;在Rudin的一书中有Stokes公式的&lt;a class=&#34;link&#34; href=&#34;https://zhuanlan.zhihu.com/p/23870023&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;证明&lt;/a&gt;&lt;/p&gt;
@@ -12905,12 +13155,12 @@ A: 目前Zig不直接输出专为Emscripten定制代码。需自己对接JS glue
 					&lt;td&gt;a是否是奇数&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
-					&lt;td&gt;.和$&lt;/td&gt;
-					&lt;td&gt;($) :: (a -&amp;gt; b) -&amp;gt; a -&amp;gt; b 和(.) :: (b -&amp;gt; c) -&amp;gt; (a -&amp;gt; b) -&amp;gt; a -&amp;gt; c，详细解释见下&lt;/td&gt;
+					&lt;td&gt;&lt;code&gt;(.)&lt;/code&gt; 和 &lt;code&gt;($)&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;&lt;code&gt;(.) :: (b -&amp;gt; c) -&amp;gt; (a -&amp;gt; b) -&amp;gt; a -&amp;gt; c&lt;/code&gt; 是函数复合；&lt;code&gt;($) :: (a -&amp;gt; b) -&amp;gt; a -&amp;gt; b&lt;/code&gt; 是函数应用。&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
-					&lt;td&gt;&lt;/td&gt;
-					&lt;td&gt;取出列表的前n个元素&lt;/td&gt;
+					&lt;td&gt;&lt;code&gt;take n&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;取出列表的前 &lt;code&gt;n&lt;/code&gt; 个元素&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;map a [1,2..]&lt;/td&gt;
@@ -12950,30 +13200,6 @@ A: 目前Zig不直接输出专为Emscripten定制代码。需自己对接JS glue
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;asin&lt;/td&gt;
-					&lt;td&gt;&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;&lt;/td&gt;
-					&lt;td&gt;&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;&lt;/td&gt;
-					&lt;td&gt;&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;&lt;/td&gt;
-					&lt;td&gt;&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;&lt;/td&gt;
-					&lt;td&gt;&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;&lt;/td&gt;
-					&lt;td&gt;&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;&lt;/td&gt;
 					&lt;td&gt;&lt;/td&gt;
 			&lt;/tr&gt;
 	&lt;/tbody&gt;
@@ -13261,85 +13487,95 @@ A: 目前Zig不直接输出专为Emscripten定制代码。需自己对接JS glue
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;上面的Circle和Rectangel是两个算子，Circle作用两个参数,且这两个参数分属Float 类型。Shape则是两个算子所属的类型。&lt;/p&gt;
-&lt;p&gt;上面虽然讲Haskell秉承万物皆算子，但是上面的Shape和Mybool却不是算子，实际上类型都不是算子，比如Integer（haskell没有把它看作算子，但是却看成函子，详细见下）。&lt;/p&gt;
-&lt;p&gt;带参数的类型,这个参数表示的是类型。&lt;/p&gt;
+&lt;p&gt;这里要区分值和类型。比如，&lt;code&gt;Circle&lt;/code&gt; 接受两个 &lt;code&gt;Float&lt;/code&gt; 值，构造一个 &lt;code&gt;Shape&lt;/code&gt; 值。类型构造器则可以接受类型参数：&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#abb2bf;background-color:#282c34;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;
 &lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; style=&#34;color:#abb2bf;background-color:#282c34;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#abb2bf;background-color:#282c34;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-haskell&#34; data-lang=&#34;haskell&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#c678dd&#34;&gt;data&lt;/span&gt; &lt;span style=&#34;color:#e5c07b&#34;&gt;Node&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;a&lt;/span&gt; &lt;span style=&#34;color:#56b6c2&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e5c07b&#34;&gt;Cons&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;a&lt;/span&gt; (&lt;span style=&#34;color:#e5c07b&#34;&gt;Node&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;a&lt;/span&gt;)
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#abb2bf;background-color:#282c34;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-haskell&#34; data-lang=&#34;haskell&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#c678dd&#34;&gt;data&lt;/span&gt; &lt;span style=&#34;color:#e5c07b&#34;&gt;Node&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;a&lt;/span&gt; &lt;span style=&#34;color:#56b6c2&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#e5c07b&#34;&gt;Cons&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;a&lt;/span&gt; (&lt;span style=&#34;color:#e5c07b&#34;&gt;Node&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;a&lt;/span&gt;)
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;这只有一个算子，那就是Cons 。它作用于两个参数,这两个参数属于类型 a和 (Node a)。系统找不到类型a的定义，自然表明它是任何类型，Node a则是引用了自身的定义。&lt;/p&gt;
-&lt;p&gt;Node a是Cons算子属于的类型.&lt;/p&gt;
-&lt;p&gt;上面讲Haskell没有把Shape等视为算子，但是Haskell却把Shape 和Node a等视为函子。因为它是类型到类型的映射，比如Shape 是常量 ,而Node  则是把类型a映射为 Node,即a-&amp;gt;Node a。Node a也是函子，只不过它是常量。&lt;/p&gt;
-&lt;p&gt;所有类型都视为函子。&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;&lt;code&gt;Node&lt;/code&gt; 接受类型参数 &lt;code&gt;a&lt;/code&gt;，得到类型 &lt;code&gt;Node a&lt;/code&gt;。数据构造器 &lt;code&gt;Cons&lt;/code&gt; 接受一个 &lt;code&gt;a&lt;/code&gt; 类型的值和一个 &lt;code&gt;Node a&lt;/code&gt; 类型的值，返回一个新的 &lt;code&gt;Node a&lt;/code&gt;。要让 &lt;code&gt;Node&lt;/code&gt; 成为 &lt;code&gt;Functor&lt;/code&gt; 的实例，还需要定义如何把函数作用到其中的元素上。&lt;/p&gt;
 &lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://www.cnblogs.com/livewithnorest/archive/2012/08/02/2620718.html&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
-    &gt;https://www.cnblogs.com/livewithnorest/archive/2012/08/02/2620718.html&lt;/a&gt;)&lt;/p&gt;
+    &gt;相关学习笔记&lt;/a&gt;&lt;/p&gt;
 &lt;h4 id=&#34;范畴和函子&#34;&gt;范畴和函子
 &lt;/h4&gt;&lt;p&gt;这里是&lt;a class=&#34;link&#34; href=&#34;https://en.wikipedia.org/wiki/Functor&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;范畴和函子定义&lt;/a&gt;&lt;/p&gt;
 &lt;h5 id=&#34;范畴&#34;&gt;范畴
 &lt;/h5&gt;&lt;ul&gt;
-&lt;li&gt;范畴C包含&amp;quot;物件&amp;quot;，记为obj(C)(比如拓扑空间的开集就是Hausdoff空间的物件)&lt;/li&gt;
-&lt;li&gt;范畴C包含态射或者箭头，改态射将物件a映射为物件b,记为$Hom_C \left(a,b\right)$&lt;/li&gt;
-&lt;li&gt;范畴C,态射之间存在&amp;quot;作用&amp;quot;或者二元运算，称作态射的复合，这样的态射构成&amp;quot;幺半群（满足结合律和单位元）&amp;quot;。[^1]&lt;/li&gt;
+&lt;li&gt;范畴 $C$ 包含对象和对象之间的态射。对象 $A$ 到 $B$ 的态射全体记为 $\operatorname{Hom}_C(A,B)$。&lt;/li&gt;
+&lt;li&gt;若 $f:A\to B$、$g:B\to D$，可将它们复合为 $g\circ f:A\to D$。复合满足结合律，每个对象都有恒等态射。固定一个对象时，它到自身的态射在复合下构成幺半群。&lt;/li&gt;
 &lt;/ul&gt;
+&lt;div class=&#34;line-diagram&#34;&gt;
+&lt;p&gt;&lt;img src=&#34;../p/haskell%E5%AD%A6%E4%B9%A0/cate.png&#34;
+	width=&#34;700&#34;
+	height=&#34;666&#34;
+	srcset=&#34;../p/haskell%E5%AD%A6%E4%B9%A0/cate_hu_38def3108e0f2994.png 480w, ../p/haskell%E5%AD%A6%E4%B9%A0/cate_hu_d4dee6f1520c3745.png 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;范畴中的对象与态射&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;105&#34;
+		data-flex-basis=&#34;252px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;/div&gt;
 &lt;h5 id=&#34;函子&#34;&gt;函子
-&lt;/h5&gt;&lt;p&gt;设C和D为范畴，函子F是C到D的映射，满足&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;将C的每个物件$X\in C$映射至$F\left(X\right)\in D$上&lt;/li&gt;
-&lt;li&gt;将C的每个态射$f\in Hom_C\left(a,b\right)$映射至$F\left(f\right)\in Hom_D\left(F\left(a\right),F\left(b\right)\right)$&lt;/li&gt;
-&lt;li&gt;将C的态射的单位元映射到D的态射单位元&lt;/li&gt;
-&lt;li&gt;对”态射构成的幺半群“是“同态”。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;按照定义范畴有一堆集合，和箭头。&lt;/p&gt;
-&lt;p&gt;{% asset_img cate.png 范畴 %}&lt;/p&gt;
-&lt;p&gt;函子是范畴和范畴之间集合的箭头&lt;/p&gt;
-&lt;p&gt;{% asset_img functor.png 函子 %}&lt;/p&gt;
-&lt;p&gt;如上图，假设A,B是范畴1的集合，C,D是范畴2的集合，A到C的箭头是函子，B到D的箭头是函子，那么从A到B的箭头可以诱导C到D的箭头。&lt;/p&gt;
-&lt;p&gt;注意上面讲：类型类主要用来让函数（算子）接受不同类型的参数。&lt;/p&gt;
-&lt;p&gt;数学上函子不但联系了两个范畴的对象，还将两个范畴的箭头进行联系。而Haskell的类型系统只是完成了两个范畴对象的对应(没有给出映射)。&lt;/p&gt;
-&lt;p&gt;比如&lt;code&gt;[Int]&lt;/code&gt;联系了集合Int 和 [Int],并没有映射，它们之间也没有映射。&lt;/p&gt;
-&lt;p&gt;haskell有个类型类Functor,这里的Functor主要解决两个对应类型之间的诱导映射。每一个类型都联系了两个类型（比如Int类型联系了Int到自身），这里的Functor（它的核心是算子fmap）主要解决类型诱导的映射问题。&lt;/p&gt;
-&lt;p&gt;你已经注意到这里我说的函子都是数学上严格定义的函子，haskell的Functor虽然名字叫函子，它并非严格意义的函子，上面也说了：它是主要是解决类型诱导的映射。&lt;/p&gt;
+&lt;/h5&gt;&lt;p&gt;从范畴 $C$ 到范畴 $D$ 的协变函子 $F$ 把对象 $A$ 映到对象 $F(A)$，把态射 $f:A\to B$ 映到态射 $F(f):F(A)\to F(B)$，并保持恒等态射与复合：&lt;/p&gt;
+&lt;div&gt;$$
+F(\operatorname{id}_A)=\operatorname{id}_{F(A)},\qquad
+F(g\circ f)=F(g)\circ F(f).
+$$&lt;/div&gt;&lt;div class=&#34;line-diagram&#34;&gt;
+&lt;p&gt;&lt;img src=&#34;../p/haskell%E5%AD%A6%E4%B9%A0/functor.png&#34;
+	width=&#34;1316&#34;
+	height=&#34;793&#34;
+	srcset=&#34;../p/haskell%E5%AD%A6%E4%B9%A0/functor_hu_ac875ab32a0efa4d.png 480w, ../p/haskell%E5%AD%A6%E4%B9%A0/functor_hu_f7e81de352f187b1.png 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;函子同时映射对象与态射&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;165&#34;
+		data-flex-basis=&#34;398px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;在 Haskell 中，类型构造器 &lt;code&gt;f&lt;/code&gt; 描述对象的对应关系，&lt;code&gt;fmap&lt;/code&gt; 描述函数的对应关系。例如，列表构造器把类型 &lt;code&gt;a&lt;/code&gt; 映到 &lt;code&gt;[a]&lt;/code&gt;，而 &lt;code&gt;map&lt;/code&gt; 把函数 &lt;code&gt;a -&amp;gt; b&lt;/code&gt; 提升为逐个变换元素的函数 &lt;code&gt;[a] -&amp;gt; [b]&lt;/code&gt;。列表的 &lt;code&gt;Functor&lt;/code&gt; 实例可写为：&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#abb2bf;background-color:#282c34;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;
 &lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; style=&#34;color:#abb2bf;background-color:#282c34;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f&#34;&gt;1
 &lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f&#34;&gt;2
 &lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f&#34;&gt;3
 &lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f&#34;&gt;4
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#55595f&#34;&gt;5
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; style=&#34;color:#abb2bf;background-color:#282c34;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-haskell&#34; data-lang=&#34;haskell&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#c678dd&#34;&gt;class&lt;/span&gt; &lt;span style=&#34;color:#e5c07b&#34;&gt;Functor&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;f&lt;/span&gt; &lt;span style=&#34;color:#c678dd&#34;&gt;where&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;	&lt;span style=&#34;color:#e06c75&#34;&gt;fmap&lt;/span&gt;&lt;span style=&#34;color:#56b6c2&#34;&gt;::&lt;/span&gt; (&lt;span style=&#34;color:#e06c75&#34;&gt;a&lt;/span&gt;&lt;span style=&#34;color:#56b6c2&#34;&gt;-&amp;gt;&lt;/span&gt;&lt;span style=&#34;color:#e06c75&#34;&gt;a&lt;/span&gt;)&lt;span style=&#34;color:#56b6c2&#34;&gt;-&amp;gt;&lt;/span&gt;&lt;span style=&#34;color:#e06c75&#34;&gt;f&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;a&lt;/span&gt;&lt;span style=&#34;color:#56b6c2&#34;&gt;-&amp;gt;&lt;/span&gt;&lt;span style=&#34;color:#e06c75&#34;&gt;f&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;a&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#e06c75&#34;&gt;fmap&lt;/span&gt; &lt;span style=&#34;color:#56b6c2&#34;&gt;::&lt;/span&gt; (&lt;span style=&#34;color:#e06c75&#34;&gt;a&lt;/span&gt; &lt;span style=&#34;color:#56b6c2&#34;&gt;-&amp;gt;&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;b&lt;/span&gt;) &lt;span style=&#34;color:#56b6c2&#34;&gt;-&amp;gt;&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;f&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;a&lt;/span&gt; &lt;span style=&#34;color:#56b6c2&#34;&gt;-&amp;gt;&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;f&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;b&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#c678dd&#34;&gt;instance&lt;/span&gt; &lt;span style=&#34;color:#e5c07b&#34;&gt;Functor&lt;/span&gt; &lt;span style=&#34;color:#e5c07b&#34;&gt;[]&lt;/span&gt; &lt;span style=&#34;color:#c678dd&#34;&gt;where&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#e06c75&#34;&gt;fmap&lt;/span&gt; &lt;span style=&#34;color:#56b6c2&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#e06c75&#34;&gt;map&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;h4 id=&#34;单子&#34;&gt;单子
-&lt;/h4&gt;&lt;p&gt;设有范畴C,T是$C\to C$的函子，u是$c\to TC$的函子，v是$TTC\to TC$的函子，如果u，v满足$vTu=vuT=id$和$uTu=uuT:T^3C\to TC$,那么称$\left(T,u,v\right)$是C的单子。&lt;/p&gt;
-&lt;p&gt;haskell语言单子与数学上单子不同，主要体现在不严谨性，比如现在的haskell 的Monad的return函数在$TC$上没有定义,整个函数也没有定义在$TTC$&amp;hellip;,而且函数式编程语言的定义:自函子上的幺半群并非数学上的定义，应该是编程语言自己加的结构。&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;实例应满足 &lt;code&gt;fmap id = id&lt;/code&gt; 和 &lt;code&gt;fmap (g . h) = fmap g . fmap h&lt;/code&gt;，分别对应保持恒等态射和保持复合。&lt;a class=&#34;link&#34; href=&#34;https://www.haskell.org/onlinereport/haskell2010/haskellch6.html&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Haskell 2010 语言报告，第 6.3.5 节&lt;/a&gt;&lt;/p&gt;
+&lt;h4 id=&#34;单子&#34;&gt;单子
+&lt;/h4&gt;&lt;p&gt;范畴 $C$ 上的单子由自函子 $T:C\to C$ 和两个自然变换组成。单位 $\eta:\operatorname{Id}_C\Rightarrow T$ 在每个对象 $A$ 上给出态射 $A\to T(A)$，乘法 $\mu:T^2\Rightarrow T$ 把两层作用合并为一层。它们满足单位律和结合律：&lt;/p&gt;
+&lt;div&gt;$$
+\mu\circ T\eta=\mu\circ\eta T=\operatorname{id}_T,
+\qquad
+\mu\circ T\mu=\mu\circ\mu T.
+$$&lt;/div&gt;&lt;p&gt;在 Haskell 中，&lt;code&gt;pure :: a -&amp;gt; m a&lt;/code&gt; 对应单位，&lt;code&gt;join :: m (m a) -&amp;gt; m a&lt;/code&gt; 对应乘法。&lt;code&gt;Monad&lt;/code&gt; 的类型签名规定了这些操作的形状，具体实例还应满足单子律。&lt;/p&gt;
 &lt;h4 id=&#34;总结&#34;&gt;总结
-&lt;/h4&gt;&lt;p&gt;总结来说，haskell的重要概念都是围绕两个元素服务的1:算子，2:函子。&lt;/p&gt;
-&lt;p&gt;其中函子(数学上的严格定义)在haskell表现为:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;定义新的类型 &amp;mdash; 将范畴映射为另一范畴。（函子）&lt;/li&gt;
-&lt;li&gt;&amp;ldquo;算子类&amp;rdquo;&amp;mdash;函子诱导的映射（不论是haskell的Functor,Manod都属于这一概念）。&lt;/li&gt;
-&lt;/ul&gt;
+&lt;/h4&gt;&lt;p&gt;我最初从“算子”的角度理解 Haskell。学到 &lt;code&gt;Functor&lt;/code&gt; 后，列表给了我一个具体的例子：写出 &lt;code&gt;[a]&lt;/code&gt; 可以描述元素的类型，使用 &lt;code&gt;fmap&lt;/code&gt; 则能把对元素的操作提升为对整个列表的操作。&lt;/p&gt;
 &lt;p&gt;本文也有弊端，一方面本文试图从数学角度统一解释，但是文章叙述确实参杂各种工程术语，并且文章也叙述了很细小的工程细节，希望以后能够修改本文。&lt;/p&gt;
 &lt;p&gt;像haskell这一类语言简直是数学专业的神器，懊悔发现这门语言太晚！&lt;/p&gt;
 &lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://www.oreilly.com/library/view/parallel-and-concurrent/9781449335939/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
-    &gt;Parallel and Concurrent Programming in Haskell[Book]&lt;/a&gt;&lt;/p&gt;
-&lt;div class=&#34;footnotes&#34; role=&#34;doc-endnotes&#34;&gt;
-&lt;hr&gt;
-&lt;ol&gt;
-&lt;li id=&#34;fn:1&#34;&gt;
-&lt;p&gt;加引号是因为复合这个作用并不能作用在所有态射上，而群是要求所有元素都可作用。&amp;#160;&lt;a href=&#34;#fnref:1&#34; class=&#34;footnote-backref&#34; role=&#34;doc-backlink&#34;&gt;&amp;#x21a9;&amp;#xfe0e;&lt;/a&gt;&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ol&gt;
-&lt;/div&gt;</description>
+    &gt;Parallel and Concurrent Programming in Haskell[Book]&lt;/a&gt;&lt;/p&gt;</description>
         </item>
         <item>
         <title>Hugo&#43;github搭建博客</title>
@@ -13348,8 +13584,7 @@ A: 目前Zig不直接输出专为Emscripten定制代码。需自己对接JS glue
         
         <guid>https://wujilingfeng.github.io/p/hugo-github%E6%90%AD%E5%BB%BA%E5%8D%9A%E5%AE%A2/</guid>
         <description>&lt;img src="https://wujilingfeng.github.io/p/hugo-github%E6%90%AD%E5%BB%BA%E5%8D%9A%E5%AE%A2/shumu.png" alt="Featured image of post Hugo&#43;github搭建博客" /&gt;&lt;p&gt;hugo 似乎的确存在很多bug。&lt;/p&gt;
-&lt;p&gt;stack主题对于baseurl的路径处理有bug，例如当baseurl = &lt;a class=&#34;link&#34; href=&#34;https://wujilingfeng.github.io/myblog/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
-    &gt;https://wujilingfeng.github.io/myblog/&lt;/a&gt;时，生成的网页内容路径会自动添加myblog。&lt;/p&gt;
+&lt;p&gt;stack主题对于baseurl的路径处理有bug，例如当&lt;code&gt;baseURL = &amp;quot;https://wujilingfeng.github.io/myblog/&amp;quot;&lt;/code&gt; 时，生成的网页内容路径会自动添加myblog。&lt;/p&gt;
 &lt;p&gt;stack主题对于文章的语言分类是以md的文件名中缀&lt;code&gt;zh-cn&lt;/code&gt;,&lt;code&gt;en&lt;/code&gt;,&lt;code&gt;ar&lt;/code&gt;来进行区分的。&lt;/p&gt;
 </description>
         </item>

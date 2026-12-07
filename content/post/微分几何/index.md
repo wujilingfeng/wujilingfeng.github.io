@@ -15,65 +15,64 @@ title = '微分几何'
 ### 经典微分几何
 #### 定理1
 
-参数t是弧长参数s，的充分必要条件是$\|r^{'} \left(t\right)\|=1$
+对正则曲线 $r(t)$，弧长满足 $ds=\|r'(t)\|\,dt$。因此，若 $\|r'(t)\|=1$，参数 $t$ 与正向弧长只差一个常数。下文未加说明时均以弧长 $s$ 为参数。
 
-proof: $\|r^{'} \left(t\right)\|dt=ds$
-本文以下未加说明，参数全部是弧长参数
 #### 有向正则曲线
 
-* $t\left(u\right)$三次可微
+取三次连续可微的曲线 $r$，并要求 $r'(t)\ne0$。
 
-* $t^{‘}$不为0
-
-  
 #### 曲线的主法向量
-$r^{``}\left(s\right)$是曲线的主法向量，模长为曲率k(s是弧长)
-#### frenet标架场和挠率
-记$r^{‘}=\alpha,r^{“}=k\beta,\gamma=\alpha\times\beta$,则$\alpha,\beta,\gamma$是frenet标架场，$\|\gamma^{‘}\|=\tau$为挠率
-#### frenet矩阵
 
-$$\left(\begin{matrix}\
-\alpha^{'}\\\\
-\beta^{'}\\\\
-\gamma^{‘}
+沿弧长参数有 $\kappa(s)=\|r''(s)\|$。在 $\kappa>0$ 的区间上，单位主法向量为 $\beta=r''/\kappa$。
+
+#### Frenet 标架与挠率
+
+记 $\alpha=r'$ 为单位切向量，$\gamma=\alpha\times\beta$ 为副法向量。标架 $(\alpha,\beta,\gamma)$ 的有符号挠率由 $\gamma'=-\tau\beta$ 确定，因此 $\|\gamma'\|=|\tau|$。
+
+#### Frenet 矩阵
+
+$$
+\left(\begin{matrix}
+\alpha'\\
+\beta'\\
+\gamma'
 \end{matrix}\right)=\left(\begin{matrix}
-0&k&0\\\\
--k&0&\tau\\\\
+0&\kappa&0\\
+-\kappa&0&\tau\\
 0&-\tau&0
 \end{matrix}\right)\left(\begin{matrix}
-\alpha\\\\
-\beta\\\\
+\alpha\\
+\beta\\
 \gamma
-\end{matrix}\right)$$
-其实对于正交坐标架他的微分矩阵都是反对称的
+\end{matrix}\right)
+$$
 
-有如下命题:
-
-
-$A^TA=I,dA^TA+A^TdA=0,A=I,dA+dA^T=0$ **
+正交标架的微分矩阵是反对称矩阵。事实上，由 $A^TA=I$ 得 $(dA)^TA+A^T dA=0$，所以 $A^T dA$ 反对称。
 
 #### 曲线基本定理
-在3维空间中给定矩阵F，坐标架$\alpha,\beta,\gamma$（不一定正交，不一定单位模长）
-$$d\left(\begin{matrix}
-\alpha\\\\
-\beta\\\\
+给定曲率 $\kappa(s)>0$ 与挠率 $\tau(s)$，将上面的 Frenet 系数矩阵记为 $F(s)$。标架满足
+
+$$
+d\left(\begin{matrix}
+\alpha\\
+\beta\\
 \gamma
 \end{matrix}\right)=F\left(\begin{matrix}
-\alpha\\\\
-\beta\\\\
+\alpha\\
+\beta\\
 \gamma
-\end{matrix}\right)ds$$
-这是线性常微分方程，给定初始$\alpha^0,\beta^0 \gamma^0$.则曲线唯一确定（相差一个刚体变换）。
+\end{matrix}\right)ds
+$$
+
+给定初始正交标架，线性常微分方程唯一确定整个标架。再对 $r'=\alpha$ 积分，便得到曲线。改变初始点和初始定向标架，只会给曲线施加平移和旋转。
 
 #### 隐函数定理
 
-对于方程组$0=y_i\left(x_j...\right),n \le i>0 ,m \le j>0,m>n$,若有,$\frac{\partial \left(y_1,y_2..y_n\right)}{\partial \left(x_1,..x_n\right)}$满秩，那么$x_1,..x_n$可以表示成$x_{n+1}...x_m$的函数
+设 $F(u,v)=0$ 是 $n$ 个连续可微的方程，其中 $u\in\mathbb R^n$、$v\in\mathbb R^{m-n}$。若在解 $(u_0,v_0)$ 处，关于 $u$ 的雅可比矩阵 $D_uF$ 可逆，则在该点附近存在唯一的可微函数 $u=g(v)$ 且 $g(v_0)=u_0$。对恒等式 $F(g(v),v)=0$ 求导，可得
 
-*proof *:
-
-$\frac{\partial y}{\partial x}dx=0$,得到$\frac{\partial \left(y_1,y_2..y_n\right)}{\partial \left(x_1,..x_n\right)}\left(dx_1..\right)=-\frac{\partial \left(y_1,y_2..y_n\right)}{\partial \left(x_{n+1},..x_m\right)}\left(dx_{n+1}...\right)$,
-
-左边存在逆矩阵，乘到右边，再积分即得证。
+$$
+Dg(v)=-[D_uF(g(v),v)]^{-1}D_vF(g(v),v).
+$$
 
 #### 正则曲面
 
@@ -81,27 +80,40 @@ $\frac{\partial y}{\partial x}dx=0$,得到$\frac{\partial \left(y_1,y_2..y_n\rig
 
 #### 曲面的第一基本形式
 
-曲面的度量张量称为第一基本形式$$\left(\begin{matrix}
-E&F\\\\
+第一基本形式在局部坐标下的矩阵为
+
+$$
+\left(\begin{matrix}
+E&F\\
 F&G
-\end{matrix}\right)$$或者$ds^2=Edu^2+2Fdudv+Gdv^2$
-度量g还有重要的写法是
-$$A=\left(\begin{matrix}
-\sqrt{E}&\frac{F}{\sqrt{E}}\\\\
+\end{matrix}\right)
+$$
+
+对应的线元为 $ds^2=E\,du^2+2F\,du\,dv+G\,dv^2$。度量矩阵 $g$ 也可分解为
+
+$$
+A=\left(\begin{matrix}
+\sqrt{E}&\frac{F}{\sqrt{E}}\\
 0&\sqrt{G-\frac{F^2}{E}}
-\end{matrix}\right),g=A^TA$$
-用来求平均曲率和gauss曲率。
+\end{matrix}\right),g=A^TA
+$$
+
+结合第二基本形式，可以求出平均曲率和高斯曲率。
 #### 曲面上正交参数的存在性（不是等温坐标系）[^2]
 
 #### 曲面的第二基本形式
 
-设n为曲面点p处的法向量($du\wedge dv$),那么$<d^2 r,n>$为第二基本形式，因为$<dr,n>=0$,所以$<d^2 r,n>=-<dr, dn >$
+设 $n$ 为曲面的单位法向量。第二基本形式为 $\langle d^2r,n\rangle$。由 $\langle dr,n\rangle=0$ 求导，可得 $\langle d^2r,n\rangle=-\langle dr,dn\rangle$。
 
 #### 曲面上曲线的法曲率
 
-$<d^2 r\left(s\right),n>$称为曲线的法曲率，s为弧长参数.
+设 $s$ 为曲线上按弧长取的参数，$n$ 为曲面的单位法向量。曲线的有符号法曲率为 $\kappa_n=\langle r''(s),n\rangle$。
 
-经过化简的到$$\frac{Ldu^2+2Mdudv+Ndv^2}{ds^2}=\frac{Ldu^2+2Mdudv+Ndv^2}{Edu^2+2Fdudv+Gdv^2}$$
+将第一、第二基本形式代入，得到
+
+$$
+\frac{Ldu^2+2Mdudv+Ndv^2}{ds^2}=\frac{Ldu^2+2Mdudv+Ndv^2}{Edu^2+2Fdudv+Gdv^2}
+$$
 
 由式子知道法曲率只跟切向量(du,dv)相关，所以我们可以考虑由法截面截取的曲线的法曲率。
 
@@ -111,26 +123,40 @@ $<d^2 r\left(s\right),n>$称为曲线的法曲率，s为弧长参数.
 
 #### 平均曲率和gauss曲率
 
-两个主曲率之和是平均曲率，两个主曲率之积是gauss曲率。gauss曲率在黎曼流形上的推广是截面曲率。
+记主曲率为 $k_1,k_2$。采用平均值的约定，平均曲率为 $H=(k_1+k_2)/2$，高斯曲率为 $K=k_1 k_2$。gauss曲率在黎曼流形上的推广是截面曲率。
 
 #### 曲面上自然标架场和微分
 
-曲面上的自然标架場是$\{ r_1,r_2,n  \}$,记第一基本形式的张量为$g_{\alpha \beta}$，它的逆是$g^{\alpha \beta}$,第二基本形式张量为$b_{\alpha \beta}$,它的逆是$b^{\alpha \beta}$,
-
-如果命$b_{\alpha}^{\gamma}=b_{\alpha t}g^{t \gamma}$为指标的上升,以后指标的上升与下降都是这样的关系。
+曲面的自然标架为 $(r_1,r_2,n)$。记第一、第二基本形式的系数为 $g_{\alpha\beta}$ 和 $b_{\alpha\beta}$。逆度量 $g^{\alpha\beta}$ 用于升指标，例如 $b_\alpha{}^\gamma=b_{\alpha t}g^{t\gamma}$。下文对重复出现的一上一下指标求和。
 
 那么自然标架的微分
-$$\frac{\partial r_{\alpha}}{\partial u^{\beta}}= b_{\alpha \beta}n+r_{\gamma}\Gamma^{\gamma}_{\alpha \beta}$$和
 
+$$
+\frac{\partial r_{\alpha}}{\partial u^{\beta}}= b_{\alpha \beta}n+r_{\gamma}\Gamma^{\gamma}_{\alpha \beta}
+$$
 
-$$\frac{\partial n}{\partial u^{\beta}}=-b_{\beta}^{\gamma}r_{\gamma}$$
+单位法向量的导数为
 
-计$$\Gamma^{\gamma}_{\alpha \beta}=g^{\gamma i}\Gamma _{i\alpha \beta}$$（指标的上升）,
+$$
+\frac{\partial n}{\partial u^{\beta}}=-b_{\beta}^{\gamma}r_{\gamma}
+$$
 
-$$\Gamma _{\gamma \alpha \beta}=\frac{1}{2}\left(\frac{\partial g _{\alpha \gamma}}{\partial u^{\beta}}+\frac{\partial g _{ \gamma \beta}}{\partial u^{\alpha}}-\frac{\partial g _{\alpha \beta}}{\partial u^{\gamma}}\right)$$
+升起第一个指标可得
 
+$$
+\Gamma^{\gamma}_{\alpha \beta}=g^{\gamma i}\Gamma _{i\alpha \beta}
+$$
 
-$$\Gamma^{\gamma}_{\alpha \beta}=g^{\gamma i}\Gamma _{i\alpha \beta}=\frac{1}{2}g^{\gamma i}\left(\frac{\partial g _{\alpha \gamma}}{\partial u^{\beta}}+\frac{\partial g _{ \gamma \beta}}{\partial u^{\alpha}}-\frac{\partial g _{\alpha \beta}}{\partial u^{\gamma}}\right)$$
+（指标的上升）,
+
+$$
+\Gamma _{\gamma \alpha \beta}=\frac{1}{2}\left(\frac{\partial g _{\alpha \gamma}}{\partial u^{\beta}}+\frac{\partial g _{ \gamma \beta}}{\partial u^{\alpha}}-\frac{\partial g _{\alpha \beta}}{\partial u^{\gamma}}\right)
+$$
+
+$$
+\Gamma^{\gamma}_{\alpha \beta}=g^{\gamma i}\Gamma _{i\alpha \beta}=\frac{1}{2}g^{\gamma i}\left(\frac{\partial g _{\alpha i}}{\partial u^{\beta}}+\frac{\partial g _{i\beta}}{\partial u^{\alpha}}-\frac{\partial g _{\alpha \beta}}{\partial u^{i}}\right)
+$$
+
 由上知自然标架的christoffel符号是內蕴的
 证明见微分几何初步(陈维桓)P.128
 
@@ -139,25 +165,45 @@ $$\Gamma^{\gamma}_{\alpha \beta}=g^{\gamma i}\Gamma _{i\alpha \beta}=\frac{1}{2}
 
 自然标架场的微分方程组是
 
-$$d\left(\begin{matrix}
-r _{1}\\\\
-r _{2}\\\\
+$$
+d\left(\begin{matrix}
+r _{1}\\
+r _{2}\\
 n
-\end{matrix}\right)=\left(\begin{matrix}\left(\Gamma^{\gamma} _{1 \beta}r _{\gamma}+b _{1 \beta}n\right)d\beta\\\\
-\left(\Gamma^{\gamma} _{2 \beta}r _{\gamma}+b _{2 \beta}n\right)d\beta\\\\
-\left(-b^{\gamma} _{\beta}r _{\gamma}\right)d\beta
-\end{matrix}\right)$$
-这是个偏微分方程组，如果给定第一基本量，和第二基本量，再给定初始条件，和$$dd\left(\begin{matrix}
-r _{1}\\\\
-r _{2}\\\\
+\end{matrix}\right)=\left(\begin{matrix}\left(\Gamma^{\gamma} _{1 \beta}r _{\gamma}+b _{1 \beta}n\right)du^\beta\\
+\left(\Gamma^{\gamma} _{2 \beta}r _{\gamma}+b _{2 \beta}n\right)du^\beta\\
+\left(-b^{\gamma} _{\beta}r _{\gamma}\right)du^\beta
+\end{matrix}\right)
+$$
+
+如果这个标架方程有解，其各分量都必须满足
+
+$$
+d^2\left(\begin{matrix}
+r _{1}\\
+r _{2}\\
 n
-\end{matrix}\right)=0$$,(dd是二次外微分，化简得到Gauss-Codazzi方程)，那么存在唯一的自然标架場是方程的解。
+\end{matrix}\right)=0
+$$
+
+其中 $d^2=0$ 是外微分的性质。把标架方程代入这一恒等式，即可导出 Gauss–Codazzi 相容条件。
 
 #### Gauss-Codazzi方程
 
-记$R^{\delta} _{\alpha\beta\gamma}=\frac{\partial \Gamma^{\delta} _{\alpha\gamma}}{\partial u^{\beta}}-\frac{\partial \Gamma^{\delta} _{\alpha\gamma}}{\partial u^{\beta}}+\Gamma^{\eta} _{\alpha\beta}\Gamma^{\delta} _{\eta\beta}-\Gamma^{\eta} _{\alpha\gamma}\Gamma^{\delta} _{\eta\beta}$,同理$R _{\delta\alpha\beta\gamma}=g _{\delta\eta}R^{\eta} _{\alpha\beta\gamma}$
-那么$R^{\delta} _{\alpha\beta\gamma}=b _{\alpha\beta}b _{\gamma}^{\delta}-b _{\alpha\gamma}b _{\beta}^{\delta}$或者$R _{\delta\alpha\beta\gamma}=-\left(b _{\delta\beta}b _{\alpha\gamma}-b _{\delta\gamma}b _{\alpha\beta}\right)$称为gauss方程，
-$\frac{\partial b _{\alpha\beta}}{\partial u^{\gamma}}-\frac{\partial b _{\alpha\gamma}}{\partial u^{\beta}}=b _{\beta\delta}\Gamma^{\delta} _{\alpha\gamma}-b _{\gamma\delta}\Gamma^{\delta} _{\alpha\beta}$称为Codazzi方程.曲面方程的存在的充分必要条件是满足Gauss-codazzi方程。
+记 $\partial_\beta=\partial/\partial u^\beta$，采用 $R(r_\beta,r_\gamma)r_\alpha=R^\delta{}_{\alpha\beta\gamma}r_\delta$ 及 $R(X,Y)=[\nabla_X,\nabla_Y]-\nabla_{[X,Y]}$ 的符号约定。曲率张量与第二基本形式满足 Gauss 方程：
+
+$$
+\begin{aligned}
+R^\delta{}_{\alpha\beta\gamma}
+ &=\partial_\beta\Gamma^\delta_{\alpha\gamma}
+   -\partial_\gamma\Gamma^\delta_{\alpha\beta}
+   +\Gamma^\eta_{\alpha\gamma}\Gamma^\delta_{\eta\beta}
+   -\Gamma^\eta_{\alpha\beta}\Gamma^\delta_{\eta\gamma}\\
+ &=b_{\alpha\gamma} b_\beta{}^\delta-b_{\alpha\beta} b_\gamma{}^\delta.
+\end{aligned}
+$$
+
+Codazzi 方程为 $\nabla_\gamma b_{\alpha\beta}=\nabla_\beta b_{\alpha\gamma}$。这两组方程是第一、第二基本形式局部实现为欧氏三维空间中曲面的相容条件。
 
 #### gauss theorem
 求$\frac{Ldu^2+2Mdudv+Ndv^2}{Edu^2+2Fdudv+Gdv^2}$,的最大值和最小值之积是$\frac{|b|}{|g|}=|b||g^{-1}|$,因为$R _{\delta\alpha\beta\gamma}=g _{\delta\eta}R^{\eta} _{\alpha\beta\gamma}$，可以看出gauss曲率的值是等矩不变量。[^3]
@@ -170,17 +216,21 @@ $e _{i}$,其中$e _{1}=\frac{dr\left(s\right)}{ds}$,$e _{2}=n\times e _{1}$,$e _
 
 对坐标架微分得到 
 
-$$d\left(\begin{matrix}\
-e _{1}\left(s\right)\\\\
-e _{2}\left(s\right)\\\\
+$$
+d\left(\begin{matrix}
+e _{1}\left(s\right)\\
+e _{2}\left(s\right)\\
 e _{3}\left(s\right)
-\end{matrix}\right)=M\left(\begin{matrix}\
-e _{1}\left(s\right)\\\\
-e _{2}\left(s\right)\\\\
+\end{matrix}\right)=M\left(\begin{matrix}
+e _{1}\left(s\right)\\
+e _{2}\left(s\right)\\
 e _{3}\left(s\right)
-\end{matrix}\right)ds$$,由上知M是反对称矩阵，那么$M _{12}$称为测地曲率，$M _{23}$称为测地挠率，$M _{13}$是曲线的法曲率.
+\end{matrix}\right)ds
+$$
 
-$M _{12}=\left(n\times e _1\right)*e^{`} _1=\left(n,e _1,e^{'} _1\right)$,其中三个量都是保长不变量，所以测地曲率是保长不变量。
+这里 $M$ 是反对称矩阵，其中 $M _{12}$称为测地曲率，$M _{23}$称为测地挠率，$M _{13}$是曲线的法曲率.
+
+$M _{12}=\left(n\times e _1\right)\cdot e'_1=\left(n,e _1,e'_1\right)$,其中三个量都是保长不变量，所以测地曲率是保长不变量。
 
 #### 测地线
 
@@ -189,10 +239,6 @@ $M _{12}=\left(n\times e _1\right)*e^{`} _1=\left(n,e _1,e^{'} _1\right)$,其中
 #### 曲面上向量场的平行移动
 
 #### Gauss-Bonnet公式
-
-
-
-
 
 在黎曼流形上当度量张量不变时，外微分的积分可以按正常积分计算，但外积符号$\wedge$不可丢。
 
@@ -206,8 +252,6 @@ $M _{12}=\left(n\times e _1\right)*e^{`} _1=\left(n,e _1,e^{'} _1\right)$,其中
 
 定义在$R^3-0$上的2-form   $\eta=\frac{xdy\wedge dz+ydz\wedge dx+zdx\wedge dy}{\left(x^2+y^2+z^2\right)^{\frac{3}{2}}}$
 
-
-
 ### 现代微分几何
 
 #### Definition（流形的凸性）
@@ -216,11 +260,11 @@ $M _{12}=\left(n\times e _1\right)*e^{`} _1=\left(n,e _1,e^{'} _1\right)$,其中
 
 #### 梯度算子
 
-梯度算子并不是微分算子，它是$C^{\infty}\left(M\right)\to TM$即光滑函数到切空间的映射。
+给定黎曼度量 $g$，梯度算子将光滑函数 $f$ 映为向量场 $\operatorname{grad}f$。
 
-他有两个作用，第一个就是定义所说的可以通过度量张量来表示$X\left(f\right)$,
+它由 $g(\operatorname{grad} f,X)=df(X)=X(f)$ 唯一确定。
 
-第二个作用是梯度算子的结果是所有$|X|_g=1,X\in TM$,使得$X\left(f\right)$最大的切方向。
+在梯度非零的点，将梯度归一化便得到方向导数最大的单位切向量。
 
 #### Ricci flow
 
@@ -236,19 +280,13 @@ $M _{12}=\left(n\times e _1\right)*e^{`} _1=\left(n,e _1,e^{'} _1\right)$,其中
 
 laplace算子在流形上的推广为拉普拉斯-贝尔特拉米算子,在微分形式上的推广是拉普拉斯–德拉姆算子。
 
-[拉普拉斯-贝尔特拉米算子]([https://baike.baidu.com/item/%E6%8B%89%E6%99%AE%E6%8B%89%E6%96%AF-%E8%B4%9D%E5%B0%94%E7%89%B9%E6%8B%89%E7%B1%B3%E7%AE%97%E5%AD%90/19136598?fr=aladdin](https://baike.baidu.com/item/拉普拉斯-贝尔特拉米算子/19136598?fr=aladdin))
+[拉普拉斯–贝尔特拉米算子](https://baike.baidu.com/item/拉普拉斯-贝尔特拉米算子/19136598)
 
 #### Stokes公式
 
 在Rudin的一书中有Stokes公式的[证明](https://zhuanlan.zhihu.com/p/23870023)
 
 #### Poincare引理
-
-
-
-
-
-
 
 [^1]: 概括而言正则流形是每点切空间和流形维数相同
 [^2]: 维数大于等于3的黎曼流形不一定存在正交参数系。正交坐标系要求第一基本形式F=0，等温坐标系要求F=0,E=G(保角).

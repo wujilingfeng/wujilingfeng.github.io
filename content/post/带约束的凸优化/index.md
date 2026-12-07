@@ -11,24 +11,37 @@ title = '带约束的凸优化'
 
 #### 带不等式约束的梯度下降法
 
-$\min_{x}f\left(x\right)$ $st.Ax\le b$
+考虑可微凸函数 $f$ 的最小化问题：
 
-现假设$x_0$是满足不等式约束的点，按照梯度下降法它的梯度是$df\left(x_0\right)$,步长是$\alpha$。
+$$
+\min_x f(x) \qquad \text{满足 } Ax\le b.
+$$
 
-检查$x_1=x+\alpha d f\left(x_0\right)$时，$Ax_1\le b$是否成立，如果不满足减小$\alpha$，令$\alpha_1$是0与$\alpha$之间 满足不等式约束的最大值。
+从可行点 $x_0$ 出发，记负梯度为 $g=-\nabla f(x_0)$。在可行域内部可以沿 $g$ 试探一步；在边界上，方向还须满足所有紧约束的一阶条件。设 $a_i^T$ 为 $A$ 的第 $i$ 行，$I=\{i:a_i^Tx_0=b_i\}$。将 $g$ 投影到可行方向锥，即求
 
-那么此时$x_1=x+\alpha_1 df\left(x_0\right)$, 对于某些不等式约束刚好满足等式，找到那些满足等式需求的约束$A_{block}x_1= b_{block}$,  此时梯度方向对这些约束形成的空间进行投影，得到$\overline{df\left(x_0\right)}$, (也所谓投影也就是$A_{block} df\left(x_0\right)=A_{block}A^T_{block}\lambda$,且$\overline{df\left(x_0\right)}=A^T_{block}\lambda$) .
+$$
+\min_d \tfrac12\|d-g\|^2
+\qquad \text{满足 }a_i^T d\le0\quad(i\in I).
+$$
 
+若沿某个面移动，记投影后仍取等号的行为 $A_W$。投影方向与所去掉的法向分量分别满足
 
+$$
+d=g-A_W^T\lambda,\qquad A_Wd=0,\qquad
+A_W A_W^T\lambda=A_Wg.
+$$
 
-此时再令 $\alpha_2= \alpha -\alpha_1,x2=x_1+\alpha_2 \overline{d f \left(x_0\right)}$
+不等式行的乘子须非负，其余紧约束仍须满足 $a_i^Td\le0$。这样，允许向可行域内部移动的约束可以释放。若 $d=0$，则当前点已满足一阶最优条件；对凸目标，这也是全局最优条件。
 
-检查$x_2$是否满足约束$Ax_2\le b$,  如果不满足，缩小$\alpha_2$, 取0和$\alpha_2$之间满足不等式约束的最大值，记为$\alpha_3$,此时$x_3=x_2+\alpha_3 \overline{df\left(x_0\right)}$ 就是一次梯度下降法的完整过程。继续下一次梯度下降。
+给定试探步长 $\alpha>0$，每个满足 $a_i^Td>0$ 的约束给出一个步长上界。为保持可行，应取
 
+$$
+0<t\le \min\!\left(\alpha,
+\min_{i:\,a_i^T d>0}\frac{b_i-a_i^T x_0}{a_i^T d}\right).
+$$
 
+若内层集合为空，就只用 $\alpha$ 作为上界。在此范围内用线搜索选择使目标下降的步长，更新 $x_1=x_0+td$，再重新计算梯度与紧约束。
 
-#### 带不等式和等式约束的梯度下降法
+#### 同时有等式约束时
 
-* 方法一，把等式消除，也就是利用等式消除变量个数，也就是用自由变量代替里面其他变量
-
-* 方法二，对于上面的的带不等式约束的算法里面的$df\left(x_0\right)$和$\overline{df\left(x_0\right)}$也同时做等式空间投影即可。
+若还要求 $Ex=h$，可用自由变量参数化该仿射空间，消去等式约束。也可从满足等式的点出发，在上述方向投影中同时加入 $Ed=0$。这样每次更新都会保持 $Ex=h$。
